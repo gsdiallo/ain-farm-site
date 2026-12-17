@@ -10,7 +10,7 @@ Site web **francophone, responsive et accessible** pour AIN Farm (Atlas Ibrahimi
 
 ## 1. L’expérience conçue
 
-- **Positionnement** : « Cultivé dans les Niayes, élevé et préparé pour vous. » Une identité éditoriale chaleureuse et sobre, inspirée du logo existant : ivoire, vert profond, terre cuite et ocre, typographies Fraunces et Manrope auto-hébergées.
+- **Positionnement** : « Cultivé dans les Niayes, élevé pour vous. » Une identité éditoriale chaleureuse et sobre, inspirée du logo existant : ivoire, vert profond, terre cuite et ocre, typographies Fraunces et Manrope auto-hébergées.
 - **Maraîchage et basse-cour** : légumes, fruits et racines de saison côtoient les œufs fermiers, le poulet fermier entier et la pintade fermière. La page d’accueil raconte les deux univers, et le catalogue, le calendrier, les passeports de lot et les actualités reflètent cette double activité.
 - **Signature digitale** : le **passeport de récolte** donne à chaque lot une fiche lisible et un QR code imprimable ; la page d’accueil montre un exemple réel du parcours.
 - **Parcours d’achat** : catalogue filtrable, panier persistant, livraison par zone ou retrait, quantités par pas, précommandes avec acompte, paiement de démonstration, confirmation, facture PDF.
