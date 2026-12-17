@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load fmt %}
 {% block title %}Calendrier des saisons — AIN Farm{% endblock %}
-{% block meta_description %}Découvrez quels produits AIN Farm sont de saison chaque mois dans les Niayes et recevez une alerte à la prochaine récolte.{% endblock %}
+{% block meta_description %}Découvrez quels produits AIN Farm sont de saison chaque mois dans les Niayes, les œufs et volailles disponibles toute l’année, et recevez une alerte à leur retour.{% endblock %}
 
 {% block content %}
 <section class="calendar-hero">
@@ -10,7 +10,7 @@
       <nav class="breadcrumbs" aria-label="Fil d’Ariane"><a href="{% url 'core:home' %}">Accueil</a><span>/</span><span aria-current="page">Calendrier des saisons</span></nav>
       <p class="eyebrow"><span class="eyebrow__line"></span> Au rythme des Niayes</p>
       <h1>La saison a son calendrier.<br><em>Vous avez le vôtre.</em></h1>
-      <p>Chaque produit a son meilleur moment. Parcourez les mois pour savoir ce qui se récolte, et laissez-nous vous prévenir quand votre favori revient.</p>
+      <p>Chaque produit a son meilleur moment. Parcourez les mois pour savoir ce qui se récolte — et découvrez les œufs et volailles de la basse-cour, disponibles toute l’année.</p>
     </div>
     <div class="calendar-hero__art" aria-hidden="true" data-reveal>
       <div class="calendar-hero__sun"></div>
@@ -24,8 +24,8 @@
 <section class="section section--cream season-section" data-season-calendar>
   <div class="container">
     <div class="season-top">
-      <div><p class="eyebrow"><span class="eyebrow__line"></span> Calendrier des récoltes</p><h2 class="display display--sm">Choisissez <em>un mois.</em></h2></div>
-      <p>Les disponibilités dépendent de la météo et du rythme réel des récoltes. Ce calendrier est un repère, pas une garantie de stock.</p>
+      <div><p class="eyebrow"><span class="eyebrow__line"></span> Calendrier de la ferme</p><h2 class="display display--sm">Choisissez <em>un mois.</em></h2></div>
+      <p>Légumes et fruits suivent le rythme des récoltes ; les œufs et volailles de la basse-cour restent disponibles toute l’année. Ce calendrier est un repère, pas une garantie de stock.</p>
     </div>
     <div class="season-tabs" role="tablist" aria-label="Mois de l’année">
       {% for month in months %}
@@ -35,7 +35,7 @@
 
     {% for month in months %}
     <div class="season-panel{% if month.current %} is-active{% endif %}" id="season-panel-{{ month.number }}" role="tabpanel" aria-labelledby="season-tab-{{ month.number }}" data-season-panel="{{ month.number }}" {% if not month.current %}hidden{% endif %}>
-      <div class="season-panel__head"><div><span class="season-panel__num">{{ forloop.counter|stringformat:"02d" }}</span><h3>{{ month.name }}{% if month.current %} <small>· mois en cours</small>{% endif %}</h3></div><span>{{ month.products|length }} produit{{ month.products|length|pluralize }} de saison</span></div>
+      <div class="season-panel__head"><div><span class="season-panel__num">{{ forloop.counter|stringformat:"02d" }}</span><h3>{{ month.name }}{% if month.current %} <small>· mois en cours</small>{% endif %}</h3></div><span>{{ month.products|length }} produit{{ month.products|length|pluralize }} au calendrier</span></div>
       {% if month.products %}
       <div class="season-products">
         {% for product in month.products %}
@@ -46,7 +46,7 @@
         {% endfor %}
       </div>
       {% else %}
-      <div class="season-empty"><span><svg aria-hidden="true"><use href="#i-sprout"></use></svg></span><div><h4>Un mois plus calme dans les paniers.</h4><p>Les récoltes de ce mois ne sont pas annoncées dans le calendrier. Inscrivez-vous à l’alerte pour être prévenu dès qu’un produit revient.</p></div><a href="#alerte" class="text-link">M’alerter <svg aria-hidden="true"><use href="#i-arrow-down"></use></svg></a></div>
+      <div class="season-empty"><span><svg aria-hidden="true"><use href="#i-sprout"></use></svg></span><div><h4>Un mois plus calme dans les paniers.</h4><p>Les produits de ce mois ne sont pas annoncés dans le calendrier. Inscrivez-vous à l’alerte pour être prévenu dès qu’un produit revient.</p></div><a href="#alerte" class="text-link">M’alerter <svg aria-hidden="true"><use href="#i-arrow-down"></use></svg></a></div>
       {% endif %}
     </div>
     {% endfor %}
@@ -56,7 +56,7 @@
 <section class="season-alert" id="alerte">
   <div class="container">
     <div class="season-alert__card" data-reveal>
-      <div class="season-alert__copy"><p class="eyebrow eyebrow--light"><span class="eyebrow__line"></span> Ne manquez pas la récolte</p><h2>Le retour d’un produit,<br><em>ça se prépare.</em></h2><p>Laissez votre e-mail : nous vous prévenons quand un produit revient de saison ou qu’une précommande est annoncée. Pas de bruit inutile.</p></div>
+      <div class="season-alert__copy"><p class="eyebrow eyebrow--light"><span class="eyebrow__line"></span> Ne manquez pas le retour d’un produit</p><h2>Le retour d’un produit,<br><em>ça se prépare.</em></h2><p>Laissez votre e-mail : nous vous prévenons quand un produit revient de saison ou qu’une précommande est annoncée. Pas de bruit inutile.</p></div>
       <div class="season-alert__form">
         <form method="post" action="{% url 'core:harvest_alert_subscribe' %}" novalidate>
           {% csrf_token %}

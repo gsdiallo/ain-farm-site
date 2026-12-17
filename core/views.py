@@ -34,10 +34,27 @@ MONTHS_FR = [
 
 
 def home(request):
-    products = list(Product.objects.filter(is_available=True, featured=True).select_related("category")[:4])
+    available_products = list(Product.objects.filter(is_available=True).select_related("category"))
+    featured_pool = [p for p in available_products if p.featured]
+    poultry_featured = [p for p in featured_pool if p.is_poultry][:2]
+    # Une sélection éditoriale mixte : deux produits de la terre, deux de la basse-cour.
+    crop_priority = ["tomate-fraiche", "papaye-mure", "aubergine-africaine", "piment-frais"]
+    crop_featured = sorted(
+        (p for p in featured_pool if not p.is_poultry),
+        key=lambda p: crop_priority.index(p.slug) if p.slug in crop_priority else len(crop_priority),
+    )[: 4 - len(poultry_featured)]
+    products = crop_featured + poultry_featured
     if len(products) < 4:
-        extra = Product.objects.filter(is_available=True).exclude(pk__in=[p.pk for p in products]).select_related("category")[: 4 - len(products)]
-        products += list(extra)
+        for product in featured_pool + available_products:
+            if product not in products:
+                products.append(product)
+            if len(products) == 4:
+                break
+    poultry_priority = ["oeufs-fermiers", "poulet-fermier-entier", "pintade-fermiere", "cuisses-poulet-fermier"]
+    poultry_products = sorted(
+        (p for p in available_products if p.is_poultry),
+        key=lambda p: poultry_priority.index(p.slug) if p.slug in poultry_priority else len(poultry_priority),
+    )[:4]
     preorders = list(Product.objects.filter(is_available=True, is_preorder=True).select_related("category")[:2])
     news = list(NewsPost.objects.filter(is_published=True, published_at__lte=timezone.now())[:3])
     lot = Lot.objects.filter(is_published=True).select_related("product").order_by("-harvest_date").first()
@@ -49,7 +66,8 @@ def home(request):
     month_name = MONTHS_FR[today.month - 1]
     alert_form = HarvestAlertForm()
     return render(request, "core/home.html", {
-        "featured_products": products, "preorder_products": preorders, "latest_news": news,
+        "featured_products": products, "poultry_products": poultry_products,
+        "preorder_products": preorders, "latest_news": news,
         "season_products": season_products, "today": today, "current_month_name": month_name,
         "demo_lot": lot, "alert_form": alert_form,
     })

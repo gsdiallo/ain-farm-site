@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load fmt %}
-{% block title %}Nos produits frais des Niayes — AIN Farm{% endblock %}
-{% block meta_description %}Découvrez les légumes, fruits et racines d’AIN Farm : tomates, piments, aubergines, oignons, papayes et plus. Commandez selon la saison et la disponibilité.{% endblock %}
+{% block title %}Nos produits fermiers des Niayes — AIN Farm{% endblock %}
+{% block meta_description %}Découvrez les produits fermiers d’AIN Farm : légumes, fruits et racines des Niayes, mais aussi œufs frais, poulet et pintade fermiers. Commandez selon la saison et la disponibilité.{% endblock %}
 
 {% block content %}
 <section class="page-hero page-hero--market">
@@ -10,10 +10,10 @@
     <div class="page-hero__split">
       <div>
         <p class="eyebrow"><span class="eyebrow__line"></span> Le marché de la ferme</p>
-        <h1>Nos récoltes,<br><em>au fil des saisons.</em></h1>
+        <h1>Nos produits fermiers,<br><em>au fil des saisons.</em></h1>
       </div>
       <div class="page-hero__aside">
-        <p>Des produits choisis au bon moment, proposés selon leur saison et leur disponibilité réelle. Ajoutez à votre panier, réservez une précommande ou demandez un devis pour vos volumes.</p>
+        <p>Des légumes et des fruits cultivés au bon moment, des œufs et des volailles élevés à la ferme : chaque produit est proposé selon sa disponibilité réelle. Ajoutez à votre panier, réservez une précommande ou demandez un devis pour vos volumes.</p>
         <p class="page-hero__note"><svg aria-hidden="true"><use href="#i-info"></use></svg> Prix et disponibilités indicatifs dans cette démonstration.</p>
       </div>
     </div>
@@ -33,7 +33,7 @@
       <div class="catalog-controls__search">
         <svg aria-hidden="true"><use href="#i-search"></use></svg>
         <label class="visually-hidden" for="catalog-q">Rechercher un produit</label>
-        <input type="search" id="catalog-q" name="q" value="{{ query }}" placeholder="Rechercher : tomate, mangue, gombo…">
+        <input type="search" id="catalog-q" name="q" value="{{ query }}" placeholder="Rechercher : tomate, mangue, œufs, poulet…">
       </div>
       <div class="catalog-controls__select">
         <label for="catalog-cat">Catégorie</label>
@@ -84,7 +84,7 @@
     {% else %}
     <div class="empty-state empty-state--wide" data-reveal>
       <span class="empty-state__icon"><svg aria-hidden="true"><use href="#i-sprout"></use></svg></span>
-      <h2>Aucune récolte ne correspond à cette recherche.</h2>
+      <h2>Aucun produit ne correspond à cette recherche.</h2>
       <p>Essayez un autre mot-clé, une autre saison ou parcourez l’ensemble de nos produits.</p>
       <a href="{% url 'catalog:product_list' %}" class="btn btn--dark">Voir tout le catalogue <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
     </div>

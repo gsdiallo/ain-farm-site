@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" role="img" aria-label="Illustration de cuisses de poulet fermier">
+<defs>
+  <linearGradient id="board" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#D4A06B"/><stop offset=".5" stop-color="#AC7445"/><stop offset="1" stop-color="#7D4C2A"/></linearGradient>
+  <radialGradient id="meat" cx="35%" cy="25%" r="85%"><stop offset="0" stop-color="#F4B49E"/><stop offset=".42" stop-color="#D87967"/><stop offset="1" stop-color="#9D4139"/></radialGradient>
+  <radialGradient id="meatB" cx="37%" cy="24%" r="86%"><stop offset="0" stop-color="#F9C7AE"/><stop offset=".45" stop-color="#DF8B73"/><stop offset="1" stop-color="#AA4B40"/></radialGradient>
+  <linearGradient id="bone" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFF8EA"/><stop offset=".55" stop-color="#E9D8B9"/><stop offset="1" stop-color="#B9A07B"/></linearGradient>
+  <linearGradient id="herb" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7D914E"/><stop offset="1" stop-color="#3D542B"/></linearGradient>
+  <radialGradient id="shade" cx="50%" cy="50%" r="50%"><stop stop-color="#2B1A12" stop-opacity=".3"/><stop offset="1" stop-color="#2B1A12" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="262" cy="428" rx="215" ry="38" fill="url(#shade)"/>
+<!-- planche en bois -->
+<rect x="48" y="272" width="430" height="155" rx="46" fill="url(#board)"/>
+<rect x="48" y="272" width="430" height="155" rx="46" fill="none" stroke="#5B3620" stroke-opacity=".35" stroke-width="5"/>
+<ellipse cx="262" cy="349" rx="177" ry="51" fill="#7C4B2B" opacity=".26"/>
+<g fill="none" stroke="#6E452A" stroke-width="3" opacity=".3" stroke-linecap="round"><path d="M88 328 C145 313 196 314 242 319"/><path d="M291 410 C349 402 399 391 439 370"/><path d="M81 385 C112 397 141 402 170 405"/><path d="M371 303 C401 299 423 302 449 313"/></g>
+<!-- branche de thym -->
+<path d="M113 381 C168 377 211 348 238 298" fill="none" stroke="#42562E" stroke-width="5" stroke-linecap="round"/>
+<g fill="url(#herb)"><ellipse cx="132" cy="367" rx="18" ry="8" transform="rotate(-52 132 367)"/><ellipse cx="154" cy="370" rx="18" ry="8" transform="rotate(29 154 370)"/><ellipse cx="157" cy="343" rx="19" ry="8" transform="rotate(-57 157 343)"/><ellipse cx="180" cy="348" rx="19" ry="8" transform="rotate(26 180 348)"/><ellipse cx="184" cy="320" rx="18" ry="8" transform="rotate(-58 184 320)"/><ellipse cx="207" cy="324" rx="18" ry="8" transform="rotate(25 207 324)"/><ellipse cx="213" cy="298" rx="16" ry="7" transform="rotate(-57 213 298)"/></g>
+<!-- première cuisse -->
+<g transform="translate(-42 -14)">
+<g transform="rotate(-24 254 290)">
+  <path d="M161 289 C125 280 104 266 75 277" fill="none" stroke="url(#bone)" stroke-width="29" stroke-linecap="round"/>
+  <circle cx="72" cy="266" r="21" fill="url(#bone)"/><circle cx="70" cy="291" r="19" fill="#E6D2B2"/>
+  <path d="M175 254 C225 220 312 225 353 263 C390 298 373 345 322 353 C267 363 187 339 164 303 C155 288 159 266 175 254Z" fill="url(#meat)"/>
+  <ellipse cx="247" cy="277" rx="64" ry="25" transform="rotate(8 247 277)" fill="#FBE0C9" opacity=".36"/>
+  <path d="M185 300 C221 327 291 342 344 327" fill="none" stroke="#88332E" stroke-width="5" opacity=".28" stroke-linecap="round"/>
+  <ellipse cx="216" cy="261" rx="24" ry="10" transform="rotate(-15 216 261)" fill="#FFF4E3" opacity=".32"/>
+</g>
+</g>
+<!-- deuxième cuisse -->
+<g transform="translate(42 18)">
+<g transform="rotate(24 280 288)">
+  <path d="M364 292 C400 282 423 270 450 281" fill="none" stroke="url(#bone)" stroke-width="30" stroke-linecap="round"/>
+  <circle cx="454" cy="270" r="22" fill="url(#bone)"/><circle cx="456" cy="296" r="20" fill="#E6D2B2"/>
+  <path d="M350 253 C300 219 212 224 171 261 C135 296 152 344 204 352 C258 362 338 338 361 301 C370 285 367 266 350 253Z" fill="url(#meatB)"/>
+  <ellipse cx="279" cy="277" rx="65" ry="26" transform="rotate(-8 279 277)" fill="#FFF0DD" opacity=".38"/>
+  <path d="M341 301 C305 328 235 342 182 327" fill="none" stroke="#88332E" stroke-width="5" opacity=".26" stroke-linecap="round"/>
+  <ellipse cx="308" cy="258" rx="24" ry="10" transform="rotate(15 308 258)" fill="#FFF4E3" opacity=".35"/>
+</g>
+</g>
+<!-- ail, baies et brins de romarin -->
+<g transform="rotate(18 393 374)">
+  <ellipse cx="393" cy="375" rx="37" ry="31" fill="#F6E9D1"/><ellipse cx="393" cy="369" rx="31" ry="25" fill="#FFF8EB"/>
+  <path d="M375 380 C387 366 404 364 416 376 M376 369 C389 352 405 351 419 363 M384 392 C396 377 407 376 419 384" fill="none" stroke="#DDC8A7" stroke-width="3" stroke-linecap="round"/>
+  <path d="M424 350 C440 341 451 345 457 356 C444 359 433 357 424 350Z" fill="#74874C"/>
+</g>
+<g fill="#4B2D24"><circle cx="139" cy="409" r="5"/><circle cx="154" cy="415" r="4"/><circle cx="126" cy="414" r="3.5"/></g>
+<g fill="#C7954D"><circle cx="340" cy="388" r="4"/><circle cx="352" cy="380" r="3"/></g>
+<g fill="none" stroke="#A6B57E" stroke-width="3" opacity=".65" stroke-linecap="round"><path d="M313 352 C331 337 344 325 357 310"/><path d="M322 346 C328 331 332 318 332 305"/></g>
+<g fill="#DCE4D0" opacity=".22"><circle cx="233" cy="291" r="2"/><circle cx="274" cy="318" r="1.5"/><circle cx="296" cy="246" r="1.6"/><circle cx="287" cy="305" r="1.4"/></g>
+</svg>

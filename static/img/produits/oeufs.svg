@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" role="img" aria-label="Illustration d’œufs fermiers dans leur nid">
+<defs>
+  <radialGradient id="eggA" cx="36%" cy="26%" r="80%"><stop offset="0" stop-color="#FFF8E8"/><stop offset=".48" stop-color="#F2D8B0"/><stop offset="1" stop-color="#C99C6C"/></radialGradient>
+  <radialGradient id="eggB" cx="34%" cy="24%" r="82%"><stop offset="0" stop-color="#FFF2D9"/><stop offset=".46" stop-color="#EAC38F"/><stop offset="1" stop-color="#B98254"/></radialGradient>
+  <radialGradient id="eggC" cx="36%" cy="24%" r="82%"><stop offset="0" stop-color="#FFEFD7"/><stop offset=".5" stop-color="#E4B783"/><stop offset="1" stop-color="#AE784C"/></radialGradient>
+  <linearGradient id="nest" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#B7824D"/><stop offset=".5" stop-color="#8D5B34"/><stop offset="1" stop-color="#5A3722"/></linearGradient>
+  <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#849254"/><stop offset="1" stop-color="#3F532B"/></linearGradient>
+  <radialGradient id="shade" cx="50%" cy="50%" r="50%"><stop stop-color="#2B1A12" stop-opacity=".28"/><stop offset="1" stop-color="#2B1A12" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="262" cy="432" rx="215" ry="36" fill="url(#shade)"/>
+<!-- feuillage au dos du nid -->
+<path d="M145 196 C98 166 88 116 116 82 C154 109 172 151 166 193Z" fill="url(#leaf)"/>
+<path d="M374 185 C425 143 478 154 491 199 C457 223 407 214 374 185Z" fill="none"/>
+<path d="M376 184 C412 150 448 137 483 145 C461 174 423 193 376 184Z" fill="url(#leaf)"/>
+<path d="M366 184 C406 169 444 167 478 180" fill="none" stroke="#B9C491" stroke-width="3" opacity=".55"/>
+<!-- couronne arrière du nid -->
+<ellipse cx="262" cy="360" rx="216" ry="104" fill="url(#nest)"/>
+<ellipse cx="262" cy="353" rx="184" ry="80" fill="#51321F"/>
+<g fill="none" stroke-linecap="round">
+  <path d="M55 345 C112 270 394 257 468 334" stroke="#D7AE78" stroke-width="8"/>
+  <path d="M72 372 C128 296 386 281 456 358" stroke="#C4925D" stroke-width="6"/>
+  <path d="M91 332 C155 280 374 268 435 324" stroke="#E4BF8B" stroke-width="4"/>
+</g>
+<!-- œufs du fond -->
+<g transform="rotate(-18 180 289)">
+  <ellipse cx="180" cy="289" rx="53" ry="71" fill="url(#eggB)"/>
+  <ellipse cx="160" cy="261" rx="17" ry="27" transform="rotate(-20 160 261)" fill="#FFF8E7" opacity=".42"/>
+</g>
+<g transform="rotate(8 275 257)">
+  <ellipse cx="275" cy="257" rx="56" ry="75" fill="url(#eggC)"/>
+  <ellipse cx="254" cy="230" rx="17" ry="28" transform="rotate(-16 254 230)" fill="#FFF6E3" opacity=".36"/>
+</g>
+<g transform="rotate(24 367 296)">
+  <ellipse cx="367" cy="296" rx="50" ry="68" fill="url(#eggA)"/>
+  <ellipse cx="350" cy="271" rx="15" ry="25" transform="rotate(-16 350 271)" fill="#FFFDF2" opacity=".45"/>
+</g>
+<!-- œufs du devant -->
+<g transform="rotate(-7 239 354)">
+  <ellipse cx="239" cy="354" rx="58" ry="76" fill="url(#eggA)"/>
+  <ellipse cx="216" cy="326" rx="18" ry="29" transform="rotate(-16 216 326)" fill="#FFFCF1" opacity=".46"/>
+  <g fill="#B7885E" opacity=".26"><circle cx="258" cy="384" r="2"/><circle cx="278" cy="366" r="1.2"/><circle cx="251" cy="350" r="1"/><circle cx="265" cy="405" r="1.3"/></g>
+</g>
+<g transform="rotate(14 331 361)">
+  <ellipse cx="331" cy="361" rx="59" ry="76" fill="url(#eggC)"/>
+  <ellipse cx="308" cy="333" rx="18" ry="29" transform="rotate(-18 308 333)" fill="#FFF4DF" opacity=".38"/>
+  <g fill="#8F5D3B" opacity=".24"><circle cx="350" cy="398" r="2"/><circle cx="365" cy="376" r="1.4"/><circle cx="342" cy="360" r="1"/><circle cx="353" cy="411" r="1.2"/></g>
+</g>
+<!-- bord avant et brins de paille -->
+<path d="M47 360 C92 440 194 476 276 476 C364 476 433 438 476 356 C432 390 372 408 304 420 C220 434 123 412 47 360Z" fill="url(#nest)"/>
+<g fill="none" stroke-linecap="round">
+  <path d="M54 361 C124 420 249 447 365 426 C405 419 441 398 469 365" stroke="#D9B27D" stroke-width="7"/>
+  <path d="M83 395 C157 447 288 462 382 425" stroke="#E6C390" stroke-width="4"/>
+  <path d="M115 382 C189 426 285 437 350 414" stroke="#B5804D" stroke-width="4"/>
+  <path d="M58 340 C70 327 85 325 96 336" stroke="#D5A874" stroke-width="5"/>
+  <path d="M436 330 C455 330 470 346 474 361" stroke="#D5A874" stroke-width="5"/>
+  <path d="M180 442 L222 404" stroke="#E8C898" stroke-width="5"/>
+  <path d="M388 436 L332 402" stroke="#E0B984" stroke-width="5"/>
+  <path d="M255 459 L292 397" stroke="#F0D4A5" stroke-width="4"/>
+  <path d="M96 345 L126 376" stroke="#E2BD89" stroke-width="4"/>
+</g>
+<!-- petite touche végétale -->
+<path d="M379 422 C394 405 413 397 436 401 C421 419 402 429 379 422Z" fill="#5F7340"/>
+<path d="M328 429 C349 417 369 415 390 423 C366 438 347 438 328 429Z" fill="#7C8C4E"/>
+</svg>

@@ -5,11 +5,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}AIN Farm — Ferme des Niayes au Sénégal{% endblock %}</title>
-  <meta name="description" content="{% block meta_description %}AIN Farm cultive légumes, fruits et racines dans les Niayes. Découvrez nos récoltes de saison et commandez en circuit court.{% endblock %}">
+  <meta name="description" content="{% block meta_description %}AIN Farm produit légumes, fruits, racines, œufs et volailles fermières dans les Niayes. Découvrez nos produits de saison et commandez en circuit court.{% endblock %}">
   <meta name="theme-color" content="#243323">
-  <link rel="canonical" href="{{ request.build_absolute_uri }}">
+  <link rel="canonical" href="{{ site_url }}{{ request.path }}">
   <meta property="og:title" content="{% block og_title %}AIN Farm — Le goût des Niayes{% endblock %}">
-  <meta property="og:description" content="{% block og_description %}Légumes, fruits et racines cultivés avec soin dans les Niayes, au Sénégal.{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}Légumes, fruits, racines, œufs et volailles fermières des Niayes, au Sénégal.{% endblock %}">
   <meta property="og:type" content="website">
   <meta property="og:image" content="{% static 'img/terroir-panorama.jpg' %}">
   <link rel="icon" type="image/png" href="{% static 'img/favicon.png' %}">
@@ -75,12 +75,12 @@
       <a href="{% url 'core:home' %}"><span>01</span> La maison</a>
       <a href="{% url 'catalog:product_list' %}"><span>02</span> Nos produits</a>
       <a href="{% url 'core:traceability_home' %}"><span>03</span> Traçabilité</a>
-      <a href="{% url 'core:calendar' %}"><span>04</span> Calendrier des récoltes</a>
+      <a href="{% url 'core:calendar' %}"><span>04</span> Calendrier de la ferme</a>
       <a href="{% url 'commerce:professionals' %}"><span>05</span> Professionnels</a>
       <a href="{% url 'core:news_list' %}"><span>06</span> Journal</a>
       <a href="{% url 'core:contact' %}"><span>07</span> Contact</a>
       <div class="mobile-nav__foot">
-        <a class="btn btn--dark btn--full" href="{% url 'catalog:product_list' %}">Commander une récolte <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+        <a class="btn btn--dark btn--full" href="{% url 'catalog:product_list' %}">Composer mon panier <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
         <a href="{% if user.is_authenticated %}{% url 'accounts:dashboard' %}{% else %}{% url 'accounts:login' %}{% endif %}">{% if user.is_authenticated %}Mon espace client{% else %}Se connecter{% endif %}</a>
       </div>
     </nav>

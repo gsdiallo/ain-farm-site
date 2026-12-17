@@ -19,25 +19,32 @@ CATEGORIES = [
         "order": 1,
     },
     {
+        "name": "Aviculture",
+        "slug": "aviculture",
+        "tagline": "Œufs frais, poulet fermier et pintade, de notre basse-cour à votre table.",
+        "accent": "#9C6237",
+        "order": 2,
+    },
+    {
         "name": "Bulbes & racines",
         "slug": "bulbes-racines",
         "tagline": "Le goût franc de l’oignon frais des Niayes.",
         "accent": "#C08E45",
-        "order": 2,
+        "order": 3,
     },
     {
         "name": "Fruits",
         "slug": "fruits",
         "tagline": "Papaye, mangue et citron vert : le soleil dans votre panier.",
         "accent": "#C7812E",
-        "order": 3,
+        "order": 4,
     },
     {
         "name": "Légumes du potager",
         "slug": "legumes-potager",
         "tagline": "Gombo et petits volumes, au fil des récoltes.",
         "accent": "#607445",
-        "order": 4,
+        "order": 5,
     },
 ]
 
@@ -219,20 +226,107 @@ def product_seed(today, preorder_two_months=False):
             "conservation": "Au réfrigérateur, dans un sachet perforé, jusqu’à deux semaines.",
             "featured": False,
         },
+        {
+            "slug": "oeufs-fermiers",
+            "name": "Œufs fermiers",
+            "category": "aviculture",
+            "tagline": "Le plateau de 30 œufs, collectés à la ferme.",
+            "description": "Des œufs fermiers à la coquille claire, rassemblés en plateaux de 30. À savourer mollets, durs, en omelette ou dans vos pâtisseries : un indispensable du quotidien, de la basse-cour à votre cuisine.",
+            "unit": "plateau de 30",
+            "price_xof": 3000,
+            "pro_price_xof": 2700,
+            "stock_quantity": Decimal("60"),
+            "min_quantity": Decimal("1"),
+            "step_quantity": Decimal("1"),
+            "season_start": 1,
+            "season_end": 12,
+            "season_label": "Toute l’année",
+            "is_preorder": False,
+            "expected_harvest_date": None,
+            "illustration": "oeufs",
+            "conservation": "Dans un endroit frais et sec ; au réfrigérateur, dans leur boîte, et à consommer dans les délais indiqués sur le plateau.",
+            "featured": True,
+        },
+        {
+            "slug": "poulet-fermier-entier",
+            "name": "Poulet fermier entier",
+            "category": "aviculture",
+            "tagline": "Le classique du dimanche, prêt à cuisiner.",
+            "description": "Un poulet fermier entier, sélectionné avec soin pour vos repas de la semaine comme pour les tablées du week-end. Rôti, mijoté ou découpé, il se prête à toutes vos recettes et rassemble naturellement autour de la table.",
+            "unit": "pièce",
+            "price_xof": 6500,
+            "pro_price_xof": 6000,
+            "stock_quantity": Decimal("12"),
+            "min_quantity": Decimal("1"),
+            "step_quantity": Decimal("1"),
+            "season_start": 1,
+            "season_end": 12,
+            "season_label": "Toute l’année",
+            "is_preorder": False,
+            "expected_harvest_date": None,
+            "illustration": "poulet",
+            "conservation": "À conserver entre 0 et 4 °C et à cuisiner dans les délais indiqués sur l’emballage.",
+            "featured": True,
+        },
+        {
+            "slug": "cuisses-poulet-fermier",
+            "name": "Cuisses de poulet fermier",
+            "category": "aviculture",
+            "tagline": "Deux cuisses charnues, prêtes pour le gril.",
+            "description": "Deux cuisses de poulet fermier, tendres et généreuses, réunies dans une barquette prête à cuisiner. Au four avec des épices, à la poêle ou sur le gril : de quoi composer un repas simple et réconfortant.",
+            "unit": "barquette de 2",
+            "price_xof": 2500,
+            "pro_price_xof": 2200,
+            "stock_quantity": Decimal("20"),
+            "min_quantity": Decimal("1"),
+            "step_quantity": Decimal("1"),
+            "season_start": 1,
+            "season_end": 12,
+            "season_label": "Toute l’année",
+            "is_preorder": False,
+            "expected_harvest_date": None,
+            "illustration": "cuisses",
+            "conservation": "À conserver entre 0 et 4 °C et à cuisiner dans les délais indiqués sur l’emballage.",
+            "featured": False,
+        },
+        {
+            "slug": "pintade-fermiere",
+            "name": "Pintade fermière",
+            "category": "aviculture",
+            "tagline": "La volaille de fête, à la chair fine et parfumée.",
+            "description": "Une pintade fermière entière, appréciée pour sa chair fine et son goût délicat. À rôtir ou à mijoter pour les repas de fête et les grandes tablées, elle apporte une alternative savoureuse au poulet.",
+            "unit": "pièce",
+            "price_xof": 8000,
+            "pro_price_xof": 7200,
+            "stock_quantity": Decimal("8"),
+            "min_quantity": Decimal("1"),
+            "step_quantity": Decimal("1"),
+            "season_start": 1,
+            "season_end": 12,
+            "season_label": "Toute l’année",
+            "is_preorder": False,
+            "expected_harvest_date": None,
+            "illustration": "pintade",
+            "conservation": "À conserver entre 0 et 4 °C et à cuisiner dans les délais indiqués sur l’emballage.",
+            "featured": False,
+        },
     ]
 
 
 LA_FERME_BODY = """
-<p>AIN Farm est née d’une conviction simple : le meilleur d’un terroir se transmet par ce que l’on cultive, mais aussi par la manière dont on le cultive. Au cœur de la zone des Niayes, notre ferme maraîchère travaille les légumes et les fruits au rythme des saisons, avec exigence et proximité.</p>
+<p>AIN Farm est née d’une conviction simple : le meilleur d’un terroir se transmet par ce que l’on cultive, mais aussi par la manière dont on le cultive. Au cœur de la zone des Niayes, notre ferme maraîchère et avicole travaille les légumes et les fruits au rythme des saisons, et élève volailles et poules pondeuses avec la même exigence de proximité.</p>
 <h2>Des Niayes à votre table</h2>
 <p>La zone des Niayes, cette frange littorale fertile qui s’étend au nord-ouest du Sénégal, bénéficie d’un climat et de sols particulièrement propices au maraîchage. C’est ce territoire que nous avons choisi pour cultiver tomates, piments, aubergines, gombos, oignons et fruits.</p>
+<h2>La basse-cour, notre autre savoir-faire</h2>
+<p>À côté des planches, notre basse-cour élève poulets, pintades et poules pondeuses. Elle complète naturellement l’offre de la ferme : des œufs frais au plateau et des volailles entières ou en découpe, disponibles tout au long de l’année. Une façon d’accompagner vos repas du quotidien comme vos grandes tablées, sans rien retirer au soin apporté à nos légumes.</p>
 <blockquote>« Bien cultiver, c’est d’abord bien observer : la terre, la plante, la saison — et les attentes de celles et ceux qui cuisineront notre récolte. »</blockquote>
 <h2>Une ferme à taille humaine, tournée vers l’avenir</h2>
-<p>Nous croyons à une agriculture fière de ses terroirs, attentive à la qualité et ouverte sur son époque. Le site que vous parcourez prolonge ce projet : vous montrer ce que nous cultivons, vous donner accès au suivi de nos lots et faciliter la rencontre entre votre cuisine et nos récoltes.</p>
+<p>Nous croyons à une agriculture fière de ses terroirs, attentive à la qualité et ouverte sur son époque. Le site que vous parcourez prolonge ce projet : vous montrer ce que nous produisons, vous donner accès au suivi de nos lots et faciliter la rencontre entre votre cuisine et nos récoltes.</p>
 <p>Les informations détaillées sur les pratiques culturales, les certifications éventuelles et les engagements de la ferme seront publiées ici dès validation par l’exploitation. Ce qui ne se prouve pas ne se promet pas : nous préférons la transparence aux slogans.</p>
 <h2>Ce que nous défendons</h2>
 <ul>
 <li><strong>La fraîcheur</strong> : récolter au bon moment et acheminer au plus vite.</li>
+<li><strong>La complémentarité</strong> : réunir le végétal et l’animal dans une même attention au bien-faire.</li>
 <li><strong>La justesse</strong> : des informations claires sur l’origine et le suivi de chaque lot.</li>
 <li><strong>La proximité</strong> : faire dialoguer producteurs, familles et professionnels des Niayes et au-delà.</li>
 </ul>
@@ -240,15 +334,15 @@ LA_FERME_BODY = """
 
 
 QUALITE_BODY = """
-<p>La confiance ne se décrète pas. Chez AIN Farm, nous souhaitons qu’elle se lise, se vérifie et se transmette. C’est pourquoi chaque produit peut être relié à un lot, et chaque lot à son histoire : une parcelle, une date de récolte, un conditionnement, des contrôles.</p>
-<h2>Un passeport de récolte, pas un argument marketing</h2>
-<p>Chaque lot publié dispose d’un code unique. En scannant le QR code d’une étiquette AIN Farm, vous accédez au passeport de la récolte : produit, parcelle, date de récolte, soins enregistrés, contrôles qualité et producteur référent. L’objectif est de rendre lisible ce qui se passe en amont de votre assiette.</p>
+<p>La confiance ne se décrète pas. Chez AIN Farm, nous souhaitons qu’elle se lise, se vérifie et se transmette. C’est pourquoi chaque produit peut être relié à un lot, et chaque lot à son histoire : une parcelle ou un atelier d’élevage, une date de récolte ou de mise en lot, un conditionnement, des contrôles.</p>
+<h2>Un passeport de traçabilité, pas un argument marketing</h2>
+<p>Chaque lot publié dispose d’un code unique. En scannant le QR code d’une étiquette AIN Farm, vous accédez au passeport du lot : produit, lieu de production, dates, interventions enregistrées, contrôles qualité et producteur référent. L’objectif est de rendre lisible ce qui se passe en amont de votre assiette, qu’il s’agisse d’un légume ou d’une volaille.</p>
 <h2>Une exigence de vérité</h2>
 <blockquote>« Les informations publiées doivent être exactes et documentées. En cas de doute, on vérifie avant de publier ; on n’écrit jamais ce que l’on ne peut pas justifier. »</blockquote>
 <p>Les fiches de lot sont renseignées par l’équipe à partir de ses enregistrements de terrain. Une mention absente ne signifie pas qu’aucune intervention n’a eu lieu : elle invite à nous demander des précisions. Nous préférons un formulaire incomplet à une affirmation inexacte.</p>
-<h2>Le suivi, de la parcelle à la commande</h2>
+<h2>Le suivi, du lieu de production à la commande</h2>
 <ul>
-<li><strong>Traçabilité amont</strong> : chaque produit est associé à un lot et à une parcelle.</li>
+<li><strong>Traçabilité amont</strong> : chaque produit est associé à un lot et à une parcelle ou à un atelier d’élevage.</li>
 <li><strong>Traçabilité aval</strong> : chaque commande conserve le détail des produits et de leurs prix.</li>
 <li><strong>Accès simple</strong> : le passeport est consultable sur téléphone, sans application à installer.</li>
 </ul>
@@ -273,6 +367,24 @@ CREDITS_BODY = """
 
 
 NEWS = [
+    {
+        "slug": "la-basse-cour-rejoint-le-marche",
+        "title": "La basse-cour AIN Farm rejoint le marché",
+        "category": "La ferme",
+        "excerpt": "Œufs frais, poulet fermier, cuisses à griller et pintade : la basse-cour complète désormais notre offre, à côté des légumes et des fruits.",
+        "cover_style": "ochre",
+        "author": "L’équipe AIN Farm",
+        "days_ago": 1,
+        "body": """
+        <p>La récolte ne fait plus seule le voyage jusqu’à votre table. Dès aujourd’hui, la basse-cour AIN Farm rejoint le marché en ligne avec quatre références : œufs fermiers, poulet fermier entier, cuisses de poulet et pintade.</p>
+        <h2>Une offre qui complète le panier</h2>
+        <p>Aux côtés des tomates, piments, aubergines et fruits de saison, ces produits permettent de composer un repas complet en circuit court. Tous sont disponibles toute l’année, dans la limite des quantités indiquées sur chaque fiche produit.</p>
+        <blockquote>« Une seule adresse pour les légumes, les fruits et la basse-cour : voilà ce que nous voulions offrir à nos clients. »</blockquote>
+        <p>Comme pour le maraîchage, chaque produit avicole dispose de sa fiche, de son prix en francs CFA et de son lot de démonstration lorsqu’il est publié. Les tarifs professionnels sont également accessibles aux restaurateurs et aux commerces après connexion à leur compte.</p>
+        <h2>Découvrir la gamme</h2>
+        <p>Retrouvez la nouvelle catégorie « Aviculture » dans le catalogue et sur la page d’accueil. Les visuels et les informations de cette version de démonstration restent à valider avec l’exploitation avant l’ouverture commerciale.</p>
+        """,
+    },
     {
         "slug": "au-rythme-des-saisons",
         "title": "Pourquoi nous respectons le rythme des saisons",
@@ -435,6 +547,10 @@ class Command(BaseCommand):
             ("piment-frais", "AF-DEMO-PIM-01", "Planche B2 · parcelle Est", "Goutte-à-goutte", "Aucune intervention phytosanitaire consignée sur ce lot de démonstration. Données à remplacer par les registres réels.", "Sélection visuelle des fruits, contrôle de fermeté (démonstration).", 2),
             ("aubergine-africaine", "AF-DEMO-AUB-01", "Planche A3 · parcelle Nord", "Goutte-à-goutte", "Aucune intervention phytosanitaire consignée sur ce lot de démonstration. Données à remplacer par les registres réels.", "Calibre homogène, peau brillante, absence de meurtrissures visibles (démonstration).", 1),
             ("papaye-mure", "AF-DEMO-PAP-01", "Verger C · parcelle Sud", "Irrigation localisée", "Aucune intervention phytosanitaire consignée sur ce lot de démonstration. Données à remplacer par les registres réels.", "Sélection à maturité, contrôle visuel de la peau (démonstration).", 1),
+            ("oeufs-fermiers", "AF-DEMO-OEU-01", "Poulailler A · lot de démonstration", "Suivi de l’atelier avicole — donnée de démonstration", "Registre d’élevage de démonstration : soins et traitements non renseignés. À compléter avec les enregistrements réels de l’exploitation.", "Contrôle visuel de la coquille, calibrage et date de collecte (démonstration).", 0),
+            ("poulet-fermier-entier", "AF-DEMO-POU-01", "Poulailler A · lot de démonstration", "Suivi de l’atelier avicole — donnée de démonstration", "Registre d’élevage de démonstration : soins et traitements non renseignés. À compléter avec les enregistrements réels de l’exploitation.", "Pesée, contrôle visuel et date de mise en lot (démonstration).", 1),
+            ("cuisses-poulet-fermier", "AF-DEMO-CUI-01", "Atelier de découpe · lot de démonstration", "Suivi de l’atelier avicole — donnée de démonstration", "Registre d’élevage de démonstration : soins et traitements non renseignés. À compléter avec les enregistrements réels de l’exploitation.", "Contrôle visuel et conditionnement (démonstration).", 1),
+            ("pintade-fermiere", "AF-DEMO-PIN-01", "Poulailler B · lot de démonstration", "Suivi de l’atelier avicole — donnée de démonstration", "Registre d’élevage de démonstration : soins et traitements non renseignés. À compléter avec les enregistrements réels de l’exploitation.", "Pesée, contrôle visuel et date de mise en lot (démonstration).", 2),
         ]
         for slug, code, parcel, irrigation, treatments, checks, harvest_age in lot_specs:
             Lot.objects.update_or_create(
@@ -453,8 +569,8 @@ class Command(BaseCommand):
             )
 
         pages = [
-            {"slug": "la-ferme", "eyebrow": "Notre histoire", "title": "La ferme AIN, au cœur des Niayes", "intro": "Un terroir fertile, un savoir-faire exigeant et l’envie de rapprocher ceux qui cultivent de ceux qui cuisinent.", "body": LA_FERME_BODY, "seo_title": "La ferme AIN Farm, au cœur des Niayes", "seo_description": "Découvrez AIN Farm, ferme maraîchère de la zone des Niayes au Sénégal : notre approche, nos produits et nos engagements."},
-            {"slug": "qualite-traceabilite", "eyebrow": "Qualité & traçabilité", "title": "La qualité se prouve. Elle ne se promet pas.", "intro": "Derrière chaque produit, un lot. Derrière chaque lot, une histoire que nous rendons lisible.", "body": QUALITE_BODY, "seo_title": "Qualité et traçabilité | AIN Farm", "seo_description": "Découvrez notre démarche qualité et notre passeport de récolte : parcelle, dates, contrôles et suivi de lot."},
+            {"slug": "la-ferme", "eyebrow": "Notre histoire", "title": "La ferme AIN, au cœur des Niayes", "intro": "Un terroir fertile, un savoir-faire exigeant et l’envie de rapprocher ceux qui cultivent de ceux qui cuisinent.", "body": LA_FERME_BODY, "seo_title": "La ferme AIN Farm, au cœur des Niayes", "seo_description": "Découvrez AIN Farm, ferme maraîchère et avicole de la zone des Niayes au Sénégal : notre approche, nos légumes, nos fruits et notre basse-cour."},
+            {"slug": "qualite-traceabilite", "eyebrow": "Qualité & traçabilité", "title": "La qualité se prouve. Elle ne se promet pas.", "intro": "Derrière chaque produit, un lot. Derrière chaque lot, une histoire que nous rendons lisible.", "body": QUALITE_BODY, "seo_title": "Qualité et traçabilité | AIN Farm", "seo_description": "Découvrez notre démarche qualité et notre passeport de traçabilité : origine, dates, contrôles et suivi de lot."},
             {"slug": "credits-photos", "eyebrow": "Informations", "title": "Crédits photographiques et typographiques", "intro": "Les ressources libres utilisées sur ce site et leurs auteurs.", "body": CREDITS_BODY, "seo_title": "Crédits | AIN Farm", "seo_description": "Crédits photographiques et typographiques du site AIN Farm."},
             {"slug": "mentions-legales", "eyebrow": "Informations légales", "title": "Mentions légales", "intro": "L’identité de l’éditeur et les règles applicables aux contenus publiés sur ce site.", "body": LEGAL_PAGES["mentions-legales"], "seo_title": "Mentions légales | AIN Farm", "seo_description": "Mentions légales du site AIN Farm."},
             {"slug": "confidentialite", "eyebrow": "Informations légales", "title": "Politique de confidentialité", "intro": "Comment AIN Farm recueille, utilise et protège vos données personnelles.", "body": LEGAL_PAGES["confidentialite"], "seo_title": "Politique de confidentialité | AIN Farm", "seo_description": "Politique de confidentialité et traitement des données personnelles du site AIN Farm."},

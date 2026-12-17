@@ -66,6 +66,11 @@ class Product(models.Model):
         return reverse("catalog:product_detail", args=[self.slug])
 
     @property
+    def is_poultry(self):
+        """Vrai pour les produits de la basse-cour (catégorie Aviculture)."""
+        return self.category.slug == "aviculture"
+
+    @property
     def season_months(self):
         start, end = self.season_start, self.season_end
         if start <= end:

@@ -10,7 +10,7 @@
             <span class="brand__sub">Atlas Ibrahima Noria</span>
           </span>
         </a>
-        <p class="footer__claim">Cultiver la confiance,<br>récolter le meilleur des Niayes.</p>
+        <p class="footer__claim">Cultiver la confiance,<br>partager le meilleur de la ferme.</p>
         <div class="footer__socials" aria-label="Réseaux sociaux">
           {% if public_whatsapp_number %}<a href="https://wa.me/{{ public_whatsapp_number }}" target="_blank" rel="noopener" aria-label="WhatsApp">WhatsApp <svg aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>{% endif %}
           <a href="{% url 'core:contact' %}">Nous écrire <svg aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
@@ -21,6 +21,7 @@
         <h2>Explorer</h2>
         <ul>
           <li><a href="{% url 'catalog:product_list' %}">Tous nos produits</a></li>
+          <li><a href="{% url 'catalog:product_list' %}?categorie=aviculture">La basse-cour</a></li>
           <li><a href="{% url 'core:calendar' %}">Calendrier des récoltes</a></li>
           <li><a href="{% url 'core:traceability_home' %}">Traçabilité des lots</a></li>
           <li><a href="{% url 'core:news_list' %}">Le journal de la ferme</a></li>

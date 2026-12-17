@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% load static %}
-{% block title %}AIN Farm — Légumes, fruits et racines des Niayes, au Sénégal{% endblock %}
-{% block meta_description %}AIN Farm cultive et récolte des produits frais de saison dans les Niayes. Découvrez nos récoltes, commandez en circuit court et suivez chaque lot.{% endblock %}
+{% block title %}AIN Farm — Légumes, fruits, œufs et volailles des Niayes, au Sénégal{% endblock %}
+{% block meta_description %}AIN Farm produit légumes, fruits et racines de saison, ainsi que des œufs et volailles fermières dans les Niayes. Commandez en circuit court et suivez chaque lot.{% endblock %}
 
 {% block content %}
 <section class="hero" aria-labelledby="hero-title">
@@ -9,14 +9,14 @@
   <div class="container hero__grid">
     <div class="hero__copy" data-reveal>
       <p class="eyebrow"><span class="eyebrow__line"></span> Ferme familiale · Niayes, Sénégal</p>
-      <h1 id="hero-title">Cultivé dans les Niayes,<br><em>récolté pour vous.</em></h1>
-      <p class="hero__lead">Des légumes, des fruits et des racines qui poussent au rythme de la terre et du soleil. AIN Farm rapproche chaque récolte de votre table — avec transparence et saisonnalité.</p>
+      <h1 id="hero-title">Cultivé dans les Niayes,<br><em>élevé et préparé pour vous.</em></h1>
+      <p class="hero__lead">Des légumes, des fruits et des racines au rythme de la terre et du soleil — et une basse-cour qui vient compléter le panier. AIN Farm rapproche chaque produit de votre table, avec transparence et saisonnalité.</p>
       <div class="hero__actions">
-        <a class="btn btn--dark btn--lg" href="{% url 'catalog:product_list' %}">Découvrir la récolte <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+        <a class="btn btn--dark btn--lg" href="{% url 'catalog:product_list' %}">Découvrir nos produits <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
         <a class="text-link" href="{% url 'core:traceability_home' %}"><span class="play-dot"><svg aria-hidden="true"><use href="#i-scan"></use></svg></span> Comment ça marche ?</a>
       </div>
       <ul class="hero__proof">
-        <li><span class="proof__icon"><svg aria-hidden="true"><use href="#i-sprout"></use></svg></span><span><strong>De saison</strong>Récolté à maturité</span></li>
+        <li><span class="proof__icon"><svg aria-hidden="true"><use href="#i-sprout"></use></svg></span><span><strong>De la ferme</strong>Récolte &amp; basse-cour</span></li>
         <li><span class="proof__icon"><svg aria-hidden="true"><use href="#i-package"></use></svg></span><span><strong>Traçable</strong>Un lot, une histoire</span></li>
         <li><span class="proof__icon"><svg aria-hidden="true"><use href="#i-truck"></use></svg></span><span><strong>Circuit court</strong>De la ferme à vous</span></li>
       </ul>
@@ -40,7 +40,7 @@
       </div>
       {% if demo_lot %}
       <a class="hero__passport" href="{{ demo_lot.get_absolute_url }}">
-        <span class="hero__passport-top"><span>Passeport de récolte</span><svg aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span>
+        <span class="hero__passport-top"><span>Passeport de traçabilité</span><svg aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span>
         <span class="hero__passport-main"><span class="hero__passport-icon"><svg aria-hidden="true"><use href="#i-scan"></use></svg></span><span><strong>{{ demo_lot.product.name }}</strong><small>Lot {{ demo_lot.code }} · {{ demo_lot.parcel_name }}</small></span></span>
       </a>
       {% endif %}
@@ -56,7 +56,7 @@
       <span>Le goût du vrai</span><svg aria-hidden="true"><use href="#i-leaf"></use></svg>
       <span>Cultivé dans les Niayes</span><svg aria-hidden="true"><use href="#i-leaf"></use></svg>
       <span>Suivi par lot</span><svg aria-hidden="true"><use href="#i-leaf"></use></svg>
-      <span>Récolté à maturité</span><svg aria-hidden="true"><use href="#i-leaf"></use></svg>
+      <span>Du potager à la basse-cour</span><svg aria-hidden="true"><use href="#i-leaf"></use></svg>
       <span>Circuit court</span><svg aria-hidden="true"><use href="#i-leaf"></use></svg>
     </div>
     {% endfor %}
@@ -71,7 +71,7 @@
         <h2 id="selection-title">Le goût des Niayes,<br><em>sans détour.</em></h2>
       </div>
       <div class="section-head__aside">
-        <p>Nos produits phares, choisis pour leur fraîcheur et leur caractère. Chaque quantité est récoltée et préparée avec soin, en fonction de la saison.</p>
+        <p>Nos produits phares, choisis pour leur fraîcheur et leur caractère. Légumes et fruits de saison côtoient désormais les œufs et volailles de notre basse-cour.</p>
         <a class="text-link" href="{% url 'catalog:product_list' %}">Explorer tout le catalogue <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
       </div>
     </header>
@@ -82,7 +82,7 @@
       {% empty %}
       <div class="empty-state">
         <span class="empty-state__icon"><svg aria-hidden="true"><use href="#i-sprout"></use></svg></span>
-        <h3>La récolte se prépare.</h3>
+        <h3>Le panier se prépare.</h3>
         <p>Les premiers produits seront bientôt disponibles. Inscrivez-vous pour être prévenu.</p>
       </div>
       {% endfor %}
@@ -121,7 +121,7 @@
       <p class="eyebrow"><span class="eyebrow__line"></span> 02 — Nos racines</p>
       <h2 id="story-title">Entre la terre et l’Atlantique,<br><em>un savoir-faire vivant.</em></h2>
       <p class="story__lead">Sur la côte nord du Sénégal, la zone des Niayes est un jardin naturel : des sols nourris par les vents marins, une lumière généreuse et des mains qui connaissent le rythme des saisons.</p>
-      <p>C’est là que naît AIN Farm. Nous y cultivons légumes, fruits et racines avec une conviction simple : le bon produit commence par une terre respectée et un travail bien fait. De la préparation des planches à la récolte, chaque geste est pensé pour préserver le goût et la fraîcheur.</p>
+      <p>C’est là que naît AIN Farm. Nous y cultivons légumes, fruits et racines et y élevons volailles et œufs fermiers avec une conviction simple : le bon produit commence par une terre respectée et un travail bien fait. Des planches à la basse-cour, chaque geste est pensé pour préserver le goût et la fraîcheur.</p>
       <div class="story__pillars">
         <div><span class="pillar__num">01</span><h3>La terre d’abord</h3><p>Des pratiques raisonnées, des sols observés et des cultures adaptées au terroir.</p></div>
         <div><span class="pillar__num">02</span><h3>Le rythme des saisons</h3><p>Chaque produit arrive quand il est prêt — jamais avant.</p></div>
@@ -134,16 +134,51 @@
   </div>
 </section>
 
+{% if poultry_products %}
+<section class="section poultry" aria-labelledby="poultry-title">
+  <div class="poultry__decor" aria-hidden="true"><span>Basse-cour</span></div>
+  <div class="container poultry__grid">
+    <div class="poultry__copy" data-reveal>
+      <p class="eyebrow"><span class="eyebrow__line"></span> 03 — La basse-cour</p>
+      <h2 id="poultry-title">Nos œufs et volailles,<br><em>tout simplement fermiers.</em></h2>
+      <p class="poultry__lead">Le potager ne fait plus seul le voyage jusqu’à votre table. Œufs frais du quotidien, poulet fermier à partager, cuisses à griller et pintade pour les grandes occasions : la basse-cour complète le panier avec des produits disponibles toute l’année.</p>
+      <ul class="poultry__points">
+        <li><span>01</span><div><strong>Des œufs frais au plateau</strong><p>Collectés à la ferme et réunis par 30, pour vos petits-déjeuners, vos pâtisseries et vos recettes de toujours.</p></div></li>
+        <li><span>02</span><div><strong>Des volailles à partager</strong><p>Poulet fermier entier, cuisses charnues ou pintade à la chair fine : de quoi varier les plaisirs et réunir toute la tablée.</p></div></li>
+        <li><span>03</span><div><strong>Une gamme toute l’année</strong><p>En complément des légumes et des fruits de saison, la basse-cour reste disponible en continu, dans la limite des stocks.</p></div></li>
+      </ul>
+      <div class="poultry__actions">
+        <a class="btn btn--dark" href="{% url 'catalog:product_list' %}?categorie=aviculture">Découvrir la basse-cour <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+        <span class="poultry__note"><svg aria-hidden="true"><use href="#i-check"></use></svg> Disponibles toute l’année</span>
+      </div>
+    </div>
+    <div class="poultry__visual" data-reveal>
+      <div class="poultry__backdrop" aria-hidden="true"></div>
+      <div class="poultry__platter">
+        {% for product in poultry_products|slice:":3" %}
+        <a class="poultry__dish poultry__dish--{{ forloop.counter }}" href="{{ product.get_absolute_url }}">
+          <img src="{{ product.display_image_url }}" alt="{{ product.name }}" width="320" height="320" loading="lazy">
+          <span><small>La basse-cour</small><strong>{{ product.name }}</strong></span>
+        </a>
+        {% endfor %}
+      </div>
+      <div class="poultry__seal" aria-hidden="true"><span>De notre<br>basse-cour</span><small>à votre table</small></div>
+      <span class="poultry__credit">Illustrations éditoriales · AIN Farm</span>
+    </div>
+  </div>
+</section>
+{% endif %}
+
 <section class="trace-panel" aria-labelledby="trace-title">
   <div class="trace-panel__pattern" aria-hidden="true"></div>
   <div class="container trace-panel__grid">
     <div class="trace-panel__copy" data-reveal>
-      <p class="eyebrow eyebrow--light"><span class="eyebrow__line"></span> 03 — Traçabilité</p>
-      <h2 id="trace-title">Chaque récolte a son histoire.<br><em>Scannez, et découvrez-la.</em></h2>
-      <p>Un QR code sur nos emballages ouvre le passeport de votre lot : le produit, la parcelle, la date de récolte et les soins enregistrés. La transparence, du champ jusqu’à votre assiette.</p>
+      <p class="eyebrow eyebrow--light"><span class="eyebrow__line"></span> 04 — Traçabilité</p>
+      <h2 id="trace-title">Chaque lot a son histoire.<br><em>Scannez, et découvrez-la.</em></h2>
+      <p>Un QR code sur nos emballages ouvre le passeport de votre lot : le produit, son lieu de production, les dates et les soins enregistrés. La transparence, du champ ou de la basse-cour jusqu’à votre assiette.</p>
       <ol class="trace-steps">
         <li><span>1</span><div><strong>Scannez le QR code</strong><p>Présent sur nos emballages ou dans votre espace client.</p></div></li>
-        <li><span>2</span><div><strong>Découvrez son origine</strong><p>Parcelle, récolte, conditionnement et contrôles qualité.</p></div></li>
+        <li><span>2</span><div><strong>Découvrez son origine</strong><p>Parcelle ou poulailler, dates, conditionnement et contrôles qualité.</p></div></li>
         <li><span>3</span><div><strong>Savourez en confiance</strong><p>Vous savez exactement ce que vous avez dans l’assiette.</p></div></li>
       </ol>
       <div class="trace-panel__actions">
@@ -161,7 +196,7 @@
       <article class="passport">
         <div class="passport__top">
           <span class="passport__brand"><svg aria-hidden="true"><use href="#i-leaf"></use></svg> AIN Farm</span>
-          <span class="passport__label">Passeport de récolte</span>
+          <span class="passport__label">Passeport de traçabilité</span>
         </div>
         <div class="passport__body">
           <div class="passport__info">
@@ -169,8 +204,8 @@
             <h3>{{ demo_lot.product.name }}</h3>
             <dl>
               <div><dt>Code du lot</dt><dd>{{ demo_lot.code }}</dd></div>
-              <div><dt>Parcelle</dt><dd>{{ demo_lot.parcel_name }}</dd></div>
-              <div><dt>Récolté le</dt><dd>{{ demo_lot.harvest_date|date:"j F Y" }}</dd></div>
+              <div><dt>{% if demo_lot.product.is_poultry %}Lieu d’élevage{% else %}Parcelle{% endif %}</dt><dd>{{ demo_lot.parcel_name }}</dd></div>
+              <div><dt>{% if demo_lot.product.is_poultry %}Date du lot{% else %}Récolté le{% endif %}</dt><dd>{{ demo_lot.harvest_date|date:"j F Y" }}</dd></div>
             </dl>
           </div>
           <a class="passport__qr" href="{{ demo_lot.get_absolute_url }}" aria-label="Ouvrir le passeport du lot {{ demo_lot.code }}">
@@ -181,9 +216,9 @@
         <div class="passport__perf" aria-hidden="true"></div>
         <a class="passport__link" href="{{ demo_lot.get_absolute_url }}">Ouvrir ce passeport <svg aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
       </article>
-      <div class="trace-panel__stamp" aria-hidden="true">Traçable<br><span>du champ à l’assiette</span></div>
+      <div class="trace-panel__stamp" aria-hidden="true">Traçable<br><span>de la ferme à l’assiette</span></div>
       {% else %}
-      <div class="passport passport--empty"><svg aria-hidden="true"><use href="#i-scan"></use></svg><p>Les passeports de récolte arrivent bientôt.</p></div>
+      <div class="passport passport--empty"><svg aria-hidden="true"><use href="#i-scan"></use></svg><p>Les passeports de traçabilité arrivent bientôt.</p></div>
       {% endif %}
     </div>
   </div>
@@ -193,7 +228,7 @@
   <div class="container">
     <header class="section-head section-head--center" data-reveal>
       <div>
-        <p class="eyebrow eyebrow--center"><span class="eyebrow__line"></span> 04 — Le calendrier des récoltes <span class="eyebrow__line"></span></p>
+        <p class="eyebrow eyebrow--center"><span class="eyebrow__line"></span> 05 — Le calendrier des récoltes <span class="eyebrow__line"></span></p>
         <h2 id="season-title">Au rythme<br><em>des Niayes.</em></h2>
         <p class="section-head__text">Nous ne forçons rien. Voici ce que le mois de {{ current_month_name|lower }} réserve à nos paniers — et ce qui se prépare pour la suite.</p>
       </div>
@@ -243,16 +278,16 @@
   <div class="pro-band__dish" aria-hidden="true"><span>PRO</span></div>
   <div class="container pro-band__inner" data-reveal>
     <div class="pro-band__copy">
-      <p class="eyebrow eyebrow--light"><span class="eyebrow__line"></span> 05 — Professionnels</p>
-      <h2 id="pro-title">Vous cuisinez pour beaucoup&nbsp;?<br><em>Nous cultivons à votre mesure.</em></h2>
-      <p>Restaurants, hôtels, cantines, épiceries fines : construisons ensemble un approvisionnement régulier, adapté à votre carte et à votre volume.</p>
+      <p class="eyebrow eyebrow--light"><span class="eyebrow__line"></span> 06 — Professionnels</p>
+      <h2 id="pro-title">Vous cuisinez pour beaucoup&nbsp;?<br><em>Nous produisons à votre mesure.</em></h2>
+      <p>Restaurants, hôtels, cantines, épiceries fines : construisons ensemble un approvisionnement régulier en légumes, fruits, œufs et volailles, adapté à votre carte et à votre volume.</p>
     </div>
     <div class="pro-band__actions">
       <a class="btn btn--cream btn--lg" href="{% url 'commerce:quote_request' %}">Demander un devis <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
       <a class="text-link text-link--light" href="{% url 'commerce:professionals' %}">Découvrir l’offre professionnelle <svg aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
     </div>
   </div>
-  <div class="pro-band__ticker" aria-hidden="true"><span>PRIX DÉDIÉS • VOLUMES RÉGULIERS • RÉCOLTE PLANIFIÉE • FACTURATION PROFESSIONNELLE • PRIX DÉDIÉS • VOLUMES RÉGULIERS • RÉCOLTE PLANIFIÉE • FACTURATION PROFESSIONNELLE • </span></div>
+  <div class="pro-band__ticker" aria-hidden="true"><span>PRIX DÉDIÉS • VOLUMES RÉGULIERS • APPROVISIONNEMENT PLANIFIÉ • FACTURATION PROFESSIONNELLE • PRIX DÉDIÉS • VOLUMES RÉGULIERS • APPROVISIONNEMENT PLANIFIÉ • FACTURATION PROFESSIONNELLE • </span></div>
 </section>
 
 {% if latest_news %}
@@ -260,11 +295,11 @@
   <div class="container">
     <header class="section-head" data-reveal>
       <div>
-        <p class="eyebrow"><span class="eyebrow__line"></span> 06 — Le journal</p>
-        <h2 id="news-title">Des nouvelles<br><em>du champ.</em></h2>
+        <p class="eyebrow"><span class="eyebrow__line"></span> 07 — Le journal</p>
+        <h2 id="news-title">Des nouvelles<br><em>de la ferme.</em></h2>
       </div>
       <div class="section-head__aside">
-        <p>Semis, récoltes, gestes du quotidien : nous vous racontons la ferme telle qu’elle vit.</p>
+        <p>Semis, récoltes, arrivées à la basse-cour : nous vous racontons la ferme telle qu’elle vit.</p>
         <a class="text-link" href="{% url 'core:news_list' %}">Lire le journal <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
       </div>
     </header>
@@ -303,8 +338,8 @@
       <div class="newsletter__decor newsletter__decor--two" aria-hidden="true"><svg><use href="#i-sprout"></use></svg></div>
       <div class="newsletter__copy">
         <p class="eyebrow"><span class="eyebrow__line"></span> Le rendez-vous des gourmands</p>
-        <h2 id="newsletter-title">Ne manquez pas<br><em>la prochaine récolte.</em></h2>
-        <p>Laissez-nous votre e-mail et choisissez votre produit préféré. Nous vous prévenons dès qu’il est prêt à être réservé.</p>
+        <h2 id="newsletter-title">Ne manquez pas<br><em>la prochaine arrivée.</em></h2>
+        <p>Laissez-nous votre e-mail et choisissez votre produit préféré. Nous vous prévenons dès qu’il est prêt à être réservé, du potager à la basse-cour.</p>
       </div>
       {% with alert_products=featured_products %}
         {% include "partials/alert_form.html" %}

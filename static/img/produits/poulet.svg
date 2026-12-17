@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" role="img" aria-label="Illustration d’un poulet fermier">
+<defs>
+  <radialGradient id="body" cx="38%" cy="24%" r="82%"><stop offset="0" stop-color="#F3BD76"/><stop offset=".4" stop-color="#D98A44"/><stop offset="1" stop-color="#9B4F26"/></radialGradient>
+  <linearGradient id="wing" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#E6A15B"/><stop offset=".55" stop-color="#BD6C32"/><stop offset="1" stop-color="#7E3F20"/></linearGradient>
+  <linearGradient id="tail" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#6A371E"/><stop offset=".5" stop-color="#9D572D"/><stop offset="1" stop-color="#C07B40"/></linearGradient>
+  <linearGradient id="comb" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#D84E3B"/><stop offset="1" stop-color="#9E2C26"/></linearGradient>
+  <linearGradient id="beak" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F3CA6F"/><stop offset="1" stop-color="#C08B32"/></linearGradient>
+  <radialGradient id="shade" cx="50%" cy="50%" r="50%"><stop stop-color="#2B1A12" stop-opacity=".28"/><stop offset="1" stop-color="#2B1A12" stop-opacity="0"/></radialGradient>
+  <linearGradient id="leg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#D89C51"/><stop offset="1" stop-color="#915B2C"/></linearGradient>
+</defs>
+<ellipse cx="282" cy="442" rx="205" ry="35" fill="url(#shade)"/>
+<!-- queue relevée -->
+<g>
+  <path d="M376 305 C428 266 454 210 443 154 C475 192 475 262 422 334 C408 325 392 315 376 305Z" fill="url(#tail)"/>
+  <path d="M395 305 C453 270 482 220 485 172 C500 226 474 289 420 334Z" fill="#8E4C28"/>
+  <path d="M407 323 C458 315 498 284 509 243 C505 301 476 335 425 343Z" fill="#B06A36"/>
+  <path d="M405 337 C448 355 484 356 510 337 C484 376 443 382 397 355Z" fill="#77411F"/>
+  <g fill="none" stroke="#E2A662" stroke-width="3" opacity=".4"><path d="M401 273 C428 233 444 198 446 171"/><path d="M421 303 C454 273 474 234 480 193"/><path d="M434 327 C466 314 489 287 500 260"/></g>
+</g>
+<!-- corps -->
+<path d="M135 332 C124 258 177 202 267 188 C367 172 430 232 444 310 C458 390 382 430 280 428 C193 427 145 400 135 332Z" fill="url(#body)"/>
+<path d="M171 366 C214 400 308 410 391 369 C364 412 248 438 175 393Z" fill="#7F4222" opacity=".34"/>
+<!-- poitrail clair -->
+<path d="M169 312 C193 283 239 281 267 309 C286 337 268 389 222 400 C185 397 159 365 169 312Z" fill="#F4CD92" opacity=".52"/>
+<g fill="#E7B377" opacity=".75"><ellipse cx="197" cy="333" rx="11" ry="18" transform="rotate(-23 197 333)"/><ellipse cx="219" cy="316" rx="10" ry="17" transform="rotate(-12 219 316)"/><ellipse cx="238" cy="337" rx="9" ry="16" transform="rotate(7 238 337)"/><ellipse cx="214" cy="358" rx="10" ry="17" transform="rotate(17 214 358)"/></g>
+<!-- aile -->
+<path d="M260 276 C302 243 389 248 421 303 C438 343 387 380 326 367 C284 357 252 324 260 276Z" fill="url(#wing)"/>
+<path d="M279 286 C319 269 374 270 400 293" fill="none" stroke="#F2B772" stroke-width="7" opacity=".45" stroke-linecap="round"/>
+<g fill="none" stroke="#7C4121" stroke-width="3" opacity=".38" stroke-linecap="round">
+  <path d="M302 302 C331 320 363 330 393 324"/>
+  <path d="M304 324 C338 344 366 350 390 344"/>
+  <path d="M320 285 C345 299 372 305 397 301"/>
+</g>
+<!-- cou et tête -->
+<path d="M176 244 C178 207 154 186 134 174 C171 172 218 195 239 242 C220 266 191 266 176 244Z" fill="url(#body)"/>
+<path d="M130 171 C103 160 88 134 95 109 C117 83 157 91 172 118 C185 144 167 173 148 179 C141 180 135 177 130 171Z" fill="url(#body)"/>
+<!-- crête -->
+<path d="M108 105 C94 89 103 69 118 74 C121 55 142 54 148 72 C163 57 180 70 174 90 C186 95 178 113 163 115 C151 118 125 117 108 105Z" fill="url(#comb)"/>
+<path d="M109 106 C95 119 91 140 104 151 C110 132 118 121 132 117Z" fill="url(#comb)"/>
+<!-- bec, caroncule, œil -->
+<path d="M97 127 L65 136 L92 147 L99 139Z" fill="url(#beak)"/>
+<path d="M92 146 L84 153 L98 149Z" fill="#9D6527"/>
+<path d="M112 153 C111 172 115 184 123 190 C128 177 128 163 126 154Z" fill="#C43D32"/>
+<ellipse cx="127" cy="128" rx="10" ry="11" fill="#2C1A10"/>
+<circle cx="124" cy="124" r="3" fill="#FFF8DE"/>
+<!-- pattes -->
+<g fill="none" stroke="url(#leg)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M242 416 L238 454 M238 454 L215 468 M238 454 L238 474 M238 454 L260 467"/>
+  <path d="M333 418 L344 454 M344 454 L321 470 M344 454 L347 477 M344 454 L368 463"/>
+</g>
+<!-- mouchetures et reflets -->
+<g fill="#FFE0AE" opacity=".32"><circle cx="362" cy="251" r="2.5"/><circle cx="390" cy="364" r="2"/><circle cx="301" cy="387" r="2.2"/><circle cx="159" cy="280" r="1.8"/></g>
+</svg>

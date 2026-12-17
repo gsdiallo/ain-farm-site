@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" role="img" aria-label="Illustration d’une pintade fermière">
+<defs>
+  <radialGradient id="pbody" cx="38%" cy="25%" r="84%"><stop offset="0" stop-color="#7F8D9D"/><stop offset=".46" stop-color="#4A5668"/><stop offset="1" stop-color="#242C3A"/></radialGradient>
+  <linearGradient id="pwing" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#637181"/><stop offset=".55" stop-color="#3B4658"/><stop offset="1" stop-color="#1D2532"/></linearGradient>
+  <linearGradient id="phead" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8595A6"/><stop offset=".52" stop-color="#4C5B70"/><stop offset="1" stop-color="#283444"/></linearGradient>
+  <linearGradient id="helmet" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F2D8B0"/><stop offset=".55" stop-color="#C89B66"/><stop offset="1" stop-color="#91653D"/></linearGradient>
+  <linearGradient id="ptail" x1="1" y1="1" x2="0" y2="0"><stop stop-color="#1F2733"/><stop offset=".55" stop-color="#3C485B"/><stop offset="1" stop-color="#6E7B8C"/></linearGradient>
+  <radialGradient id="shade" cx="50%" cy="50%" r="50%"><stop stop-color="#2B1A12" stop-opacity=".28"/><stop offset="1" stop-color="#2B1A12" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="282" cy="438" rx="205" ry="35" fill="url(#shade)"/>
+<!-- queue courte et relevée -->
+<g>
+  <path d="M366 328 C413 303 437 269 441 222 C471 260 462 317 412 359 C395 348 380 339 366 328Z" fill="url(#ptail)"/>
+  <path d="M383 345 C428 343 469 314 482 271 C478 322 446 366 404 378 C396 363 389 353 383 345Z" fill="#3D485A"/>
+  <g fill="none" stroke="#A8B3C1" stroke-width="2.5" opacity=".45"><path d="M383 327 C413 293 427 262 433 240"/><path d="M402 348 C433 321 452 296 463 276"/></g>
+</g>
+<!-- corps -->
+<path d="M150 324 C143 250 201 201 288 194 C382 186 443 243 447 317 C452 392 379 430 285 428 C205 427 157 394 150 324Z" fill="url(#pbody)"/>
+<!-- ventre plus clair -->
+<path d="M187 364 C234 397 322 405 389 370 C365 411 261 431 195 393Z" fill="#94A0AE" opacity=".27"/>
+<!-- aile -->
+<path d="M267 272 C314 238 398 248 421 300 C435 342 386 378 329 364 C289 354 254 319 267 272Z" fill="url(#pwing)"/>
+<path d="M294 282 C331 263 381 268 403 291" fill="none" stroke="#AAB5C1" stroke-width="5" opacity=".38" stroke-linecap="round"/>
+<g fill="none" stroke="#151B24" stroke-width="3" opacity=".45" stroke-linecap="round"><path d="M311 320 C345 342 373 344 399 331"/><path d="M299 302 C333 322 362 328 391 318"/></g>
+<!-- tête, cou -->
+<path d="M198 249 C194 214 168 188 151 176 C189 173 238 194 263 242 C240 267 212 268 198 249Z" fill="url(#phead)"/>
+<path d="M144 179 C120 167 104 143 108 119 C129 91 166 96 181 121 C194 143 184 169 164 182 C158 184 150 183 144 179Z" fill="url(#phead)"/>
+<!-- casque -->
+<path d="M136 101 C128 81 136 59 151 56 C164 64 166 83 164 104 C154 109 145 108 136 101Z" fill="url(#helmet)"/>
+<path d="M137 92 C140 73 146 63 151 60" fill="none" stroke="#FFF0D2" stroke-width="4" opacity=".4" stroke-linecap="round"/>
+<!-- bec, caroncule -->
+<path d="M109 133 L82 143 L108 151 L114 143Z" fill="url(#helmet)"/>
+<path d="M103 150 L96 160 L111 155Z" fill="#8E602F"/>
+<path d="M128 151 C123 168 126 186 136 195 C143 180 147 167 147 155Z" fill="#C9423B"/>
+<path d="M118 147 C117 155 118 160 122 163 C131 160 133 154 131 148Z" fill="#D8695B"/>
+<!-- joue blanche -->
+<ellipse cx="146" cy="149" rx="12" ry="10" fill="#EDE4D2"/>
+<circle cx="125" cy="130" r="9" fill="#1C1410"/><circle cx="122" cy="127" r="2.8" fill="#FFF8DE"/>
+<!-- pattes -->
+<g fill="none" stroke="#A56B34" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M250 418 L244 452 M244 452 L223 466 M244 452 L241 473 M244 452 L263 464"/>
+  <path d="M331 419 L336 453 M336 453 L316 468 M336 453 L341 475 M336 453 L357 465"/>
+</g>
+<!-- plumage perlé -->
+<g fill="#DCE4EC" opacity=".8">
+  <circle cx="201" cy="306" r="4"/><circle cx="218" cy="289" r="3.5"/><circle cx="235" cy="310" r="4"/><circle cx="219" cy="334" r="3.5"/><circle cx="194" cy="336" r="3"/>
+  <circle cx="185" cy="370" r="3.5"/><circle cx="210" cy="382" r="3.8"/><circle cx="244" cy="390" r="3.5"/><circle cx="195" cy="400" r="3"/><circle cx="224" cy="408" r="3"/>
+  <circle cx="303" cy="380" r="4"/><circle cx="327" cy="391" r="3.5"/><circle cx="352" cy="382" r="4"/><circle cx="377" cy="372" r="3.5"/><circle cx="403" cy="349" r="3"/>
+  <circle cx="413" cy="306" r="3.5"/><circle cx="404" cy="278" r="3.2"/><circle cx="382" cy="261" r="3.5"/><circle cx="357" cy="252" r="3.2"/>
+  <circle cx="278" cy="354" r="3.3"/><circle cx="289" cy="375" r="3.2"/>
+  <circle cx="315" cy="308" r="3.6"/><circle cx="336" cy="299" r="3.8"/><circle cx="358" cy="309" r="3.4"/><circle cx="344" cy="327" r="3.6"/><circle cx="374" cy="334" r="3.4"/><circle cx="322" cy="335" r="3.2"/>
+</g>
+<g fill="#F7F1E4" opacity=".25"><circle cx="222" cy="302" r="1.4"/><circle cx="355" cy="305" r="1.4"/><circle cx="315" cy="384" r="1.4"/></g>
+</svg>

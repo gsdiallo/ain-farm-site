@@ -10,7 +10,8 @@ Site web **francophone, responsive et accessible** pour AIN Farm (Atlas Ibrahimi
 
 ## 1. L’expérience conçue
 
-- **Positionnement** : « Cultivé dans les Niayes, récolté pour vous. » Une identité éditoriale chaleureuse et sobre, inspirée du logo existant : ivoire, vert profond, terre cuite et ocre, typographies Fraunces et Manrope auto-hébergées.
+- **Positionnement** : « Cultivé dans les Niayes, élevé et préparé pour vous. » Une identité éditoriale chaleureuse et sobre, inspirée du logo existant : ivoire, vert profond, terre cuite et ocre, typographies Fraunces et Manrope auto-hébergées.
+- **Maraîchage et basse-cour** : légumes, fruits et racines de saison côtoient les œufs fermiers, le poulet fermier entier et la pintade fermière. La page d’accueil raconte les deux univers, et le catalogue, le calendrier, les passeports de lot et les actualités reflètent cette double activité.
 - **Signature digitale** : le **passeport de récolte** donne à chaque lot une fiche lisible et un QR code imprimable ; la page d’accueil montre un exemple réel du parcours.
 - **Parcours d’achat** : catalogue filtrable, panier persistant, livraison par zone ou retrait, quantités par pas, précommandes avec acompte, paiement de démonstration, confirmation, facture PDF.
 - **Professionnels** : page dédiée, tarifs pro, demande de devis multi-produits, espace professionnel et compte validé.
@@ -64,14 +65,14 @@ Pour la 2FA, ajouter le secret affiché par `setup_demo` dans une application TO
 .\.venv\Scripts\python.exe manage.py setup_demo
 ```
 
-`seed_demo` est idempotent : 4 catégories, 8 produits, 4 lots, 3 zones, 6 pages éditoriales dont les pages légales, 3 actualités.
+`seed_demo` est idempotent : 5 catégories, 12 produits, 8 lots, 3 zones, 6 pages éditoriales dont les pages légales, 4 actualités. Les stocks, prix, dates de récolte et informations de basse-cour sont des données de démonstration à valider par la ferme.
 
 ## 3. Vérification et qualité
 
 ```powershell
 $env:PYTHONIOENCODING='utf-8'
 
-# 37 tests : panier, prix, stock, paiements simulés, devis, comptes, contenus, SEO, API
+# 41 tests : panier, prix, stock, paiements simulés, devis, comptes, contenus, SEO, API
 .\.venv\Scripts\python.exe manage.py test accounts catalog commerce core api --verbosity 1
 
 # Contrôle navigateur (serveur lancé requis)
@@ -88,7 +89,7 @@ Les tests du module ERP sont volontairement exclus de la commande : l’ERP poss
 
 ### Ce qui a été contrôlé
 
-- **37 tests automatisés au vert** sur `accounts`, `catalog`, `commerce`, `core` et `api`.
+- **41 tests automatisés au vert** sur `accounts`, `catalog`, `commerce`, `core` et `api`.
 - **19 pages publiques** répondent en HTTP 200 en desktop et en mobile ; aucun débordement horizontal, aucune image cassée, aucune erreur console ou requête en échec pendant le parcours QA.
 - **Parcours d’achat complet** testé dans Chrome : ajout panier → livraison → coordonnées → paiement simulé accepté → confirmation → facture PDF → espace client.
 - **Espace de gestion** : connexion administrateur, vérification TOTP et tableau de bord.

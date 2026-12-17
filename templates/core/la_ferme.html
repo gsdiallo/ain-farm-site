@@ -21,7 +21,7 @@
     <div class="story-intro__grid">
       <p class="story-intro__mark" aria-hidden="true">“</p>
       <div><p class="eyebrow"><span class="eyebrow__line"></span> Ce qui nous met en mouvement</p><h2 class="display display--sm">Le bon goût commence<br><em>par le bon sol.</em></h2></div>
-      <div class="story-intro__copy"><p class="lead">Dans les Niayes, la terre, le vent marin et le travail des femmes et des hommes façonnent chaque récolte. AIN Farm s’inscrit dans ce terroir et veut en révéler toute la valeur.</p><p>Notre approche est simple : cultiver avec attention, respecter les saisons et rendre la qualité facile à vérifier. Derrière chaque produit que vous recevez, il y a une parcelle, une date, un lot et des personnes.</p><p>Ce site est un aperçu de notre façon de raconter ce travail : transparente, chaleureuse et utile.</p></div>
+      <div class="story-intro__copy"><p class="lead">Dans les Niayes, la terre, le vent marin et le travail des femmes et des hommes façonnent chaque récolte. AIN Farm cultive ce terroir et y élève aussi sa basse-cour.</p><p>Notre approche est simple : cultiver et élever avec attention, respecter les rythmes et rendre la qualité facile à vérifier. Derrière chaque produit que vous recevez, il y a une parcelle ou un élevage, une date, un lot et des personnes.</p><p>Ce site est un aperçu de notre façon de raconter ce travail : transparente, chaleureuse et utile.</p></div>
     </div>
   </div>
 </section>
@@ -38,11 +38,34 @@
 
 <section class="section section--sand story-pillars">
   <div class="container">
-    <div class="section-head"><div><p class="eyebrow"><span class="eyebrow__line"></span> Notre approche</p><h2 class="display display--sm">Trois attentions,<br><em>à chaque récolte.</em></h2></div><p class="section-head__text">Pas de grands mots. Des gestes concrets, du champ jusqu’à la remise de votre commande.</p></div>
+    <div class="section-head"><div><p class="eyebrow"><span class="eyebrow__line"></span> Notre approche</p><h2 class="display display--sm">Trois attentions,<br><em>à chaque produit.</em></h2></div><p class="section-head__text">Pas de grands mots. Des gestes concrets, du champ ou de la basse-cour jusqu’à la remise de votre commande.</p></div>
     <div class="story-pillar-grid">
       <article class="story-pillar" data-reveal><div class="story-pillar__visual story-pillar__visual--soil"><span class="story-pillar__index">01</span><svg aria-hidden="true"><use href="#i-leaf"></use></svg></div><h3>Prendre soin du sol</h3><p>Une terre vivante se prépare et se repose. Nous adaptons les pratiques à chaque parcelle et privilégions les apports organiques lorsque la situation le permet.</p></article>
-      <article class="story-pillar" data-reveal><div class="story-pillar__visual story-pillar__visual--water"><span class="story-pillar__index">02</span><svg aria-hidden="true"><use href="#i-droplet"></use></svg></div><h3>Respecter les saisons</h3><p>Chaque produit a son moment. Notre calendrier suit le rythme des récoltes, pour vous proposer des produits au meilleur de leur fraîcheur.</p></article>
-      <article class="story-pillar" data-reveal><div class="story-pillar__visual story-pillar__visual--link"><span class="story-pillar__index">03</span><svg aria-hidden="true"><use href="#i-users"></use></svg></div><h3>Rapprocher le champ de votre table</h3><p>En limitant les intermédiaires et en expliquant clairement l’origine des produits, nous donnons davantage de valeur au travail agricole.</p></article>
+      <article class="story-pillar" data-reveal><div class="story-pillar__visual story-pillar__visual--water"><span class="story-pillar__index">02</span><svg aria-hidden="true"><use href="#i-droplet"></use></svg></div><h3>Respecter les rythmes</h3><p>Chaque produit a son bon moment. Notre calendrier suit le rythme des récoltes, pour vous proposer les légumes et fruits au meilleur de leur fraîcheur.</p></article>
+      <article class="story-pillar" data-reveal><div class="story-pillar__visual story-pillar__visual--link"><span class="story-pillar__index">03</span><svg aria-hidden="true"><use href="#i-users"></use></svg></div><h3>Rapprocher la ferme de votre table</h3><p>En limitant les intermédiaires et en expliquant clairement l’origine des produits, nous donnons davantage de valeur au travail agricole.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--cream story-aviculture" id="basse-cour">
+  <div class="container">
+    <div class="story-aviculture__grid">
+      <div class="story-aviculture__copy" data-reveal>
+        <p class="eyebrow"><span class="eyebrow__line"></span> La basse-cour</p>
+        <h2 class="display display--sm">Le goût fermier,<br><em>aussi en œufs et volailles.</em></h2>
+        <p>L’aviculture fait partie du quotidien d’AIN Farm. Nos poules pondeuses, poulets et pintades sont élevés à la ferme et complètent naturellement notre gamme maraîchère.</p>
+        <ul class="story-aviculture__list">
+          <li><strong>Œufs fermiers</strong><span>Des œufs frais, conditionnés par plateau.</span></li>
+          <li><strong>Poulet fermier</strong><span>Le poulet entier ou en cuisses, à cuisiner simplement.</span></li>
+          <li><strong>Pintade fermière</strong><span>Une volaille de caractère pour vos repas de partage.</span></li>
+        </ul>
+        <a href="{% url 'catalog:product_list' %}?categorie=aviculture" class="btn btn--dark">Découvrir la basse-cour <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+      </div>
+      <div class="story-aviculture__collage" data-reveal>
+        <figure class="story-aviculture__main"><img src="{% static 'img/produits/oeufs.svg' %}" alt="Œufs fermiers dans un nid" width="400" height="400" loading="lazy"><figcaption>Œufs fermiers</figcaption></figure>
+        <figure class="story-aviculture__small story-aviculture__small--top"><img src="{% static 'img/produits/poulet.svg' %}" alt="Poulet fermier" width="300" height="300" loading="lazy"><figcaption>Poulet fermier</figcaption></figure>
+        <figure class="story-aviculture__small story-aviculture__small--bottom"><img src="{% static 'img/produits/pintade.svg' %}" alt="Pintade fermière" width="300" height="300" loading="lazy"><figcaption>Pintade fermière</figcaption></figure>
+      </div>
     </div>
   </div>
 </section>
@@ -58,7 +81,7 @@
 
 <section class="story-cta">
   <div class="container story-cta__inner" data-reveal>
-    <div><p class="eyebrow eyebrow--light"><span class="eyebrow__line"></span> Goûtez à la différence</p><h2>Découvrez ce que<br><em>la saison a de bon.</em></h2></div>
+    <div><p class="eyebrow eyebrow--light"><span class="eyebrow__line"></span> Goûtez à la différence</p><h2>Découvrez ce que<br><em>la ferme a de bon.</em></h2></div>
     <div class="story-cta__actions"><a href="{% url 'catalog:product_list' %}" class="btn btn--lime btn--lg">Voir le marché <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a><a href="{% url 'core:qualite' %}" class="btn btn--ghost-light btn--lg">Notre démarche qualité</a></div>
   </div>
 </section>

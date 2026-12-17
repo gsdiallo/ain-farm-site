@@ -17,7 +17,7 @@
       <div class="product-detail__visual" style="--accent:{{ product.category.accent }};" data-reveal>
         <div class="product-detail__badges">
           <span class="pill pill--{{ product.status_key }}">{{ product.status_label }}</span>
-          {% if product.is_in_season %}<span class="pill pill--season"><svg aria-hidden="true"><use href="#i-sprout"></use></svg> De saison</span>{% endif %}
+          {% if product.is_in_season and not product.is_poultry %}<span class="pill pill--season"><svg aria-hidden="true"><use href="#i-sprout"></use></svg> De saison</span>{% endif %}
         </div>
         <img src="{{ product.display_image_url }}" alt="{{ product.name }} — illustration AIN Farm" width="760" height="760">
         <div class="product-detail__caption"><span>{{ product.category.name }}</span><span>Illustration éditoriale{% if product.image %} · photo réelle{% endif %}</span></div>
@@ -71,8 +71,8 @@
           {% else %}
           <div class="product-buy__unavailable">
             <p><strong>Ce produit n’est pas disponible à la commande pour le moment.</strong></p>
-            <p>Inscrivez-vous à l’alerte récolte pour être prévenu dès son retour.</p>
-            <a href="{% url 'core:calendar' %}?produit={{ product.slug }}#alerte" class="btn btn--outline">M’alerter à la prochaine récolte <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+            <p>Inscrivez-vous à l’alerte pour être prévenu dès son retour.</p>
+            <a href="{% url 'core:calendar' %}?produit={{ product.slug }}#alerte" class="btn btn--outline">M’alerter à son retour <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
           </div>
           {% endif %}
         </div>
@@ -98,17 +98,17 @@
     <div class="trace-band" data-reveal>
       <div class="trace-band__copy">
         <p class="eyebrow eyebrow--light"><span class="eyebrow__line"></span> Traçabilité</p>
-        <h2>Ce produit a son <em>passeport de récolte.</em></h2>
-        <p>Parcelle, date de récolte, contrôles : retrouvez les informations enregistrées pour le lot <strong>{{ current_lot.code }}</strong>.</p>
-        <a href="{{ current_lot.get_absolute_url }}" class="btn btn--cream">Ouvrir le passeport de récolte <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+        <h2>Ce produit a son <em>passeport de traçabilité.</em></h2>
+        <p>{% if product.is_poultry %}Lieu d’élevage, date de mise en lot, contrôles{% else %}Parcelle, date de récolte, contrôles{% endif %} : retrouvez les informations enregistrées pour le lot <strong>{{ current_lot.code }}</strong>.</p>
+        <a href="{{ current_lot.get_absolute_url }}" class="btn btn--cream">Ouvrir le passeport de traçabilité <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
       </div>
       <div class="trace-band__card">
         <div class="trace-band__stamp"><svg aria-hidden="true"><use href="#i-scan"></use></svg></div>
         <span>Lot</span>
         <strong>{{ current_lot.code }}</strong>
         <dl>
-          <div><dt>Parcelle</dt><dd>{{ current_lot.parcel_name }}</dd></div>
-          <div><dt>Récolté le</dt><dd>{{ current_lot.harvest_date|date:"d/m/Y" }}</dd></div>
+          <div><dt>{% if product.is_poultry %}Lieu d’élevage{% else %}Parcelle{% endif %}</dt><dd>{{ current_lot.parcel_name }}</dd></div>
+          <div><dt>{% if product.is_poultry %}Mis en lot le{% else %}Récolté le{% endif %}</dt><dd>{{ current_lot.harvest_date|date:"d/m/Y" }}</dd></div>
         </dl>
         <p class="trace-band__demo">Données de démonstration</p>
       </div>
@@ -122,7 +122,7 @@
   <div class="container">
     <header class="section-head" data-reveal>
       <div><p class="eyebrow"><span class="eyebrow__line"></span> À découvrir aussi</p><h2>Composez votre <em>panier.</em></h2></div>
-      <div class="section-head__aside"><p>D’autres récoltes à marier avec {{ product.name }} selon vos envies et la saison.</p><a href="{% url 'catalog:product_list' %}" class="text-link">Tout le catalogue <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></div>
+      <div class="section-head__aside"><p>D’autres produits fermiers à découvrir avec {{ product.name }}, selon vos envies et la saison.</p><a href="{% url 'catalog:product_list' %}" class="text-link">Tout le catalogue <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></div>
     </header>
     <div class="product-grid">
       {% for item in related %}{% with product=item %}{% include "partials/product_card.html" %}{% endwith %}{% endfor %}

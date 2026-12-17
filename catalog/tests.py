@@ -1,5 +1,6 @@
 from decimal import Decimal
 
+from django.core.management import call_command
 from django.test import TestCase
 from django.urls import reverse
 from django.utils import timezone
@@ -67,3 +68,47 @@ class CatalogModelTests(TestCase):
         today = timezone.localdate()
         self.product.season_start = self.product.season_end = today.month
         self.assertTrue(self.product.is_in_season)
+
+
+class PoultryCatalogTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        call_command("seed_demo", verbosity=0)
+
+    def test_home_showcases_the_poultry_farm(self):
+        response = self.client.get(reverse("core:home"))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "La basse-cour")
+        self.assertContains(response, "Œufs fermiers")
+        self.assertContains(response, "Poulet fermier entier")
+
+    def test_poultry_category_filters_the_catalog(self):
+        response = self.client.get(reverse("catalog:product_list"), {"categorie": "aviculture"})
+        self.assertEqual(response.status_code, 200)
+        for name in ("Œufs fermiers", "Poulet fermier entier", "Cuisses de poulet fermier", "Pintade fermière"):
+            self.assertContains(response, name)
+        self.assertNotContains(response, "Tomate fraîche")
+
+    def test_poultry_product_and_lot_use_traceability_wording(self):
+        product = Product.objects.get(slug="oeufs-fermiers")
+        self.assertTrue(product.is_poultry)
+        self.assertEqual(product.category.slug, "aviculture")
+        detail = self.client.get(product.get_absolute_url())
+        self.assertEqual(detail.status_code, 200)
+        self.assertContains(detail, "passeport de traçabilité")
+        self.assertNotContains(detail, "De saison")
+
+        lot = product.lots.get(code="AF-DEMO-OEU-01")
+        passport = self.client.get(lot.get_absolute_url())
+        self.assertEqual(passport.status_code, 200)
+        self.assertContains(passport, "Lieu d’élevage")
+        self.assertContains(passport, "Date de mise en lot")
+        self.assertNotContains(passport, "Date de récolte")
+
+    def test_vegetable_lot_keeps_crop_wording(self):
+        product = Product.objects.get(slug="tomate-fraiche")
+        self.assertFalse(product.is_poultry)
+        lot = product.lots.get(code="AF-DEMO-TOM-01")
+        passport = self.client.get(lot.get_absolute_url())
+        self.assertContains(passport, "Parcelle")
+        self.assertContains(passport, "Date de récolte")
