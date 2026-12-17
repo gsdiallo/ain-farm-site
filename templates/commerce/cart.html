@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% load fmt l10n %}
+{% block title %}Votre panier — AIN Farm{% endblock %}
+{% block meta_description %}Retrouvez les produits AIN Farm sélectionnés dans votre panier et préparez votre commande.{% endblock %}
+
+{% block content %}
+<section class="page-hero page-hero--compact">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Fil d’Ariane"><a href="{% url 'core:home' %}">Accueil</a><span>/</span><span aria-current="page">Panier</span></nav>
+    <div class="page-hero__split">
+      <div><p class="eyebrow"><span class="eyebrow__line"></span> Votre sélection</p><h1>Votre panier,<br><em>prêt pour la récolte.</em></h1></div>
+      <div class="page-hero__aside"><p>Vérifiez les quantités et les prix avant de poursuivre. Les stocks et tarifs sont recalculés au moment de la commande.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--cream section--top">
+  <div class="container">
+    {% if cart.lines %}
+    <div class="cart-layout">
+      <div class="cart-lines">
+        <div class="cart-head"><span>Produit</span><span>Quantité</span><span>Total</span></div>
+        {% for line in cart.lines %}
+        <article class="cart-line{% if not line.orderable %} cart-line--issue{% endif %}">
+          <div class="cart-line__product">
+            <a href="{{ line.product.get_absolute_url }}" class="cart-line__thumb" style="--accent:{{ line.product.category.accent }};" aria-label="Voir {{ line.product.name }}">
+              <img src="{{ line.product.display_image_url }}" alt="" width="112" height="112" loading="lazy">
+            </a>
+            <div>
+              <span class="overline">{{ line.product.category.name }}</span>
+              <h2><a href="{{ line.product.get_absolute_url }}">{{ line.product.name }}</a></h2>
+              <p>{{ line.unit_price|fcf }} / {{ line.product.unit }}{% if line.is_preorder %} <span class="pill pill--preorder">Précommande</span>{% endif %}</p>
+              {% if line.unavailable %}
+              <p class="form-error"><svg aria-hidden="true"><use href="#i-alert"></use></svg> Ce produit n’est plus commandable. Retirez-le pour continuer.</p>
+              {% elif line.stock_issue %}
+              <p class="form-error"><svg aria-hidden="true"><use href="#i-alert"></use></svg> Quantité supérieure au stock disponible ({{ line.product.stock_display }} {{ line.product.unit }}).</p>
+              {% endif %}
+            </div>
+          </div>
+          <div class="cart-line__qty">
+            <form method="post" action="{% url 'commerce:cart_update' %}" class="cart-qty-form">
+              {% csrf_token %}
+              <div class="qty" data-qty data-step="{{ line.product.step_quantity|unlocalize }}">
+                <button type="button" data-qty-btn="minus" aria-label="Diminuer la quantité de {{ line.product.name }}">−</button>
+                <label class="visually-hidden" for="qty-{{ line.product.pk }}">Quantité pour {{ line.product.name }}</label>
+                <input id="qty-{{ line.product.pk }}" type="number" name="qty_{{ line.product.pk }}" value="{{ line.quantity|unlocalize }}" min="{{ line.product.step_quantity|unlocalize }}" step="{{ line.product.step_quantity|unlocalize }}" inputmode="decimal" aria-label="Quantité de {{ line.product.name }}">
+                <button type="button" data-qty-btn="plus" aria-label="Augmenter la quantité de {{ line.product.name }}">+</button>
+              </div>
+              <button type="submit" class="cart-qty-form__save" aria-label="Enregistrer la quantité de {{ line.product.name }}" title="Mettre à jour la quantité"><svg aria-hidden="true"><use href="#i-check"></use></svg></button>
+            </form>
+            <span class="cart-line__unit">{{ line.product.unit }}</span>
+            <form method="post" action="{% url 'commerce:cart_remove' line.product.pk %}" class="cart-remove-form">
+              {% csrf_token %}
+              <button type="submit" class="cart-line__remove">Retirer</button>
+            </form>
+          </div>
+          <div class="cart-line__total">
+            <strong>{{ line.line_total|fcf }}</strong>
+            {% if line.is_preorder %}<small>Acompte : {{ line.deposit_due|fcf }}</small>{% endif %}
+          </div>
+        </article>
+        {% endfor %}
+
+        <div class="cart-actions">
+          <a href="{% url 'catalog:product_list' %}" class="text-link"><svg aria-hidden="true"><use href="#i-arrow-left"></use></svg> Continuer mes achats</a>
+          <form method="post" action="{% url 'commerce:cart_clear' %}">
+            {% csrf_token %}
+            <button type="submit" class="text-link text-link--muted">Vider le panier</button>
+          </form>
+        </div>
+      </div>
+
+      <aside class="summary-card" aria-label="Récapitulatif du panier">
+        <p class="eyebrow"><span class="eyebrow__line"></span> Récapitulatif</p>
+        <h2>Votre commande</h2>
+        <dl class="summary-lines">
+          <div><dt>Sous-total</dt><dd>{{ cart.subtotal|fcf }}</dd></div>
+          {% if cart.has_preorder %}
+          <div><dt>dont acompte de précommande</dt><dd>{{ cart.preorder_deposit|fcf }}</dd></div>
+          <div class="summary-lines__due"><dt>À régler en ligne</dt><dd>{{ cart.preorder_deposit|add:cart.in_stock_total|fcf }}</dd></div>
+          {% endif %}
+          {% if cart.pro_savings %}<div class="summary-lines__saving"><dt>Économie tarif pro</dt><dd>−{{ cart.pro_savings|fcf }}</dd></div>{% endif %}
+          <div><dt>Livraison</dt><dd>Calculée à l’étape suivante</dd></div>
+        </dl>
+        <div class="summary-total"><span>Total produits</span><strong>{{ cart.subtotal|fcf }}</strong></div>
+        {% if cart.has_preorder %}
+        <p class="summary-note"><svg aria-hidden="true"><use href="#i-calendar"></use></svg> Votre panier contient une précommande : vous réglez aujourd’hui l’acompte et les produits en stock. Le solde de la précommande est dû à la réception.</p>
+        {% endif %}
+        {% if cart.all_orderable %}
+        <a href="{% url 'commerce:checkout_delivery' %}" class="btn btn--terracotta btn--full btn--lg">Passer la commande <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+        {% else %}
+        <p class="summary-note summary-note--warning"><svg aria-hidden="true"><use href="#i-alert"></use></svg> Ajustez ou retirez les produits signalés pour pouvoir commander.</p>
+        <button type="button" class="btn btn--terracotta btn--full btn--lg" disabled>Passer la commande</button>
+        {% endif %}
+        <ul class="summary-assurance">
+          <li><svg aria-hidden="true"><use href="#i-shield"></use></svg> Prix recalculés côté serveur</li>
+          <li><svg aria-hidden="true"><use href="#i-calendar"></use></svg> Stock réservé le temps du paiement</li>
+          <li><svg aria-hidden="true"><use href="#i-info"></use></svg> Aperçu de démonstration — aucun débit réel</li>
+        </ul>
+      </aside>
+    </div>
+    {% else %}
+    <div class="empty-state empty-state--wide" data-reveal>
+      <span class="empty-state__icon"><svg aria-hidden="true"><use href="#i-basket"></use></svg></span>
+      <p class="eyebrow"><span class="eyebrow__line"></span> Votre panier est vide</p>
+      <h2>Un bon repas commence par une belle récolte.</h2>
+      <p>Parcourez les produits de saison et ajoutez ceux qui vous font envie. Vos articles vous attendent ici.</p>
+      <a href="{% url 'catalog:product_list' %}" class="btn btn--dark btn--lg">Découvrir le catalogue <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

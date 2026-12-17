@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% load fmt l10n %}
+{% block title %}{{ product.name }} — AIN Farm{% endblock %}
+{% block meta_description %}{{ product.tagline }} Découvrez {{ product.name }} de la ferme AIN Farm dans les Niayes : prix, saison, conservation et suivi du lot.{% endblock %}
+
+{% block content %}
+<section class="product-hero">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Fil d’Ariane">
+      <a href="{% url 'core:home' %}">Accueil</a><span>/</span>
+      <a href="{% url 'catalog:product_list' %}">Nos produits</a><span>/</span>
+      <a href="{% url 'catalog:product_list' %}?categorie={{ product.category.slug }}">{{ product.category.name }}</a><span>/</span>
+      <span aria-current="page">{{ product.name }}</span>
+    </nav>
+
+    <div class="product-detail">
+      <div class="product-detail__visual" style="--accent:{{ product.category.accent }};" data-reveal>
+        <div class="product-detail__badges">
+          <span class="pill pill--{{ product.status_key }}">{{ product.status_label }}</span>
+          {% if product.is_in_season %}<span class="pill pill--season"><svg aria-hidden="true"><use href="#i-sprout"></use></svg> De saison</span>{% endif %}
+        </div>
+        <img src="{{ product.display_image_url }}" alt="{{ product.name }} — illustration AIN Farm" width="760" height="760">
+        <div class="product-detail__caption"><span>{{ product.category.name }}</span><span>Illustration éditoriale{% if product.image %} · photo réelle{% endif %}</span></div>
+      </div>
+
+      <div class="product-detail__info" data-reveal>
+        <p class="eyebrow"><span class="eyebrow__line"></span> {{ product.category.name }}</p>
+        <h1>{{ product.name }}</h1>
+        <p class="product-detail__tagline">{{ product.tagline }}</p>
+        <div class="product-detail__description">{{ product.description|linebreaks }}</div>
+
+        <div class="product-buy">
+          <div class="product-buy__price">
+            <span class="product-buy__label">{% if is_pro and product.pro_price_xof %}Votre tarif professionnel{% else %}Prix à l’unité{% endif %}</span>
+            <div class="product-buy__amount">
+              {% if is_pro and product.pro_price_xof %}{{ product.pro_price_xof|fcf }}{% else %}{{ product.price_xof|fcf }}{% endif %}
+              <small>/ {{ product.unit }}</small>
+            </div>
+            {% if is_pro and product.pro_price_xof %}
+            <span class="product-buy__old">Prix public : {{ product.price_xof|fcf }} <b>−{{ product.pro_saving_percent }} %</b></span>
+            {% elif product.pro_price_xof %}
+            <span class="product-buy__old">Tarif professionnel : {{ product.pro_price_xof|fcf }} / {{ product.unit }}</span>
+            {% endif %}
+          </div>
+
+          {% if product.can_order %}
+          <form method="post" action="{% url 'commerce:cart_add' product.pk %}" class="product-buy__form" data-loading-form>
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{% url 'commerce:cart' %}">
+            <label class="form-label" for="product-qty">Quantité souhaitée <span>({{ product.unit }})</span></label>
+            <div class="product-buy__row">
+              <div class="qty qty--lg" data-qty data-step="{{ product.step_quantity|unlocalize }}">
+                <button type="button" data-qty-btn="minus" aria-label="Diminuer la quantité">−</button>
+                <label class="visually-hidden" for="product-qty">Quantité</label>
+                <input type="number" id="product-qty" name="quantity" value="{{ product.min_quantity|unlocalize }}" min="{{ product.min_quantity|unlocalize }}" step="{{ product.step_quantity|unlocalize }}" max="{{ product.stock_quantity|unlocalize }}" inputmode="decimal" required>
+                <button type="button" data-qty-btn="plus" aria-label="Augmenter la quantité">+</button>
+              </div>
+              <button type="submit" class="btn btn--terracotta btn--lg product-buy__submit">
+                {% if product.is_preorder %}Précommander{% else %}Ajouter au panier{% endif %}
+                <svg aria-hidden="true"><use href="#i-cart"></use></svg>
+              </button>
+            </div>
+            <p class="product-buy__hint">Minimum {{ product.min_display }} {{ product.unit }} · par palier de {{ product.step_display }} {{ product.unit }} · {{ product.stock_display }} {{ product.unit }} disponibles.</p>
+            {% if product.is_preorder %}
+            <div class="preorder-note">
+              <svg aria-hidden="true"><use href="#i-calendar"></use></svg>
+              <p><strong>Récolte prévue{% if product.expected_harvest_date %} en {{ product.expected_harvest_date|date:"F Y" }}{% endif %}.</strong> Un acompte de {{ product.deposit_percent }} % est demandé en ligne ; le solde sera réglé à la réception. Nous vous informerons de l’évolution de la récolte.</p>
+            </div>
+            {% endif %}
+          </form>
+          {% else %}
+          <div class="product-buy__unavailable">
+            <p><strong>Ce produit n’est pas disponible à la commande pour le moment.</strong></p>
+            <p>Inscrivez-vous à l’alerte récolte pour être prévenu dès son retour.</p>
+            <a href="{% url 'core:calendar' %}?produit={{ product.slug }}#alerte" class="btn btn--outline">M’alerter à la prochaine récolte <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+          </div>
+          {% endif %}
+        </div>
+
+        <dl class="product-facts">
+          <div><dt><svg aria-hidden="true"><use href="#i-calendar"></use></svg> Saison</dt><dd>{{ product.season_label|default:"Toute l’année" }}</dd></div>
+          <div><dt><svg aria-hidden="true"><use href="#i-leaf"></use></svg> Origine</dt><dd>Zone des Niayes, Sénégal</dd></div>
+          {% if product.conservation %}<div><dt><svg aria-hidden="true"><use href="#i-info"></use></svg> Conservation</dt><dd>{{ product.conservation }}</dd></div>{% endif %}
+        </dl>
+
+        <div class="product-detail__links">
+          <a href="{% url 'commerce:quote_request' %}?produit={{ product.slug }}" class="text-link">Demander un devis pour ce produit <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+          {% if whatsapp_url %}<a href="{{ whatsapp_url }}" target="_blank" rel="noopener" class="text-link">Poser une question sur WhatsApp <svg aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>{% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if current_lot %}
+<section class="section section--olive section--trace-band">
+  <div class="container">
+    <div class="trace-band" data-reveal>
+      <div class="trace-band__copy">
+        <p class="eyebrow eyebrow--light"><span class="eyebrow__line"></span> Traçabilité</p>
+        <h2>Ce produit a son <em>passeport de récolte.</em></h2>
+        <p>Parcelle, date de récolte, contrôles : retrouvez les informations enregistrées pour le lot <strong>{{ current_lot.code }}</strong>.</p>
+        <a href="{{ current_lot.get_absolute_url }}" class="btn btn--cream">Ouvrir le passeport de récolte <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+      </div>
+      <div class="trace-band__card">
+        <div class="trace-band__stamp"><svg aria-hidden="true"><use href="#i-scan"></use></svg></div>
+        <span>Lot</span>
+        <strong>{{ current_lot.code }}</strong>
+        <dl>
+          <div><dt>Parcelle</dt><dd>{{ current_lot.parcel_name }}</dd></div>
+          <div><dt>Récolté le</dt><dd>{{ current_lot.harvest_date|date:"d/m/Y" }}</dd></div>
+        </dl>
+        <p class="trace-band__demo">Données de démonstration</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if related %}
+<section class="section section--cream">
+  <div class="container">
+    <header class="section-head" data-reveal>
+      <div><p class="eyebrow"><span class="eyebrow__line"></span> À découvrir aussi</p><h2>Composez votre <em>panier.</em></h2></div>
+      <div class="section-head__aside"><p>D’autres récoltes à marier avec {{ product.name }} selon vos envies et la saison.</p><a href="{% url 'catalog:product_list' %}" class="text-link">Tout le catalogue <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></div>
+    </header>
+    <div class="product-grid">
+      {% for item in related %}{% with product=item %}{% include "partials/product_card.html" %}{% endwith %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

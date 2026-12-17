@@ -1,0 +1,54 @@
+{% extends "accounts/base_account.html" %}
+{% block title %}Compte professionnel — AIN Farm{% endblock %}
+
+{% block account_content %}
+<header class="account-head account-head--compact"><div><p class="eyebrow"><span class="eyebrow__line"></span> Offre professionnelle</p><h1>Vous cuisinez pour plusieurs.<br><em>Nous cultivons pour vous.</em></h1><p>Restaurants, cantines, grossistes et transformateurs : construisons ensemble un approvisionnement régulier, à la bonne saison.</p></div></header>
+
+{% if pro %}
+<section class="pro-account-status">
+  <div><span class="pro-account-status__icon"><svg aria-hidden="true"><use href="#i-briefcase"></use></svg></span><div><h2>{{ pro.company_name }}</h2><p>Demande enregistrée le {{ pro.created_at|date:"d F Y" }} · {{ pro.get_business_type_display }}</p></div></div>
+  <span class="order-status order-status--{% if pro.status == 'approved' %}confirmed{% elif pro.status == 'pending' %}pending_payment{% else %}cancelled{% endif %} order-status--lg">{{ pro.get_status_display }}</span>
+</section>
+{% endif %}
+
+{% if can_edit %}
+<div class="account-form-layout">
+  <section class="panel account-form-card">
+    <div class="panel__head"><h2>Présentez votre activité</h2><span><svg aria-hidden="true"><use href="#i-clipboard"></use></svg></span></div>
+    {% if pro.status == 'rejected' %}<div class="form-alert form-alert--info"><svg aria-hidden="true"><use href="#i-info"></use></svg><p>Votre précédente demande n’a pas été retenue. Vous pouvez la mettre à jour et la renvoyer ci-dessous.</p></div>{% endif %}
+    <p class="panel__intro">Ces informations nous aident à préparer une proposition adaptée. Rien n’est engagé avant notre échange.</p>
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="form-alert form-alert--error" role="alert">{% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}</div>{% endif %}
+      <div class="form-grid form-grid--2">
+        {% include "partials/field.html" with field=form.company_name %}
+        {% include "partials/field.html" with field=form.contact_name %}
+        {% include "partials/field.html" with field=form.phone %}
+        {% include "partials/field.html" with field=form.business_type %}
+        {% include "partials/field.html" with field=form.estimated_volume %}
+      </div>
+      {% include "partials/field.html" with field=form.products_needed %}
+      <div class="account-form-card__foot"><button type="submit" class="btn btn--terracotta">Envoyer ma demande <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></button></div>
+    </form>
+  </section>
+  <aside class="account-note account-note--olive">
+    <span><svg aria-hidden="true"><use href="#i-leaf"></use></svg></span>
+    <h3>Ce qui se passe ensuite</h3>
+    <ol class="mini-steps"><li><strong>Nous étudions votre besoin.</strong><span>Activité, volumes et produits recherchés.</span></li><li><strong>Nous vous rappelons.</strong><span>Pour préciser vos contraintes et vérifier nos capacités.</span></li><li><strong>Vous recevez une proposition.</strong><span>Prix, disponibilités et rythme de livraison.</span></li></ol>
+  </aside>
+</div>
+{% else %}
+<section class="panel pro-account-card">
+  <div class="panel__head"><h2>Votre demande</h2><span><svg aria-hidden="true"><use href="#i-briefcase"></use></svg></span></div>
+  <div class="order-info-grid">
+    <div><small>Raison sociale</small><strong>{{ pro.company_name }}</strong></div>
+    <div><small>Contact principal</small><strong>{{ pro.contact_name }}</strong><span>{{ pro.phone }}</span></div>
+    <div><small>Activité</small><strong>{{ pro.get_business_type_display }}</strong></div>
+    <div><small>Volume mensuel estimé</small><strong>{{ pro.estimated_volume }}</strong></div>
+    {% if pro.products_needed %}<div class="order-info-grid__wide"><small>Produits recherchés</small><span>{{ pro.products_needed }}</span></div>{% endif %}
+  </div>
+  <div class="form-alert form-alert--info"><svg aria-hidden="true"><use href="#i-info"></use></svg><p>{% if pro.status == 'approved' %}Votre compte professionnel est validé. Notre équipe vous fait bénéficier des conditions adaptées lors de votre prochaine commande ou demande de devis.{% else %}Votre demande est en cours d’étude. Notre équipe revient vers vous sous 24 h ouvrées ; vous ne pouvez pas la modifier pour le moment.{% endif %}</p></div>
+  <div class="account-form-card__foot"><a href="{% url 'commerce:quote_request' %}" class="btn btn--dark">Préparer une demande de devis <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a><a href="{% url 'commerce:professionals' %}" class="text-link">Voir l’offre professionnelle</a></div>
+</section>
+{% endif %}
+{% endblock %}

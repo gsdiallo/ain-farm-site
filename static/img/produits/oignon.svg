@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" role="img" aria-label="Illustration oignon"><defs>
+<radialGradient id="o1" cx="36%" cy="28%" r="85%"><stop stop-color="#F4D391"/><stop offset=".5" stop-color="#D4984F"/><stop offset="1" stop-color="#9B5A2A"/></radialGradient>
+<radialGradient id="o2" cx="35%" cy="26%" r="85%"><stop stop-color="#FBE3AC"/><stop offset=".48" stop-color="#DBA85F"/><stop offset="1" stop-color="#AA6B37"/></radialGradient>
+<radialGradient id="o3" cx="36%" cy="24%" r="86%"><stop stop-color="#F5DCBF"/><stop offset=".48" stop-color="#C98C68"/><stop offset="1" stop-color="#8A4E43"/></radialGradient>
+<linearGradient id="l3" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8B9A57"/><stop offset="1" stop-color="#536438"/></linearGradient>
+<radialGradient id="sh" cx="50%" cy="50%" r="50%"><stop stop-color="#2B1A12" stop-opacity=".26"/><stop offset="1" stop-color="#2B1A12" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="259" cy="428" rx="205" ry="34" fill="url(#sh)"/>
+<!-- pousses -->
+<path d="M280 158 C266 107 287 61 329 39 C319 85 327 112 302 162Z" fill="url(#l3)"/>
+<path d="M277 154 C296 111 311 79 331 43" fill="none" stroke="#D4D8A0" stroke-width="3" opacity=".55"/>
+<path d="M270 157 C232 121 211 99 183 91 C204 124 230 145 257 166Z" fill="url(#l3)"/>
+<!-- oignon arrière droit rosé -->
+<path d="M284 159 C324 173 360 214 365 270 C370 333 355 372 325 386 C300 397 273 378 266 327 C258 268 258 201 284 159Z" fill="url(#o3)"/>
+<path d="M293 175 C327 199 342 248 348 318" fill="none" stroke="#7B3F3E" stroke-width="3.5" opacity=".28"/>
+<path d="M281 171 C262 211 265 280 272 339" fill="none" stroke="#7B3F3E" stroke-width="3" opacity=".25"/>
+<ellipse cx="320" cy="244" rx="14" ry="33" transform="rotate(28 320 244)" fill="#FFF0DA" opacity=".25"/>
+<!-- oignon principal doré -->
+<path d="M251 155 C304 172 350 224 352 295 C354 355 324 390 273 395 C220 400 175 358 173 292 C171 229 202 175 251 155Z" fill="url(#o1)"/>
+<path d="M243 167 C215 205 203 264 207 339" fill="none" stroke="#8F5126" stroke-width="3.5" opacity=".3"/>
+<path d="M250 161 C239 214 241 299 252 386" fill="none" stroke="#8F5126" stroke-width="3" opacity=".28"/>
+<path d="M259 162 C290 213 300 282 292 385" fill="none" stroke="#8F5126" stroke-width="3" opacity=".27"/>
+<path d="M279 170 C327 212 337 280 323 359" fill="none" stroke="#8F5126" stroke-width="3" opacity=".22"/>
+<path d="M219 370 C238 380 280 384 303 372 M243 387 C264 391 284 389 298 384" fill="none" stroke="#6E3E22" stroke-width="2" opacity=".35"/>
+<ellipse cx="269" cy="236" rx="31" ry="17" transform="rotate(72 269 236)" fill="#FFE7AF" opacity=".27"/>
+<!-- oignon gauche clair -->
+<path d="M174 248 C146 218 85 225 70 287 C54 350 91 389 137 390 C183 390 201 347 194 297 C190 273 184 258 174 248Z" fill="url(#o2)"/>
+<path d="M157 266 C128 268 105 295 102 342 C101 358 104 370 111 380" fill="none" stroke="#A46A36" stroke-width="3" opacity=".33"/>
+<path d="M164 256 C150 305 150 349 161 382" fill="none" stroke="#A46A36" stroke-width="3" opacity=".28"/>
+<path d="M112 374 C130 382 153 382 170 376" fill="none" stroke="#7F4B24" stroke-width="2" opacity=".35"/>
+<path d="M158 250 C170 230 181 221 190 214 M164 252 C181 236 193 229 202 226" fill="none" stroke="#6D5734" stroke-width="5" stroke-linecap="round"/>
+<!-- racines -->
+<g fill="none" stroke="#805634" stroke-width="2" opacity=".8"><path d="M270 394 C268 405 275 413 271 422"/><path d="M278 394 C282 403 289 406 291 413"/><path d="M135 390 C133 399 138 405 135 411"/><path d="M143 390 C146 398 150 400 152 405"/><path d="M322 386 C319 395 323 402 320 408"/></g>
+</svg>

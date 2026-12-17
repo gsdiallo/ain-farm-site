@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% load fmt %}
+{% block title %}Lot {{ lot.code }} — {{ lot.product.name }} — AIN Farm{% endblock %}
+{% block meta_description %}Passeport de récolte du lot {{ lot.code }} de {{ lot.product.name }} : parcelle, date de récolte, suivi et contrôles consignés.{% endblock %}
+
+{% block content %}
+<section class="lot-page">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Fil d’Ariane"><a href="{% url 'core:home' %}">Accueil</a><span>/</span><a href="{% url 'core:traceability_home' %}">Traçabilité</a><span>/</span><span aria-current="page">{{ lot.code }}</span></nav>
+    {% if "AF-DEMO" in lot.code %}<div class="demo-notice demo-notice--compact" role="note"><span class="demo-notice__icon"><svg aria-hidden="true"><use href="#i-info"></use></svg></span><div><strong>Lot de démonstration</strong><p>Les informations de cette fiche sont fictives et servent à illustrer le passeport de récolte. Elles ne décrivent pas un lot réel de la ferme.</p></div></div>{% endif %}
+
+    <div class="lot-layout">
+      <div class="lot-main">
+        <header class="lot-header">
+          <div><p class="eyebrow"><span class="eyebrow__line"></span> Passeport de récolte</p><span class="lot-code">{{ lot.code }}</span><h1>{{ lot.product.name }}</h1><p>{{ lot.product.tagline }}</p></div>
+          <div class="lot-header__visual" style="--accent:{{ lot.product.category.accent }};"><img src="{{ lot.product.display_image_url }}" alt="Illustration de {{ lot.product.name }}" width="420" height="320"></div>
+        </header>
+
+        <section class="lot-section">
+          <div class="lot-section__head"><span class="lot-section__num">01</span><h2>Origine &amp; fraîcheur</h2></div>
+          <div class="lot-facts">
+            <div><span class="lot-facts__icon"><svg aria-hidden="true"><use href="#i-pin"></use></svg></span><small>Parcelle</small><strong>{{ lot.parcel_name }}</strong><p>Zone des Niayes, Sénégal</p></div>
+            <div><span class="lot-facts__icon"><svg aria-hidden="true"><use href="#i-sun"></use></svg></span><small>Date de récolte</small><strong>{{ lot.harvest_date|date:"d F Y" }}</strong><p>{{ lot.product.category.name }}</p></div>
+            <div><span class="lot-facts__icon"><svg aria-hidden="true"><use href="#i-box"></use></svg></span><small>Conditionnement</small><strong>{{ lot.packaging_date|date:"d F Y"|default:"À confirmer" }}</strong><p>Date consignée au lot</p></div>
+            <div><span class="lot-facts__icon"><svg aria-hidden="true"><use href="#i-user"></use></svg></span><small>Responsable du lot</small><strong>{{ lot.producer }}</strong><p>Équipe AIN Farm</p></div>
+          </div>
+        </section>
+
+        <section class="lot-section">
+          <div class="lot-section__head"><span class="lot-section__num">02</span><h2>Suivi &amp; soins consignés</h2></div>
+          <div class="lot-notes">
+            <div class="lot-note"><span class="lot-note__icon"><svg aria-hidden="true"><use href="#i-droplet"></use></svg></span><div><h3>Irrigation</h3><p>{{ lot.irrigation|default:"Non renseignée pour ce lot."|linebreaksbr }}</p></div></div>
+            <div class="lot-note"><span class="lot-note__icon"><svg aria-hidden="true"><use href="#i-leaf"></use></svg></span><div><h3>Traitements et soins enregistrés</h3><p>{{ lot.treatments|default:"Aucune information consignée."|linebreaksbr }}</p></div></div>
+          </div>
+        </section>
+
+        <section class="lot-section">
+          <div class="lot-section__head"><span class="lot-section__num">03</span><h2>Contrôles qualité</h2></div>
+          <div class="lot-checks"><span class="lot-checks__icon"><svg aria-hidden="true"><use href="#i-shield"></use></svg></span><p>{{ lot.quality_checks|default:"Aucun contrôle consigné pour ce lot."|linebreaksbr }}</p></div>
+        </section>
+
+        <div class="lot-next">
+          <div><p class="eyebrow"><span class="eyebrow__line"></span> Envie de découvrir ce produit ?</p><h2>{{ lot.product.name }}, de saison.</h2></div>
+          <div class="lot-next__actions">{% if lot.product.is_available %}<a href="{{ lot.product.get_absolute_url }}" class="btn btn--terracotta">Voir le produit <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>{% endif %}<a href="{% url 'core:traceability_home' %}" class="text-link">Chercher un autre lot</a></div>
+        </div>
+      </div>
+
+      <aside class="lot-side">
+        <div class="lot-ticket">
+          <div class="lot-ticket__top"><span>AIN Farm</span><span>Passeport de récolte</span></div>
+          <div class="lot-ticket__qr"><img src="{% url 'core:traceability_qr' lot.code %}" alt="QR code vers le passeport du lot {{ lot.code }}" width="220" height="220"></div>
+          <p>Scannez pour retrouver cette fiche</p>
+          <div class="lot-ticket__code"><small>Code du lot</small><strong>{{ lot.code }}</strong><button type="button" class="copy-button" data-copy="{{ lot.code }}" aria-label="Copier le code du lot"><svg aria-hidden="true"><use href="#i-copy"></use></svg></button></div>
+          <dl class="lot-ticket__meta"><div><dt>Fiche mise à jour</dt><dd>{{ lot.updated_at|date:"d/m/Y" }}</dd></div><div><dt>Statut</dt><dd>Publié</dd></div></dl>
+          <button type="button" class="btn btn--outline btn--full" onclick="window.print()"><svg aria-hidden="true"><use href="#i-download"></use></svg> Imprimer la fiche</button>
+        </div>
+        <div class="lot-side__help"><span><svg aria-hidden="true"><use href="#i-info"></use></svg></span><div><strong>Une question sur ce lot ?</strong><p>Contactez-nous en précisant la référence {{ lot.code }}.</p><a href="{% url 'core:contact' %}" class="text-link">Nous écrire <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></div></div>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Traçabilité — Passeport de récolte AIN Farm{% endblock %}
+{% block meta_description %}Saisissez le code d’un lot AIN Farm et découvrez son origine, sa date de récolte et les contrôles consignés.{% endblock %}
+
+{% block content %}
+<section class="trace-hero">
+  <div class="trace-hero__grid" aria-hidden="true"></div>
+  <div class="container trace-hero__inner">
+    <nav class="breadcrumbs breadcrumbs--light" aria-label="Fil d’Ariane"><a href="{% url 'core:home' %}">Accueil</a><span>/</span><span aria-current="page">Traçabilité</span></nav>
+    <div class="trace-hero__content" data-reveal>
+      <p class="eyebrow eyebrow--light"><span class="eyebrow__line"></span> Le passeport de récolte</p>
+      <h1>Un code.<br><em>Toute l’histoire d’un lot.</em></h1>
+      <p>Scannez le QR code présent sur votre emballage ou saisissez la référence du lot pour découvrir sa parcelle, sa date de récolte et les informations consignées.</p>
+      <form method="get" action="{% url 'core:traceability_home' %}#passeports" class="trace-search" role="search">
+        <label class="visually-hidden" for="lot-code">Code du lot</label>
+        <span class="trace-search__icon"><svg aria-hidden="true"><use href="#i-qr"></use></svg></span>
+        <input id="lot-code" type="text" name="code" value="{{ searched_code }}" placeholder="Ex. AF-DEMO-TOM-01" autocomplete="off" spellcheck="false" aria-describedby="lot-code-help">
+        <button type="submit" class="btn btn--lime">Trouver le lot <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+      </form>
+      <p id="lot-code-help" class="trace-hero__help"><svg aria-hidden="true"><use href="#i-info"></use></svg> Le code figure sur le passeport joint à votre commande. Sans code ? Choisissez un lot de démonstration ci-dessous.</p>
+    </div>
+    <div class="trace-hero__passport" aria-hidden="true" data-reveal>
+      <span class="trace-hero__sticker">DÉMO</span>
+      <div class="trace-hero__passport-head"><span>PASSEPORT DE RÉCOLTE</span><span>N° 001</span></div>
+      <div class="trace-hero__passport-line"></div>
+      <div class="trace-hero__passport-body">
+        <div><small>ORIGINE</small><strong>Niayes · Sénégal</strong></div>
+        <div><small>RÉCOLTÉ</small><strong>À la bonne saison</strong></div>
+        <div><small>SUIVI</small><strong>Parcelle · Lot</strong></div>
+        <div><small>ACCÈS</small><strong>Un scan</strong></div>
+      </div>
+      <div class="trace-hero__passport-qr" aria-hidden="true"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="4" fill="#F7F1E4"/><g fill="#163025"><path d="M8 8h26v26H8zM42 8h8v8h-8zM54 8h8v16h-8zM66 8h10v8H66zM80 8h12v12H80zM42 20h16v8H42zM68 24h12v8H68zM84 28h8v12h-8zM8 42h10v10H8zM22 42h8v18h-8zM34 42h12v8H34zM50 40h10v10H50zM64 40h8v8h-8zM76 44h16v8H76zM38 54h10v10H38zM54 54h8v16h-8zM66 52h8v12h-8zM80 56h12v8H80zM8 64h8v10H8zM20 64h12v8H20zM34 68h8v12h-8zM46 72h12v8H46zM64 68h8v8h-8zM78 70h14v10H78zM8 82h14v10H8zM26 80h10v12H26zM40 86h8v6h-8zM66 80h10v12H66zM82 86h10v6H82z"/><path fill="#F7F1E4" d="M13 13h16v16H13zM17 17h8v8h-8zM71 13h10v10H71zM75 17h2v2h-2z"/></g></svg></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--cream" id="passeports">
+  <div class="container">
+    <div class="section-head"><div><p class="eyebrow"><span class="eyebrow__line"></span> Passeports publiés</p><h2 class="display display--sm">Nos lots à <em>découvrir.</em></h2></div><p class="section-head__text">Chaque fiche présente uniquement les informations publiées pour le lot. Les lots de démonstration portent un code <code>AF-DEMO</code> et sont identifiés comme tels.</p></div>
+    {% if lots %}
+    <div class="lot-grid">
+      {% for lot in lots %}
+      <a href="{{ lot.get_absolute_url }}" class="lot-card" data-reveal>
+        <div class="lot-card__visual" style="--accent:{{ lot.product.category.accent }};"><img src="{{ lot.product.display_image_url }}" alt="" width="340" height="250" loading="lazy">{% if "AF-DEMO" in lot.code %}<span class="lot-card__demo">Lot de démonstration</span>{% endif %}</div>
+        <div class="lot-card__body"><span class="overline">{{ lot.product.category.name }}</span><h3>{{ lot.product.name }}</h3><code>{{ lot.code }}</code><dl><div><dt>Récolté le</dt><dd>{{ lot.harvest_date|date:"d/m/Y" }}</dd></div><div><dt>Parcelle</dt><dd>{{ lot.parcel_name }}</dd></div></dl><span class="lot-card__link">Ouvrir le passeport <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></span></div>
+      </a>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state empty-state--wide"><span class="empty-state__icon"><svg aria-hidden="true"><use href="#i-qr"></use></svg></span><h2>Aucun passeport publié pour le moment.</h2><p>Les fiches de lots apparaîtront ici dès leur publication. Revenez bientôt.</p></div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section section--sand">
+  <div class="container">
+    <div class="trace-explain">
+      <div class="trace-explain__title" data-reveal><p class="eyebrow"><span class="eyebrow__line"></span> Comment ça marche</p><h2 class="display display--sm">La transparence,<br><em>en trois gestes.</em></h2><p>Pas besoin de compte ni d’application : un téléphone avec appareil photo suffit.</p></div>
+      <ol class="trace-explain__steps">
+        <li data-reveal><span>01</span><div><h3>Repérez le code du lot</h3><p>Il se trouve sur le passeport de récolte accompagnant votre commande ou sur l’étiquette du produit.</p></div></li>
+        <li data-reveal><span>02</span><div><h3>Scannez le QR code</h3><p>Ou saisissez le code à la main sur cette page. La recherche ne tient pas compte des majuscules.</p></div></li>
+        <li data-reveal><span>03</span><div><h3>Consultez les faits consignés</h3><p>Parcelle, dates, irrigation, soins enregistrés, contrôles qualité et responsable du lot.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+{% endblock %}

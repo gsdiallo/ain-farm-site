@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Créer un compte — AIN Farm{% endblock %}
+{% block meta_description %}Créez votre espace client AIN Farm pour commander vos récoltes de saison et suivre vos commandes.{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+
+{% block content %}
+<section class="auth-shell">
+  <div class="auth-shell__container">
+    <div class="auth-visual auth-visual--signup" data-reveal>
+      <img src="{% static 'img/poivrons-niayes.jpg' %}" alt="Légumes frais récoltés dans les Niayes" width="800" height="1000">
+      <div class="auth-visual__shade"></div>
+      <div class="auth-visual__top"><span class="auth-visual__brand"><img src="{% static 'img/logo-ain-round.png' %}" alt="" width="52" height="52"> AIN FARM</span><span class="auth-visual__place">Niayes · Sénégal</span></div>
+      <div class="auth-visual__quote"><svg aria-hidden="true"><use href="#i-sparkles"></use></svg><p>Le bon goût<br><em>commence ici.</em></p><span>Votre panier de saison vous attend</span></div>
+    </div>
+    <div class="auth-panel auth-panel--wide" data-reveal>
+      <a href="{% url 'core:home' %}" class="auth-back"><svg aria-hidden="true"><use href="#i-arrow-left"></use></svg> Retour à l’accueil</a>
+      <div class="auth-panel__head"><p class="eyebrow"><span class="eyebrow__line"></span> Bienvenue</p><h1>Créons votre<br><em>espace client.</em></h1><p>Quelques informations suffisent pour commander plus simplement.</p></div>
+      {% if form.non_field_errors %}<div class="form-alert form-alert--error" role="alert">{% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}</div>{% endif %}
+      <form method="post" novalidate class="auth-form">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ next }}">
+        {{ form.website }}
+        <div class="form-grid form-grid--2">
+          {% include "partials/field.html" with field=form.first_name %}
+          {% include "partials/field.html" with field=form.last_name %}
+          {% include "partials/field.html" with field=form.email %}
+          {% include "partials/field.html" with field=form.phone %}
+          {% include "partials/field.html" with field=form.password1 %}
+          {% include "partials/field.html" with field=form.password2 %}
+        </div>
+        <label class="checkbox-row" for="{{ form.terms.id_for_label }}">{{ form.terms }}<span>{{ form.terms.label }}</span></label>
+        {% for error in form.terms.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+        <button type="submit" class="btn btn--terracotta btn--lg btn--full">Créer mon compte <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+      </form>
+      <p class="auth-switch">Vous avez déjà un compte ? <a href="{% url 'accounts:login' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Se connecter</a></p>
+    </div>
+  </div>
+</section>
+{% endblock %}

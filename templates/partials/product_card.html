@@ -1,0 +1,33 @@
+{% load static %}
+<article class="product-card{% if product.is_preorder %} product-card--preorder{% endif %}" data-reveal style="--accent:{{ product.category.accent|default:'#6b7744' }};">
+  <div class="product-card__media">
+    <div class="product-card__badges">
+      <span class="pill pill--{{ product.status_key }}">{{ product.status_label }}</span>
+    </div>
+    <a href="{{ product.get_absolute_url }}" class="product-card__visual" aria-label="Découvrir {{ product.name }}">
+      {% if product.display_image_url %}
+        <img src="{{ product.display_image_url }}" alt="{{ product.name }} — {{ product.category.name }} de la ferme AIN Farm" width="520" height="520" loading="lazy">
+      {% else %}
+        <span class="product-card__placeholder"><svg aria-hidden="true"><use href="#i-leaf"></use></svg></span>
+      {% endif %}
+    </a>
+    <span class="product-card__category">{{ product.category.name }}</span>
+  </div>
+  <div class="product-card__body">
+    <div class="product-card__meta"><span>{{ product.tagline|default:"Récolte des Niayes" }}</span></div>
+    <h3><a href="{{ product.get_absolute_url }}">{{ product.name }}</a></h3>
+    <div class="product-card__foot">
+      <p class="price"><small>à partir de</small> {{ product.min_display }} {{ product.unit }}<span class="price__unit">{{ product.price_xof|floatformat:0 }} FCFA / {{ product.unit }}</span></p>
+      {% if product.can_order %}
+      <form method="post" action="{% url 'commerce:cart_add' product.pk %}" class="quick-add">
+        {% csrf_token %}
+        <input type="hidden" name="quantity" value="{{ product.min_display }}">
+        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <button type="submit" class="round-btn" aria-label="Ajouter {{ product.name }} au panier — {{ product.min_display }}"><svg aria-hidden="true"><use href="#i-plus"></use></svg></button>
+      </form>
+      {% else %}
+      <a href="{{ product.get_absolute_url }}" class="round-btn round-btn--soft" aria-label="Voir {{ product.name }}"><svg aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+      {% endif %}
+    </div>
+  </div>
+</article>

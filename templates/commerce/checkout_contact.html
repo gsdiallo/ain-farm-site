@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load fmt %}
+{% block title %}Vos coordonnées — AIN Farm{% endblock %}
+
+{% block content %}
+<section class="checkout-page">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Fil d’Ariane"><a href="{% url 'core:home' %}">Accueil</a><span>/</span><a href="{% url 'commerce:cart' %}">Panier</a><span>/</span><span aria-current="page">Commande</span></nav>
+    {% include "commerce/_checkout_steps.html" with step=step %}
+    <div class="checkout-layout">
+      <div class="checkout-panel">
+        <p class="eyebrow"><span class="eyebrow__line"></span> Étape 2 sur 3</p>
+        <h1>Faisons connaissance,<br><em>pour bien vous livrer.</em></h1>
+        <p class="checkout-panel__lead">Ces informations nous servent uniquement à préparer et vous remettre votre commande. Les champs marqués d’un astérisque sont nécessaires.</p>
+
+        <div class="selected-mode">
+          <span class="selected-mode__icon"><svg aria-hidden="true"><use href="#i-{% if delivery.fulfillment == 'pickup' %}pin{% else %}truck{% endif %}"></use></svg></span>
+          <div><strong>{% if delivery.fulfillment == 'pickup' %}Retrait à la ferme{% else %}Livraison — {{ delivery.zone.name }}{% endif %}</strong><small>{{ delivery.delivery_date|date:"l d F Y" }} · {{ delivery.slot_label }}</small></div>
+          <a href="{% url 'commerce:checkout_delivery' %}" class="text-link">Modifier</a>
+        </div>
+
+        <form method="post" novalidate class="checkout-form">
+          {% csrf_token %}
+          {{ form.needs_delivery }}
+          {% if form.non_field_errors %}<div class="form-alert form-alert--error" role="alert">{% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}</div>{% endif %}
+          <fieldset class="form-section">
+            <legend class="form-section__title"><span>01</span> Qui recevra la commande ?</legend>
+            <div class="form-grid form-grid--2">
+              {% include "partials/field.html" with field=form.first_name %}
+              {% include "partials/field.html" with field=form.last_name %}
+              {% include "partials/field.html" with field=form.email %}
+              {% include "partials/field.html" with field=form.phone %}
+              {% include "partials/field.html" with field=form.company_name %}
+            </div>
+          </fieldset>
+          <fieldset class="form-section">
+            <legend class="form-section__title"><span>02</span> {% if delivery.fulfillment == 'delivery' %}Adresse de livraison{% else %}Précisions pour le retrait{% endif %}</legend>
+            <div class="form-grid form-grid--2">
+              {% include "partials/field.html" with field=form.address %}
+              {% include "partials/field.html" with field=form.city %}
+            </div>
+            {% include "partials/field.html" with field=form.instructions %}
+            {% if delivery.fulfillment == 'pickup' %}<p class="field-help">Le retrait se fait sur rendez-vous confirmé. Vous pouvez laisser ici une précision utile.</p>{% endif %}
+          </fieldset>
+          <div class="checkout-form__actions">
+            <a href="{% url 'commerce:checkout_delivery' %}" class="text-link"><svg aria-hidden="true"><use href="#i-arrow-left"></use></svg> Modifier la réception</a>
+            <button type="submit" class="btn btn--terracotta btn--lg">Continuer vers le paiement <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+          </div>
+        </form>
+      </div>
+      {% include "commerce/_checkout_aside.html" %}
+    </div>
+  </div>
+</section>
+{% endblock %}

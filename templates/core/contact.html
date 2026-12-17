@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Nous contacter — AIN Farm{% endblock %}
+{% block meta_description %}Une question sur nos produits, une commande ou un projet professionnel ? Écrivez à l’équipe AIN Farm.{% endblock %}
+
+{% block content %}
+<section class="contact-hero">
+  <div class="container contact-hero__grid">
+    <div data-reveal>
+      <nav class="breadcrumbs" aria-label="Fil d’Ariane"><a href="{% url 'core:home' %}">Accueil</a><span>/</span><span aria-current="page">Contact</span></nav>
+      <p class="eyebrow"><span class="eyebrow__line"></span> On vous écoute</p>
+      <h1>Une question ?<br><em>Parlons-en.</em></h1>
+      <p>Produit, commande, approvisionnement professionnel ou simple envie de nous connaître : notre équipe vous lit et vous répond.</p>
+      <ul class="contact-points">
+        <li><span><svg aria-hidden="true"><use href="#i-mail"></use></svg></span><div><small>Par e-mail</small><a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a><p>Réponse sous 24 h ouvrées.</p></div></li>
+        <li><span><svg aria-hidden="true"><use href="#i-phone"></use></svg></span><div><small>Par téléphone</small><a href="tel:{{ site.contact_phone|cut:" " }}">{{ site.contact_phone }}</a><p>{{ site.opening_hours }}</p></div></li>
+        <li><span><svg aria-hidden="true"><use href="#i-whatsapp"></use></svg></span><div><small>Sur WhatsApp</small><a href="https://wa.me/{{ public_whatsapp_number }}" target="_blank" rel="noopener">Ouvrir la conversation</a><p>Préférez le message écrit pour les demandes détaillées.</p></div></li>
+        <li><span><svg aria-hidden="true"><use href="#i-pin"></use></svg></span><div><small>La ferme</small><strong>{{ site.contact_address }}</strong><p><a href="{{ site.map_url }}" target="_blank" rel="noopener">Ouvrir la carte <svg aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a></p></div></li>
+      </ul>
+    </div>
+    <div class="contact-form-card" data-reveal>
+      <div class="contact-form-card__top"><span class="contact-form-card__icon"><svg aria-hidden="true"><use href="#i-mail"></use></svg></span><div><h2>Écrivez-nous</h2><p>Les champs marqués * sont obligatoires.</p></div></div>
+      {% if demo_mode %}<div class="contact-demo-note"><svg aria-hidden="true"><use href="#i-info"></use></svg> Coordination affichée à titre d’aperçu : l’adresse et les numéros définitifs restent à confirmer avant mise en ligne.</div>{% endif %}
+      <form method="post" novalidate class="contact-form">
+        {% csrf_token %}
+        {{ form.website }}
+        {% if form.non_field_errors %}<div class="form-alert form-alert--error" role="alert">{% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}</div>{% endif %}
+        <div class="form-grid form-grid--2">
+          {% include "partials/field.html" with field=form.name %}
+          {% include "partials/field.html" with field=form.email %}
+          {% include "partials/field.html" with field=form.phone %}
+          {% include "partials/field.html" with field=form.subject %}
+        </div>
+        {% include "partials/field.html" with field=form.message %}
+        <button type="submit" class="btn btn--terracotta btn--lg">Envoyer mon message <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+        <p class="contact-form__legal"><svg aria-hidden="true"><use href="#i-shield"></use></svg> Vos informations servent uniquement à vous répondre. Voir notre <a href="{% url 'core:privacy' %}">politique de confidentialité</a>.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="contact-map">
+  <div class="container">
+    <div class="contact-map__card">
+      <div class="contact-map__art" aria-hidden="true"><span class="contact-map__pin"><svg><use href="#i-pin"></use></svg></span><span class="contact-map__ring"></span><span class="contact-map__ring contact-map__ring--2"></span><i>Niayes</i><i>Mboro</i><i>Thiès</i><i>Dakar</i></div>
+      <div class="contact-map__copy"><p class="eyebrow"><span class="eyebrow__line"></span> Nous trouver</p><h2>Au cœur de la zone des Niayes.</h2><p>Le point de retrait exact vous est communiqué lors de la confirmation de votre commande. Pour un itinéraire, utilisez le lien de localisation.</p><a href="{{ site.map_url }}" target="_blank" rel="noopener" class="btn btn--dark">Voir sur la carte <svg aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% load fmt static %}
+{% block title %}AIN Farm Pro — Produits frais pour les professionnels{% endblock %}
+{% block meta_description %}Approvisionnez votre restaurant, hôtel, cantine ou commerce en produits frais des Niayes avec AIN Farm Pro : tarifs dédiés, volumes et demande de devis simple.{% endblock %}
+
+{% block content %}
+<section class="pro-hero">
+  <div class="pro-hero__grain" aria-hidden="true"></div>
+  <div class="container pro-hero__grid">
+    <div class="pro-hero__copy" data-reveal>
+      <span class="pro-label"><span></span> AIN Farm Pro · Professionnels</span>
+      <h1>Vos produits frais,<br><em>sans les imprévus.</em></h1>
+      <p>Restaurants, hôtels, cantines, revendeurs : construisons ensemble un approvisionnement fiable en produits des Niayes, avec des prix dédiés et un interlocuteur qui connaît votre commande.</p>
+      <div class="pro-hero__cta">
+        <a href="{% url 'commerce:quote_request' %}" class="btn btn--lime btn--lg">Demander un devis <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+        <a href="#offre-pro" class="btn btn--ghost-light btn--lg">Voir l’offre pro</a>
+      </div>
+      <div class="pro-hero__tags"><span><svg aria-hidden="true"><use href="#i-check"></use></svg> Sans engagement</span><span><svg aria-hidden="true"><use href="#i-check"></use></svg> Réponse sous 1 jour ouvré</span><span><svg aria-hidden="true"><use href="#i-check"></use></svg> Facture professionnelle</span></div>
+    </div>
+    <div class="pro-hero__visual" data-reveal>
+      <figure class="pro-hero__image"><img src="{% static 'img/recolte-panier.jpg' %}" alt="Panier de récolte fraîche" width="720" height="880" fetchpriority="high"></figure>
+      <div class="pro-float pro-float--top">
+        <span class="pro-float__icon"><svg aria-hidden="true"><use href="#i-truck"></use></svg></span>
+        <div><small>Pensé pour votre activité</small><strong>Volumes réguliers, livraison organisée</strong></div>
+      </div>
+      <div class="pro-float pro-float--bottom">
+        <div class="pro-float__avatars"><span>R</span><span>H</span><span>C</span></div>
+        <div><small>Vous êtes</small><strong>Restaurateur · Hôtelier · Cantine · Revendeur</strong></div>
+      </div>
+      <div class="pro-stamp" aria-hidden="true"><svg><use href="#icon-spinner"></use></svg><span>Des Niayes<br>à votre cuisine</span></div>
+    </div>
+  </div>
+  <div class="pro-hero__marquee" aria-hidden="true">
+    <div class="pro-hero__marquee-track">
+      <span>Frais</span><i>✦</i><span>Local</span><i>✦</i><span>De saison</span><i>✦</i><span>Traçable</span><i>✦</i><span>Frais</span><i>✦</i><span>Local</span><i>✦</i><span>De saison</span><i>✦</i><span>Traçable</span><i>✦</i>
+    </div>
+  </div>
+</section>
+
+<section class="section section--cream pro-intro">
+  <div class="container">
+    <div class="pro-intro__grid">
+      <div data-reveal><p class="eyebrow"><span class="eyebrow__line"></span> Le bon produit, au bon moment</p><h2 class="display display--sm">Votre cuisine mérite<br><em>le meilleur du champ.</em></h2></div>
+      <div class="pro-intro__text" data-reveal><p class="lead">Le goût d’un produit frais change tout. Mais pour un professionnel, la régularité compte tout autant : des quantités justes, des prix lisibles et une équipe qui répond.</p><p>AIN Farm Pro rassemble cette double exigence. Vous nous dites ce dont vous avez besoin ; nous construisons avec vous une offre claire, adaptée à votre carte, votre saisonnalité et votre rythme.</p><a href="{% url 'commerce:quote_request' %}" class="text-link text-link--arrow">Parlons de votre approvisionnement <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></div>
+    </div>
+    <div class="pro-pillars">
+      <article class="pro-pillar" data-reveal><span class="pro-pillar__num">01</span><span class="pro-pillar__icon"><svg aria-hidden="true"><use href="#i-leaf"></use></svg></span><h3>Une offre qui suit la saison</h3><p>Nous vous proposons les produits disponibles au bon moment et anticipons ensemble les précommandes.</p></article>
+      <article class="pro-pillar" data-reveal><span class="pro-pillar__num">02</span><span class="pro-pillar__icon"><svg aria-hidden="true"><use href="#i-truck"></use></svg></span><h3>Une logistique pensée</h3><p>Zone de livraison, créneau, volume et régularité : tout est cadré dans votre devis, noir sur blanc.</p></article>
+      <article class="pro-pillar" data-reveal><span class="pro-pillar__num">03</span><span class="pro-pillar__icon"><svg aria-hidden="true"><use href="#i-file"></use></svg></span><h3>Des documents en règle</h3><p>Devis, bons de commande et factures professionnelles pour un suivi comptable sans friction.</p></article>
+      <article class="pro-pillar" data-reveal><span class="pro-pillar__num">04</span><span class="pro-pillar__icon"><svg aria-hidden="true"><use href="#i-user"></use></svg></span><h3>Un interlocuteur unique</h3><p>Un seul contact pour vos questions, vos ajustements et le suivi de vos commandes.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--sand" id="offre-pro">
+  <div class="container">
+    <div class="section-head">
+      <div><p class="eyebrow"><span class="eyebrow__line"></span> Votre offre professionnelle</p><h2 class="display display--sm">Des tarifs dédiés,<br><em>sur les produits de saison.</em></h2></div>
+      <p class="section-head__text">Un aperçu de nos prix professionnels. Le devis final tient compte de vos volumes, de la livraison et de la disponibilité réelle.</p>
+    </div>
+    <div class="pro-products">
+      {% for product in products %}
+      <article class="pro-product" data-reveal>
+        <a href="{{ product.get_absolute_url }}" class="pro-product__visual" style="--accent:{{ product.category.accent }};" aria-label="Voir {{ product.name }}">
+          <img src="{{ product.display_image_url }}" alt="{{ product.name }}" width="400" height="300" loading="lazy">
+          {% if product.is_preorder %}<span class="pill pill--preorder">Sur précommande</span>{% else %}<span class="pill pill--fresh"><span></span> Disponible</span>{% endif %}
+        </a>
+        <div class="pro-product__body">
+          <span class="overline">{{ product.category.name }}</span>
+          <h3><a href="{{ product.get_absolute_url }}">{{ product.name }}</a></h3>
+          <p>{{ product.tagline }}</p>
+          <div class="pro-product__price"><div><small>Tarif professionnel</small><strong>{{ product.pro_price_xof|fcf }} <i>/ {{ product.unit }}</i></strong></div><div class="pro-product__public"><small>Prix public</small><span>{{ product.price_xof|fcf }}</span></div></div>
+          <a href="{% url 'commerce:quote_request' %}?type=order&amp;produit={{ product.slug }}" class="text-link text-link--arrow">Ajouter à ma demande <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+        </div>
+      </article>
+      {% empty %}
+      <p>Notre offre professionnelle est en cours de mise à jour. <a href="{% url 'commerce:quote_request' %}">Contactez-nous</a> pour votre besoin.</p>
+      {% endfor %}
+    </div>
+    <p class="pro-products__note"><svg aria-hidden="true"><use href="#i-info"></use></svg> Prix indicatifs de démonstration, exprimés en FCFA. Ils ne constituent pas une offre contractuelle. Le devis personnalisé fait foi.</p>
+  </div>
+</section>
+
+<section class="section section--dark pro-process-section">
+  <div class="container">
+    <div class="section-head section-head--light">
+      <div><p class="eyebrow eyebrow--light"><span class="eyebrow__line"></span> Simple comme une commande</p><h2 class="display display--sm">De votre besoin<br><em>à votre cuisine.</em></h2></div>
+      <p class="section-head__text">Quatre étapes claires, un seul contact. Vous gardez la maîtrise de ce que vous commandez.</p>
+    </div>
+    <ol class="pro-steps">
+      <li data-reveal><span class="pro-steps__num">01</span><span class="pro-steps__icon"><svg aria-hidden="true"><use href="#i-clipboard"></use></svg></span><h3>Vous partagez votre besoin</h3><p>Remplissez le formulaire de devis : produits, volumes approximatifs et fréquence souhaitée.</p></li>
+      <li data-reveal><span class="pro-steps__num">02</span><span class="pro-steps__icon"><svg aria-hidden="true"><use href="#i-file"></use></svg></span><h3>Nous construisons l’offre</h3><p>Nous vérifions la disponibilité, les quantités et la livraison, puis vous adressons une proposition claire.</p></li>
+      <li data-reveal><span class="pro-steps__num">03</span><span class="pro-steps__icon"><svg aria-hidden="true"><use href="#i-basket"></use></svg></span><h3>Vous validez</h3><p>Vous ajustez si besoin. À la validation, votre commande entre dans notre planning de préparation.</p></li>
+      <li data-reveal><span class="pro-steps__num">04</span><span class="pro-steps__icon"><svg aria-hidden="true"><use href="#i-truck"></use></svg></span><h3>Vous êtes livré</h3><p>Nous préparons, contrôlons et livrons au créneau convenu. La facture suit votre commande.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section section--cream">
+  <div class="container">
+    <div class="pro-faq">
+      <div class="pro-faq__intro" data-reveal><p class="eyebrow"><span class="eyebrow__line"></span> Questions fréquentes</p><h2 class="display display--sm">Vous vous demandez<br><em>peut-être…</em></h2><p>Une autre question ? Écrivez-nous, nous répondons avec plaisir.</p><a href="{% url 'commerce:quote_request' %}" class="btn btn--dark">Poser ma question <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></div>
+      <div class="pro-faq__list" data-accordion data-reveal>
+        <details class="faq-item" open><summary>Y a-t-il un volume minimum de commande ?<span></span></summary><div class="faq-item__answer"><p>Il n’y a pas de minimum imposé dans le formulaire. En revanche, la livraison et le tarif professionnel sont étudiés selon le volume et la zone. Indiquez-nous votre besoin réel : nous vous dirons ce qui est possible.</p></div></details>
+        <details class="faq-item"><summary>Puis-je commander chaque semaine ?<span></span></summary><div class="faq-item__answer"><p>Oui, c’est le principe d’un approvisionnement régulier. Précisez la fréquence souhaitée dans votre demande : nous organiserons la récurrence et le calendrier avec vous.</p></div></details>
+        <details class="faq-item"><summary>Livrez-vous à Dakar et dans les Niayes ?<span></span></summary><div class="faq-item__answer"><p>Les zones de livraison et leurs tarifs sont indiqués lors de la commande en ligne. Pour une adresse hors zone ou un besoin régulier, précisez votre localisation dans la demande de devis : nous étudierons la solution.</p></div></details>
+        <details class="faq-item"><summary>Quels moyens de paiement sont acceptés ?<span></span></summary><div class="faq-item__answer"><p>La boutique en ligne présentée ici est un aperçu : les paiements réels Wave, Orange Money et carte seront activés après raccordement à un prestataire agréé. Les modalités professionnelles (acompte, paiement à réception, virement) sont précisées dans le devis.</p></div></details>
+        <details class="faq-item"><summary>Puis-je obtenir une facture au nom de mon entreprise ?<span></span></summary><div class="faq-item__answer"><p>Oui. Renseignez la raison sociale et les informations de facturation utiles dans votre demande. La facture professionnelle est émise avec les références de votre structure.</p></div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pro-cta">
+  <div class="container pro-cta__inner" data-reveal>
+    <div><p class="eyebrow eyebrow--light"><span class="eyebrow__line"></span> Parlons de vos besoins</p><h2>Votre prochaine carte<br><em>commence au champ.</em></h2></div>
+    <div class="pro-cta__side"><p>Un devis clair, sans engagement. Décrivez-nous votre activité et vos volumes : nous revenons vers vous sous un jour ouvré.</p><a href="{% url 'commerce:quote_request' %}" class="btn btn--lime btn--lg">Demander mon devis <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></div>
+  </div>
+</section>
+{% endblock %}

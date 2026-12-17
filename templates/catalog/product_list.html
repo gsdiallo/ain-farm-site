@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% load fmt %}
+{% block title %}Nos produits frais des Niayes — AIN Farm{% endblock %}
+{% block meta_description %}Découvrez les légumes, fruits et racines d’AIN Farm : tomates, piments, aubergines, oignons, papayes et plus. Commandez selon la saison et la disponibilité.{% endblock %}
+
+{% block content %}
+<section class="page-hero page-hero--market">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Fil d’Ariane"><a href="{% url 'core:home' %}">Accueil</a><span>/</span><span aria-current="page">Nos produits</span></nav>
+    <div class="page-hero__split">
+      <div>
+        <p class="eyebrow"><span class="eyebrow__line"></span> Le marché de la ferme</p>
+        <h1>Nos récoltes,<br><em>au fil des saisons.</em></h1>
+      </div>
+      <div class="page-hero__aside">
+        <p>Des produits choisis au bon moment, proposés selon leur saison et leur disponibilité réelle. Ajoutez à votre panier, réservez une précommande ou demandez un devis pour vos volumes.</p>
+        <p class="page-hero__note"><svg aria-hidden="true"><use href="#i-info"></use></svg> Prix et disponibilités indicatifs dans cette démonstration.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--cream section--catalog">
+  <div class="container">
+    <nav class="category-pills" aria-label="Filtrer par catégorie">
+      <a href="{% url 'catalog:product_list' %}" class="category-pill{% if not current_category %} is-active{% endif %}">Tous les produits</a>
+      {% for category in categories %}
+      <a href="{% url 'catalog:product_list' %}?categorie={{ category.slug }}" class="category-pill{% if current_category.pk == category.pk %} is-active{% endif %}">{{ category.name }}</a>
+      {% endfor %}
+    </nav>
+
+    <form method="get" class="catalog-controls" role="search" aria-label="Rechercher et filtrer les produits">
+      <div class="catalog-controls__search">
+        <svg aria-hidden="true"><use href="#i-search"></use></svg>
+        <label class="visually-hidden" for="catalog-q">Rechercher un produit</label>
+        <input type="search" id="catalog-q" name="q" value="{{ query }}" placeholder="Rechercher : tomate, mangue, gombo…">
+      </div>
+      <div class="catalog-controls__select">
+        <label for="catalog-cat">Catégorie</label>
+        <select name="categorie" id="catalog-cat" data-filter-select>
+          <option value="">Toutes</option>
+          {% for category in categories %}<option value="{{ category.slug }}"{% if current_category.pk == category.pk %} selected{% endif %}>{{ category.name }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="catalog-controls__select">
+        <label for="catalog-dispo">Disponibilité</label>
+        <select name="dispo" id="catalog-dispo" data-filter-select>
+          <option value="">Toutes</option>
+          <option value="stock"{% if availability == "stock" %} selected{% endif %}>En stock</option>
+          <option value="precommande"{% if availability == "precommande" %} selected{% endif %}>Précommande</option>
+        </select>
+      </div>
+      <div class="catalog-controls__select">
+        <label for="catalog-saison">Saison</label>
+        <select name="saison" id="catalog-saison" data-filter-select>
+          <option value="">Toute l’année</option>
+          <option value="maintenant"{% if season == "maintenant" %} selected{% endif %}>De saison maintenant</option>
+          {% for number, name in months %}<option value="{{ number }}"{% if season == number|stringformat:"s" %} selected{% endif %}>{{ name }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="catalog-controls__select">
+        <label for="catalog-tri">Trier par</label>
+        <select name="tri" id="catalog-tri" data-filter-select>
+          <option value="featured"{% if sort == "featured" %} selected{% endif %}>Notre sélection</option>
+          <option value="name"{% if sort == "name" %} selected{% endif %}>Nom (A → Z)</option>
+          <option value="price_asc"{% if sort == "price_asc" %} selected{% endif %}>Prix croissant</option>
+          <option value="price_desc"{% if sort == "price_desc" %} selected{% endif %}>Prix décroissant</option>
+        </select>
+      </div>
+      <button type="submit" class="btn btn--dark catalog-controls__submit">Afficher <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+    </form>
+
+    <div class="catalog-summary">
+      <p><strong>{{ result_count }}</strong> produit{{ result_count|pluralize }} trouvé{{ result_count|pluralize }}{% if current_category %} dans « {{ current_category.name }} »{% endif %}{% if query %} pour « {{ query }} »{% endif %}</p>
+      {% if has_filters %}<a href="{% url 'catalog:product_list' %}" class="text-link">Réinitialiser les filtres <svg aria-hidden="true"><use href="#i-close"></use></svg></a>{% endif %}
+    </div>
+
+    {% if products %}
+    <div class="product-grid product-grid--catalog">
+      {% for product in products %}
+        {% include "partials/product_card.html" %}
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty-state empty-state--wide" data-reveal>
+      <span class="empty-state__icon"><svg aria-hidden="true"><use href="#i-sprout"></use></svg></span>
+      <h2>Aucune récolte ne correspond à cette recherche.</h2>
+      <p>Essayez un autre mot-clé, une autre saison ou parcourez l’ensemble de nos produits.</p>
+      <a href="{% url 'catalog:product_list' %}" class="btn btn--dark">Voir tout le catalogue <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+    </div>
+    {% endif %}
+
+    <div class="catalog-help" data-reveal>
+      <div>
+        <span class="catalog-help__icon"><svg aria-hidden="true"><use href="#i-briefcase"></use></svg></span>
+        <div><h2>Vous achetez pour un restaurant, un hôtel ou une boutique ?</h2><p>Parlons volumes, calibres, conditionnements et fréquence de livraison.</p></div>
+      </div>
+      <a href="{% url 'commerce:professionals' %}" class="btn btn--outline">Découvrir l’offre pro <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+    </div>
+  </div>
+</section>
+{% endblock %}

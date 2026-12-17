@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" role="img" aria-label="Illustration papaye"><defs>
+<radialGradient id="pwhole" cx="34%" cy="26%" r="86%"><stop stop-color="#C8D883"/><stop offset=".36" stop-color="#8BA552"/><stop offset=".76" stop-color="#5B773B"/><stop offset="1" stop-color="#3B522D"/></radialGradient>
+<linearGradient id="flesh" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFC45D"/><stop offset=".5" stop-color="#F58B38"/><stop offset="1" stop-color="#DE5C2F"/></linearGradient>
+<radialGradient id="cav" cx="50%" cy="48%" r="55%"><stop stop-color="#B3442D"/><stop offset=".5" stop-color="#D45E39"/><stop offset="1" stop-color="#EC8A3F"/></radialGradient>
+<radialGradient id="seed" cx="36%" cy="30%" r="70%"><stop stop-color="#81756C"/><stop offset=".45" stop-color="#352F31"/><stop offset="1" stop-color="#171417"/></radialGradient>
+<radialGradient id="sh" cx="50%" cy="50%" r="50%"><stop stop-color="#2B1A12" stop-opacity=".28"/><stop offset="1" stop-color="#2B1A12" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="260" cy="432" rx="208" ry="36" fill="url(#sh)"/>
+<!-- feuille -->
+<path d="M146 152 C99 122 65 82 68 42 C112 55 153 90 172 143Z" fill="#6D8449"/>
+<path d="M155 146 C128 112 101 79 73 49" fill="none" stroke="#D0DBA3" stroke-width="3" opacity=".65"/>
+<path d="M164 151 C144 104 151 56 186 21 C216 59 218 104 185 151Z" fill="#7B9250"/>
+<path d="M177 151 C173 111 180 70 190 33" fill="none" stroke="#D0DBA3" stroke-width="3" opacity=".6"/>
+<!-- fruit entier debout -->
+<g transform="rotate(9 335 245)">
+<path d="M330 98 C370 106 386 164 393 228 C401 292 398 349 376 381 C355 413 314 410 291 378 C266 342 258 284 274 213 C288 152 300 98 330 98Z" fill="url(#pwhole)"/>
+<path d="M328 109 C346 139 355 191 352 254 C349 307 334 353 315 394" fill="none" stroke="#DDE6AA" stroke-width="8" stroke-linecap="round" opacity=".26"/>
+<path d="M303 164 C286 213 282 274 289 329" fill="none" stroke="#344B2A" stroke-width="4" opacity=".28"/>
+<path d="M365 160 C386 219 388 284 373 342" fill="none" stroke="#344B2A" stroke-width="4" opacity=".24"/>
+<path d="M328 98 C327 85 331 73 340 63" fill="none" stroke="#4B5E34" stroke-width="9" stroke-linecap="round"/>
+<ellipse cx="308" cy="237" rx="12" ry="45" transform="rotate(-5 308 237)" fill="#FFF5C9" opacity=".2"/>
+</g>
+<!-- moitié avant -->
+<g transform="rotate(-17 250 305)">
+<path d="M248 178 C289 167 316 217 316 290 C317 354 309 419 276 448 C250 471 218 456 197 417 C166 360 167 267 195 211 C207 187 226 183 248 178Z" fill="#6E8B43"/>
+<path d="M247 193 C281 186 298 231 298 294 C299 349 290 408 266 432 C247 450 226 437 209 402 C183 351 183 271 208 220 C219 200 232 196 247 193Z" fill="url(#flesh)"/>
+<path d="M244 224 C251 272 248 343 237 406 C223 369 211 326 212 284 C213 252 223 228 244 224Z" fill="url(#cav)"/>
+<g fill="url(#seed)">
+<circle cx="230" cy="248" r="8"/><circle cx="246" cy="263" r="9"/><circle cx="226" cy="275" r="9"/><circle cx="242" cy="291" r="10"/><circle cx="223" cy="303" r="9"/><circle cx="239" cy="320" r="10"/><circle cx="225" cy="334" r="9"/><circle cx="238" cy="351" r="9"/><circle cx="228" cy="367" r="8"/><circle cx="237" cy="384" r="7"/><circle cx="242" cy="278" r="7"/><circle cx="234" cy="314" r="6"/>
+</g>
+<path d="M255 215 C282 219 283 287 279 332" fill="none" stroke="#FFE3A5" stroke-width="5" stroke-linecap="round" opacity=".45"/>
+<g fill="#FFF1BF" opacity=".45"><circle cx="267" cy="396" r="2.5"/><circle cx="258" cy="248" r="2"/><circle cx="271" cy="305" r="2"/></g>
+</g>
+</svg>

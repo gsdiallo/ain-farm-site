@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Accès refusé — AIN Farm{% endblock %}
+{% block body_class %}error-page{% endblock %}
+
+{% block content %}
+<section class="error-shell">
+  <div class="container error-shell__grid">
+    <div class="error-art error-art--403" aria-hidden="true"><span class="error-art__code">4</span><span class="error-art__sun"><svg><use href="#i-lock"></use></svg></span><span class="error-art__code">3</span></div>
+    <div class="error-copy"><p class="eyebrow"><span class="eyebrow__line"></span> Accès protégé</p><h1>Cette porte ne s’ouvre<br><em>pas depuis ici.</em></h1><p>Vous n’avez pas les autorisations nécessaires pour consulter cette page. Si vous pensez qu’il s’agit d’une erreur, contactez notre équipe.</p><div class="error-copy__actions"><a href="{% url 'core:home' %}" class="btn btn--dark">Retour à l’accueil <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>{% if not user.is_authenticated %}<a href="{% url 'accounts:login' %}" class="btn btn--outline">Se connecter</a>{% endif %}</div></div>
+  </div>
+</section>
+{% endblock %}

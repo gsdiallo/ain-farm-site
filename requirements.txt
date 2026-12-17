@@ -1,0 +1,11 @@
+Django>=5.2,<5.3
+qrcode[pil]>=8,<9
+python-dotenv>=1,<2
+whitenoise>=6,<7
+openpyxl>=3.1,<4
+reportlab>=4.2,<5
+django-otp>=1.5,<2
+# Production PostgreSQL
+psycopg[binary]>=3.2,<4
+# Tests navigateur (facultatif en production)
+playwright>=1.50,<2

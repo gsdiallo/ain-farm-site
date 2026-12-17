@@ -1,0 +1,23 @@
+.venv/
+.tmp/
+__pycache__/
+*.py[cod]
+db.sqlite3
+.env
+media/
+staticfiles/
+test-results/
+playwright-report/
+*.log
+
+# Système
+.DS_Store
+Thumbs.db
+
+# Documents de cadrage et chantier ERP séparé (non publiés avec le site)
+/erp/
+/tdr-v1-assets/
+/TDR —*
+/Cahier des charges —*
+*.docx
+*.pdf

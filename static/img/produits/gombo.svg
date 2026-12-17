@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" role="img" aria-label="Illustration gombo"><defs>
+<linearGradient id="go1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#A7BB6B"/><stop offset=".45" stop-color="#6F8B47"/><stop offset="1" stop-color="#3B5631"/></linearGradient>
+<linearGradient id="go2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#C4D186"/><stop offset=".5" stop-color="#819D54"/><stop offset="1" stop-color="#48653A"/></linearGradient>
+<radialGradient id="cut" cx="42%" cy="40%" r="65%"><stop stop-color="#F4EDC6"/><stop offset=".7" stop-color="#D8D49A"/><stop offset="1" stop-color="#83985A"/></radialGradient>
+<radialGradient id="seed" cx="40%" cy="35%" r="70%"><stop stop-color="#FFF8E3"/><stop offset="1" stop-color="#C6BA8A"/></radialGradient>
+<radialGradient id="sh" cx="50%" cy="50%" r="50%"><stop stop-color="#2B1A12" stop-opacity=".25"/><stop offset="1" stop-color="#2B1A12" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="260" cy="432" rx="206" ry="34" fill="url(#sh)"/>
+<!-- grande feuille lobée -->
+<path d="M280 129 C317 75 382 69 430 103 C420 120 405 127 408 145 C382 146 373 171 349 171 C327 197 282 178 271 148Z" fill="url(#go2)"/>
+<g fill="none" stroke="#DFE7B4" stroke-width="2.4" opacity=".6"><path d="M282 145 C325 116 370 102 419 106"/><path d="M323 119 C329 103 331 92 333 82"/><path d="M352 111 C362 128 376 138 398 140"/></g>
+<!-- trois gombos en éventail -->
+<g transform="rotate(-38 268 290)">
+<path d="M249 123 C226 191 225 288 239 377 C245 415 252 443 260 462 C270 426 279 383 281 342 C285 262 276 189 264 127 C260 112 254 112 249 123Z" fill="url(#go1)"/>
+<path d="M253 138 C245 226 248 346 260 444" fill="none" stroke="#D4DD9A" stroke-width="4" opacity=".55"/><path d="M270 146 C278 238 274 337 265 414" fill="none" stroke="#29462C" stroke-width="4" opacity=".23"/><path d="M257 126 C253 112 249 101 244 91 C252 96 260 105 265 122Z" fill="#465D34"/>
+</g>
+<g transform="rotate(8 264 287)">
+<path d="M250 129 C225 200 220 294 232 381 C238 419 243 444 251 460 C264 424 275 378 276 335 C276 253 275 184 267 131 C264 114 255 115 250 129Z" fill="url(#go2)"/>
+<path d="M253 145 C240 234 238 342 249 438" fill="none" stroke="#E2E8B4" stroke-width="3.5" opacity=".55"/><path d="M268 150 C280 238 269 342 258 413" fill="none" stroke="#29462C" stroke-width="4" opacity=".25"/><path d="M257 132 C254 114 250 103 245 92 C252 96 263 108 271 127Z" fill="#465D34"/>
+</g>
+<g transform="rotate(49 267 280)">
+<path d="M249 127 C228 194 227 280 240 365 C246 400 253 426 261 444 C273 409 282 364 282 325 C283 250 273 182 264 129 C259 113 253 113 249 127Z" fill="url(#go1)"/>
+<path d="M252 140 C244 225 247 334 259 427" fill="none" stroke="#D4DD9A" stroke-width="4" opacity=".5"/><path d="M269 147 C279 229 273 326 264 399" fill="none" stroke="#29462C" stroke-width="4" opacity=".25"/><path d="M255 129 C253 111 248 100 243 90 C251 95 260 105 268 124Z" fill="#465D34"/>
+</g>
+<!-- coupe en étoile -->
+<g>
+<circle cx="350" cy="368" r="72" fill="#4B6638"/>
+<circle cx="350" cy="368" r="63" fill="url(#cut)"/>
+<g fill="url(#seed)" stroke="#AEA276" stroke-width="2">
+<path d="M350 332 C364 344 364 356 350 366 C337 356 337 344 350 332Z"/>
+<path d="M350 404 C337 393 337 380 350 370 C364 381 364 393 350 404Z"/>
+<path d="M314 368 C326 355 339 355 350 368 C338 382 326 382 314 368Z"/>
+<path d="M386 368 C374 382 362 382 350 368 C362 355 374 355 386 368Z"/>
+<path d="M325 344 C337 339 349 345 352 360 C338 366 326 358 325 344Z"/>
+<path d="M375 392 C362 398 351 393 348 377 C361 372 374 380 375 392Z"/>
+<path d="M375 344 C366 356 357 361 350 360 C351 346 363 339 375 344Z"/>
+<path d="M326 393 C325 380 335 372 348 376 C349 391 337 398 326 393Z"/>
+</g>
+<circle cx="350" cy="368" r="12" fill="#EFE8C0"/>
+<path d="M305 330 C322 303 352 293 381 303" fill="none" stroke="#FFF7DF" stroke-width="5" stroke-linecap="round" opacity=".35"/>
+</g>
+<g fill="#E8EFBF" opacity=".4"><circle cx="176" cy="316" r="2"/><circle cx="156" cy="366" r="2.4"/><circle cx="392" cy="286" r="1.6"/></g>
+</svg>

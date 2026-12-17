@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% load static fmt %}
+{% block title %}Demande de devis professionnel — AIN Farm{% endblock %}
+{% block meta_description %}Décrivez votre besoin en produits frais : AIN Farm vous prépare un devis adapté à votre activité.{% endblock %}
+
+{% block content %}
+<section class="quote-hero">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Fil d’Ariane"><a href="{% url 'core:home' %}">Accueil</a><span>/</span><a href="{% url 'commerce:professionals' %}">Professionnels</a><span>/</span><span aria-current="page">Demande de devis</span></nav>
+    <div class="quote-hero__grid">
+      <div><p class="eyebrow"><span class="eyebrow__line"></span> Votre demande, notre point de départ</p><h1>Un devis clair,<br><em>à votre mesure.</em></h1><p>Quelques minutes suffisent pour nous expliquer votre activité et vos besoins. Plus votre demande est précise, plus notre proposition sera juste.</p></div>
+      <aside class="quote-steps-card" aria-label="Les étapes de votre demande">
+        <h2>Ce qui se passe ensuite</h2>
+        <ol><li><span>1</span><div><strong>Vous envoyez votre demande</strong><p>Elle nous arrive directement dans notre espace de suivi.</p></div></li><li><span>2</span><div><strong>Nous vous rappelons si besoin</strong><p>Pour préciser volumes, disponibilités ou livraison.</p></div></li><li><span>3</span><div><strong>Vous recevez une proposition</strong><p>Claire, détaillée et sans engagement de votre part.</p></div></li></ol>
+        <p class="quote-steps-card__note"><svg aria-hidden="true"><use href="#i-clock"></use></svg> Objectif de réponse : 1 jour ouvré.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="section section--cream section--top quote-section">
+  <div class="container">
+    <form method="post" novalidate class="quote-form" data-quote-form>
+      {% csrf_token %}
+      {{ form.website }}
+      {% if form.non_field_errors %}<div class="form-alert form-alert--error" role="alert">{% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}</div>{% endif %}
+
+      <section class="quote-block">
+        <div class="quote-block__head"><span class="quote-block__num">01</span><div><h2>Votre besoin</h2><p>Dites-nous quel type d’accompagnement vous recherchez.</p></div></div>
+        <div class="form-grid form-grid--2">
+          {% include "partials/field.html" with field=form.buyer_type %}
+          {% include "partials/field.html" with field=form.request_type %}
+        </div>
+        <div data-formset data-formset-prefix="items">
+          {{ formset.management_form }}
+          {% if formset.non_form_errors %}<div class="form-alert form-alert--error" role="alert">{% for error in formset.non_form_errors %}<p>{{ error }}</p>{% endfor %}</div>{% endif %}
+          <div class="quote-items__head"><h3>Produits souhaités</h3><span>Quantités approximatives acceptées</span></div>
+          <div data-formset-rows>
+            {% for item_form in formset %}
+            <div class="quote-item" data-formset-row>
+              {% for hidden in item_form.hidden_fields %}{{ hidden }}{% endfor %}
+              <div class="form-grid form-grid--three">
+                {% include "partials/field.html" with field=item_form.product %}
+                {% include "partials/field.html" with field=item_form.quantity %}
+                {% include "partials/field.html" with field=item_form.note %}
+              </div>
+              <label class="quote-item__delete">{{ item_form.DELETE }} <span>Retirer ce produit</span></label>
+              <button type="button" class="quote-item__remove" data-formset-remove><svg aria-hidden="true"><use href="#i-close"></use></svg> Retirer</button>
+            </div>
+            {% endfor %}
+          </div>
+          <p class="quote-items__empty" data-formset-empty hidden>Vous n’avez pas encore ajouté de produit. Vous pouvez en ajouter un ci-dessous, ou simplement décrire votre besoin dans le message.</p>
+          <button type="button" class="quote-items__add" data-formset-add><svg aria-hidden="true"><use href="#i-plus"></use></svg> Ajouter un produit</button>
+          <template data-formset-template>
+            <div class="quote-item" data-formset-row>
+              {% for hidden in formset.empty_form.hidden_fields %}{{ hidden }}{% endfor %}
+              <div class="form-grid form-grid--three">
+                {% include "partials/field.html" with field=formset.empty_form.product %}
+                {% include "partials/field.html" with field=formset.empty_form.quantity %}
+                {% include "partials/field.html" with field=formset.empty_form.note %}
+              </div>
+              <label class="quote-item__delete">{{ formset.empty_form.DELETE }} <span>Retirer ce produit</span></label>
+              <button type="button" class="quote-item__remove" data-formset-remove><svg aria-hidden="true"><use href="#i-close"></use></svg> Retirer</button>
+            </div>
+          </template>
+        </div>
+      </section>
+
+      <section class="quote-block">
+        <div class="quote-block__head"><span class="quote-block__num">02</span><div><h2>Votre structure</h2><p>Pour vous répondre avec la bonne proposition.</p></div></div>
+        <div class="form-grid form-grid--2">
+          {% include "partials/field.html" with field=form.name %}
+          {% include "partials/field.html" with field=form.organization %}
+          {% include "partials/field.html" with field=form.email %}
+          {% include "partials/field.html" with field=form.phone %}
+          {% include "partials/field.html" with field=form.delivery_location %}
+          {% include "partials/field.html" with field=form.desired_date %}
+        </div>
+      </section>
+
+      <section class="quote-block">
+        <div class="quote-block__head"><span class="quote-block__num">03</span><div><h2>Le mot de la fin</h2><p>Fréquence, contraintes, précisions : c’est le moment.</p></div></div>
+        {% include "partials/field.html" with field=form.message %}
+        <label class="quote-consent"><input type="checkbox" required> <span>J’accepte que ces informations soient utilisées pour répondre à ma demande. Aucune donnée n’est transmise à des tiers dans cet aperçu.</span></label>
+        {% for error in form.message.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+      </section>
+
+      <div class="quote-form__submit">
+        <p><svg aria-hidden="true"><use href="#i-shield"></use></svg> Votre demande est enregistrée de façon sécurisée. Les champs marqués * sont obligatoires.</p>
+        <button type="submit" class="btn btn--terracotta btn--lg" data-loading-label="Envoi en cours…">Envoyer ma demande de devis <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

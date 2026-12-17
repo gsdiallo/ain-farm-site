@@ -1,0 +1,29 @@
+{% load fmt %}
+<aside class="summary-card summary-card--checkout" aria-label="Récapitulatif de la commande">
+  <p class="eyebrow"><span class="eyebrow__line"></span> Votre commande</p>
+  <h2>Récapitulatif</h2>
+  <ul class="summary-items">
+    {% for line in cart.lines %}
+    <li>
+      <span class="summary-items__thumb"><img src="{{ line.product.display_image_url }}" alt="" width="56" height="56" loading="lazy"><b>{{ line.quantity_display }}</b></span>
+      <span class="summary-items__name"><strong>{{ line.product.name }}</strong><small>{{ line.unit_price|fcf }} / {{ line.product.unit }}{% if line.is_preorder %} · précommande{% endif %}</small></span>
+      <span class="summary-items__price">{{ line.line_total|fcf }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+  <dl class="summary-lines">
+    <div><dt>Sous-total</dt><dd>{{ cart.subtotal|fcf }}</dd></div>
+    {% if delivery_fee is not None %}<div><dt>Livraison</dt><dd>{% if delivery_fee %}{{ delivery_fee|fcf }}{% else %}Offerte{% endif %}</dd></div>{% endif %}
+    {% if cart.has_preorder %}<div><dt>dont acompte précommande</dt><dd>{{ cart.preorder_deposit|fcf }}</dd></div>{% endif %}
+  </dl>
+  <div class="summary-total"><span>Total{% if total %} commande{% endif %}</span><strong>{% if total %}{{ total|fcf }}{% else %}{{ cart.subtotal|fcf }}{% endif %}</strong></div>
+  {% if due_now is not None %}
+  <div class="summary-due"><span>À régler aujourd’hui</span><strong>{{ due_now|fcf }}</strong></div>
+  {% endif %}
+  {% if cart.has_preorder %}<p class="summary-note"><svg aria-hidden="true"><use href="#i-calendar"></use></svg> Le solde des précommandes est réglé à la réception.</p>{% endif %}
+  <ul class="summary-assurance">
+    <li><svg aria-hidden="true"><use href="#i-shield"></use></svg> Paiement sécurisé, montant vérifié côté serveur</li>
+    <li><svg aria-hidden="true"><use href="#i-clock"></use></svg> Stock réservé {{ cart_reservation|default:"le temps du paiement" }}</li>
+  </ul>
+  <a href="{% url 'commerce:cart' %}" class="summary-edit"><svg aria-hidden="true"><use href="#i-arrow-left"></use></svg> Modifier mon panier</a>
+</aside>

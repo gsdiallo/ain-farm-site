@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Le journal de la ferme — AIN Farm{% endblock %}
+{% block meta_description %}Actualités, conseils de saison et nouvelles des récoltes AIN Farm dans les Niayes.{% endblock %}
+
+{% block content %}
+<section class="journal-hero">
+  <div class="container journal-hero__inner">
+    <div data-reveal><p class="eyebrow"><span class="eyebrow__line"></span> Le journal de la ferme</p><h1>Des nouvelles du champ,<br><em>des idées pour votre table.</em></h1><p>Le rythme des saisons, les récoltes qui arrivent, nos gestes et nos recettes : prenez place au journal d’AIN Farm.</p></div>
+    <div class="journal-hero__stamp" aria-hidden="true"><svg><use href="#icon-spinner"></use></svg><span>AIN Farm<br>Journal</span></div>
+  </div>
+</section>
+
+<section class="section section--cream section--top">
+  <div class="container">
+    {% if posts %}
+    <div class="journal-featured-wrap">
+      {% for post in posts %}
+      {% if forloop.first %}
+      <article class="journal-featured" data-reveal>
+        <a class="journal-featured__visual journal-visual--{{ post.cover_style }}" href="{{ post.get_absolute_url }}" aria-label="Lire : {{ post.title }}">
+          {% if post.cover_image %}<img src="{{ post.cover_image.url }}" alt="" width="900" height="600" loading="lazy">{% else %}<img src="{% static 'img/recolte-panier.jpg' %}" alt="" width="900" height="600" loading="lazy">{% endif %}
+          <span class="journal-featured__tag">À la une</span>
+          <span class="journal-featured__date"><strong>{{ post.published_at|date:"d" }}</strong><small>{{ post.published_at|date:"M Y" }}</small></span>
+        </a>
+        <div class="journal-featured__body"><span class="overline">{{ post.category }} · {{ post.published_at|date:"d F Y" }}</span><h2><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h2><p>{{ post.excerpt }}</p><div class="journal-featured__foot"><span>Par {{ post.author }}</span><a href="{{ post.get_absolute_url }}" class="btn btn--dark">Lire l’article <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></div></div>
+      </article>
+      {% endif %}
+      {% endfor %}
+    </div>
+    <div class="journal-grid">
+      {% for post in posts %}
+      {% if not forloop.first %}
+      <article class="journal-card" data-reveal>
+        <a class="journal-card__visual journal-visual--{{ post.cover_style }}" href="{{ post.get_absolute_url }}" tabindex="-1" aria-hidden="true">
+          {% if post.cover_image %}<img src="{{ post.cover_image.url }}" alt="" width="640" height="420" loading="lazy">{% else %}<img src="{% static 'img/marche-niayes.jpg' %}" alt="" width="640" height="420" loading="lazy">{% endif %}
+          <span class="journal-card__category">{{ post.category }}</span>
+        </a>
+        <div class="journal-card__body"><time datetime="{{ post.published_at|date:'c' }}">{{ post.published_at|date:"d F Y" }}</time><h3><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3><p>{{ post.excerpt|truncatechars:150 }}</p><a href="{{ post.get_absolute_url }}" class="text-link text-link--arrow">Lire la suite <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></div>
+      </article>
+      {% endif %}
+      {% endfor %}
+    </div>
+    {% if page_obj.has_other_pages %}
+    <nav class="pagination" aria-label="Pagination des actualités">
+      {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}" class="pagination__arrow" aria-label="Page précédente"><svg aria-hidden="true"><use href="#i-arrow-left"></use></svg></a>{% endif %}
+      {% for num in page_obj.paginator.page_range %}{% if num == page_obj.number %}<span class="is-current" aria-current="page">{{ num }}</span>{% else %}<a href="?page={{ num }}">{{ num }}</a>{% endif %}{% endfor %}
+      {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}" class="pagination__arrow" aria-label="Page suivante"><svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>{% endif %}
+    </nav>
+    {% endif %}
+    {% else %}
+    <div class="empty-state empty-state--wide"><span class="empty-state__icon"><svg aria-hidden="true"><use href="#i-leaf"></use></svg></span><h2>Le journal s’écrit doucement.</h2><p>De nouveaux articles arriveront bientôt sur le rythme des récoltes et les nouvelles de la ferme.</p><a href="{% url 'catalog:product_list' %}" class="btn btn--dark">Découvrir le marché</a></div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

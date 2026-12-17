@@ -1,0 +1,110 @@
+{% load static %}
+<!doctype html>
+<html lang="fr" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}AIN Farm — Ferme des Niayes au Sénégal{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}AIN Farm cultive légumes, fruits et racines dans les Niayes. Découvrez nos récoltes de saison et commandez en circuit court.{% endblock %}">
+  <meta name="theme-color" content="#243323">
+  <link rel="canonical" href="{{ request.build_absolute_uri }}">
+  <meta property="og:title" content="{% block og_title %}AIN Farm — Le goût des Niayes{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}Légumes, fruits et racines cultivés avec soin dans les Niayes, au Sénégal.{% endblock %}">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="{% static 'img/terroir-panorama.jpg' %}">
+  <link rel="icon" type="image/png" href="{% static 'img/favicon.png' %}">
+  <link rel="apple-touch-icon" href="{% static 'img/apple-touch-icon.png' %}">
+  <link rel="preload" href="{% static 'fonts/fraunces-normal-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+  <link rel="stylesheet" href="{% static 'css/pages.css' %}">
+  <script>document.documentElement.className = 'js';</script>
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  {% include "partials/icons.html" %}
+
+  {% if demo_mode %}
+  <div class="demo-bar">
+    <div class="container demo-bar__inner">
+      <span class="demo-bar__dot" aria-hidden="true"></span>
+      <span><strong>Aperçu de démonstration</strong> — {{ demo_banner }}</span>
+      <a href="{% url 'core:la_ferme' %}">En savoir plus <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+    </div>
+  </div>
+  {% endif %}
+
+  <header class="site-header" id="site-header">
+    <div class="container header__inner">
+      <a href="{% url 'core:home' %}" class="brand" aria-label="AIN Farm — accueil">
+        <img class="brand__emblem" src="{% static 'img/logo-ain-round.png' %}" width="58" height="58" alt="">
+        <span class="brand__text">
+          <span class="brand__name">AIN FARM</span>
+          <span class="brand__sub">Atlas Ibrahima Noria</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Navigation principale">
+        <a href="{% url 'core:home' %}" {% if request.path == '/' %}aria-current="page"{% endif %}>La maison</a>
+        <a href="{% url 'catalog:product_list' %}" {% if '/produits' in request.path %}aria-current="page"{% endif %}>Nos produits</a>
+        <a href="{% url 'core:traceability_home' %}" {% if '/tracabilite' in request.path %}aria-current="page"{% endif %}>Traçabilité</a>
+        <a href="{% url 'core:calendar' %}" {% if '/calendrier' in request.path %}aria-current="page"{% endif %}>Récoltes</a>
+        <a href="{% url 'commerce:professionals' %}" {% if '/professionnels' in request.path or '/demande-de-devis' in request.path %}aria-current="page"{% endif %}>Professionnels</a>
+        <a href="{% url 'core:news_list' %}" {% if '/actualites' in request.path %}aria-current="page"{% endif %}>Journal</a>
+      </nav>
+
+      <div class="header__actions">
+        <a class="icon-link header__account" href="{% if user.is_authenticated %}{% url 'accounts:dashboard' %}{% else %}{% url 'accounts:login' %}{% endif %}" aria-label="{% if user.is_authenticated %}Mon compte{% else %}Se connecter{% endif %}">
+          <svg aria-hidden="true"><use href="#i-user"></use></svg>
+        </a>
+        <a class="cart-link" href="{% url 'commerce:cart' %}" aria-label="Panier, {{ cart_count }} article{{ cart_count|pluralize }}">
+          <svg aria-hidden="true"><use href="#i-cart"></use></svg>
+          <span class="cart-link__label">Panier</span>
+          <span class="cart-link__count" data-cart-count>{{ cart_count }}</span>
+        </a>
+        <button class="menu-toggle" type="button" aria-controls="mobile-nav" aria-expanded="false" aria-label="Ouvrir le menu">
+          <span class="menu-toggle__open"><svg aria-hidden="true"><use href="#i-menu"></use></svg></span>
+          <span class="menu-toggle__close"><svg aria-hidden="true"><use href="#i-close"></use></svg></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav" id="mobile-nav" hidden>
+    <nav class="container mobile-nav__inner" aria-label="Navigation mobile">
+      <a href="{% url 'core:home' %}"><span>01</span> La maison</a>
+      <a href="{% url 'catalog:product_list' %}"><span>02</span> Nos produits</a>
+      <a href="{% url 'core:traceability_home' %}"><span>03</span> Traçabilité</a>
+      <a href="{% url 'core:calendar' %}"><span>04</span> Calendrier des récoltes</a>
+      <a href="{% url 'commerce:professionals' %}"><span>05</span> Professionnels</a>
+      <a href="{% url 'core:news_list' %}"><span>06</span> Journal</a>
+      <a href="{% url 'core:contact' %}"><span>07</span> Contact</a>
+      <div class="mobile-nav__foot">
+        <a class="btn btn--dark btn--full" href="{% url 'catalog:product_list' %}">Commander une récolte <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+        <a href="{% if user.is_authenticated %}{% url 'accounts:dashboard' %}{% else %}{% url 'accounts:login' %}{% endif %}">{% if user.is_authenticated %}Mon espace client{% else %}Se connecter{% endif %}</a>
+      </div>
+    </nav>
+  </div>
+
+  <main id="contenu">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include "partials/footer.html" %}
+
+  {% if messages %}
+  <div class="toasts" aria-live="polite" aria-atomic="false">
+    {% for message in messages %}
+    <div class="toast toast--{{ message.tags|default:'info' }}" role="status" data-toast>
+      <span class="toast__icon"><svg aria-hidden="true"><use href="#i-{% if message.tags == 'error' %}alert{% elif message.tags == 'warning' %}clock{% else %}check{% endif %}"></use></svg></span>
+      <p>{{ message }}</p>
+      <button type="button" class="toast__close" aria-label="Fermer la notification" data-toast-close><svg aria-hidden="true"><use href="#i-close"></use></svg></button>
+    </div>
+    {% endfor %}
+  </div>
+  {% endif %}
+
+  <script src="{% static 'js/site.js' %}" defer></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

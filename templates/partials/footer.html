@@ -1,0 +1,62 @@
+{% load static %}
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a href="{% url 'core:home' %}" class="brand brand--footer" aria-label="AIN Farm — accueil">
+          <img class="brand__emblem" src="{% static 'img/logo-ain-round.png' %}" width="72" height="72" alt="">
+          <span class="brand__text">
+            <span class="brand__name">AIN FARM</span>
+            <span class="brand__sub">Atlas Ibrahima Noria</span>
+          </span>
+        </a>
+        <p class="footer__claim">Cultiver la confiance,<br>récolter le meilleur des Niayes.</p>
+        <div class="footer__socials" aria-label="Réseaux sociaux">
+          {% if public_whatsapp_number %}<a href="https://wa.me/{{ public_whatsapp_number }}" target="_blank" rel="noopener" aria-label="WhatsApp">WhatsApp <svg aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>{% endif %}
+          <a href="{% url 'core:contact' %}">Nous écrire <svg aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+          <a href="{{ site.map_url }}" target="_blank" rel="noopener">Voir la carte <svg aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+        </div>
+      </div>
+      <div class="footer__col">
+        <h2>Explorer</h2>
+        <ul>
+          <li><a href="{% url 'catalog:product_list' %}">Tous nos produits</a></li>
+          <li><a href="{% url 'core:calendar' %}">Calendrier des récoltes</a></li>
+          <li><a href="{% url 'core:traceability_home' %}">Traçabilité des lots</a></li>
+          <li><a href="{% url 'core:news_list' %}">Le journal de la ferme</a></li>
+          <li><a href="{% url 'commerce:professionals' %}">Professionnels</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h2>La maison</h2>
+        <ul>
+          <li><a href="{% url 'core:la_ferme' %}">Notre histoire</a></li>
+          <li><a href="{% url 'core:qualite' %}">Notre engagement</a></li>
+          <li><a href="{% url 'core:contact' %}">Nous écrire</a></li>
+          <li><a href="{% url 'commerce:quote_request' %}">Demander un devis</a></li>
+          <li><a href="{% url 'accounts:dashboard' %}">Mon compte client</a></li>
+        </ul>
+      </div>
+      <div class="footer__col footer__col--contact">
+        <h2>Nous trouver</h2>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-pin"></use></svg><span>{{ site.contact_address }}</span></li>
+          {% if site.contact_phone %}<li><svg aria-hidden="true"><use href="#i-phone"></use></svg><a href="tel:{{ site.contact_phone }}">{{ site.contact_phone }}</a></li>{% endif %}
+          {% if site.contact_email %}<li><svg aria-hidden="true"><use href="#i-mail"></use></svg><a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a></li>{% endif %}
+          {% if site.opening_hours %}<li><svg aria-hidden="true"><use href="#i-clock"></use></svg><span>{{ site.opening_hours }}</span></li>{% endif %}
+        </ul>
+      </div>
+    </div>
+    <div class="footer__wordmark" aria-hidden="true">AIN FARM<span>.</span></div>
+    <div class="footer__bottom">
+      <p>© {{ current_year }} AIN Farm — Atlas Ibrahima Noria. Tous droits réservés.</p>
+      <div class="footer__legal">
+        <a href="{% url 'core:legal_notice' %}">Mentions légales</a>
+        <a href="{% url 'core:privacy' %}">Confidentialité</a>
+        <a href="{% url 'core:editorial_page' 'credits-photos' %}">Crédits photos</a>
+        <a href="{% url 'accounts:dashboard' %}">Mon compte</a>
+      </div>
+      <p class="footer__mention">{% if demo_mode %}Démonstration — données et paiements fictifs.{% else %}Ferme indépendante · Niayes, Sénégal.{% endif %}</p>
+    </div>
+  </div>
+</footer>

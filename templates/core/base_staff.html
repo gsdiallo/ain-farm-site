@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block body_class %}staff-page{% endblock %}
+{% block content %}
+<section class="staff-shell">
+  <div class="container">
+    <header class="staff-bar">
+      <div><span class="staff-bar__badge"><svg aria-hidden="true"><use href="#i-shield"></use></svg> Espace de gestion</span><h1>{% block staff_title %}Tableau de bord{% endblock %}</h1></div>
+      <nav class="staff-nav" aria-label="Navigation de gestion">
+        <a href="{% url 'core:dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}is-active{% endif %}"><svg aria-hidden="true"><use href="#i-basket"></use></svg> Vue d’ensemble</a>
+        <a href="/admin/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-box"></use></svg> Administration <svg aria-hidden="true" class="staff-nav__external"><use href="#i-arrow-up-right"></use></svg></a>
+        <a href="{% url 'core:home' %}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-leaf"></use></svg> Voir le site</a>
+      </nav>
+    </header>
+    {% block staff_content %}{% endblock %}
+  </div>
+</section>
+{% endblock %}

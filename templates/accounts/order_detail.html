@@ -1,0 +1,70 @@
+{% extends "accounts/base_account.html" %}
+{% load fmt static %}
+{% block title %}Commande {{ order.ref }} — AIN Farm{% endblock %}
+
+{% block account_content %}
+<a href="{% url 'accounts:dashboard' %}" class="account-back"><svg aria-hidden="true"><use href="#i-arrow-left"></use></svg> Retour à mes commandes</a>
+<header class="order-head">
+  <div><p class="eyebrow"><span class="eyebrow__line"></span> Détail de votre commande</p><h1>{{ order.ref }}</h1><p>Passée le {{ order.created_at|date:"d F Y à H:i" }}</p></div>
+  <span class="order-status order-status--{{ order.status }} order-status--lg">{{ order.get_status_display }}</span>
+</header>
+
+{% if order.status == 'pending_payment' or order.status == 'payment_failed' %}
+<div class="form-alert form-alert--info order-alert"><svg aria-hidden="true"><use href="#i-clock"></use></svg><div><p><strong>Votre commande attend son paiement.</strong> Le stock est réservé pour une durée limitée. Finalisez le règlement ou annulez la commande pour libérer les produits.</p></div></div>
+{% endif %}
+
+<div class="order-layout">
+  <div class="order-main">
+    <section class="panel">
+      <div class="panel__head"><h2>Votre panier</h2><span>{{ order.items.all|length }} article{{ order.items.all|length|pluralize }}</span></div>
+      <div class="order-items">
+        {% for item in order.items.all %}
+        <article class="order-item">
+          <div class="order-item__visual"><img src="{{ item.product.display_image_url }}" alt="" width="100" height="86" loading="lazy"></div>
+          <div class="order-item__info"><h3>{{ item.name }}</h3><p>{{ item.quantity_display }} × {{ item.unit_price_xof|fcf }} / {{ item.unit }}{% if item.is_preorder %} <span class="pill pill--preorder">Précommande</span>{% endif %}</p>{% if item.is_preorder %}<small>Récolte prévue : {{ item.expected_harvest_date|date:"d F Y"|default:"à confirmer" }} · acompte de {{ item.deposit_percent }} %</small>{% endif %}</div>
+          <strong>{{ item.line_total_xof|fcf }}</strong>
+        </article>
+        {% endfor %}
+      </div>
+      <div class="order-totals">
+        <div><span>Sous-total</span><span>{{ order.subtotal_xof|fcf }}</span></div>
+        <div><span>Livraison{% if order.zone %} · {{ order.zone.name }}{% endif %}</span><span>{% if order.delivery_fee_xof %}{{ order.delivery_fee_xof|fcf }}{% else %}Offerte{% endif %}</span></div>
+        <div class="order-totals__grand"><span>Total de la commande</span><strong>{{ order.total_xof|fcf }}</strong></div>
+        <div><span>Déjà réglé</span><span>{{ order.amount_paid_xof|fcf }}</span></div>
+        {% if order.balance_due_xof %}<div class="order-totals__due"><span>Reste à régler</span><strong>{{ order.balance_due_xof|fcf }}</strong></div>{% endif %}
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel__head"><h2>Livraison &amp; contact</h2></div>
+      <div class="order-info-grid">
+        <div><small>Mode de réception</small><strong>{% if order.fulfillment == 'pickup' %}Retrait à la ferme{% else %}Livraison{% endif %}</strong></div>
+        <div><small>Date souhaitée</small><strong>{{ order.delivery_date|date:"d F Y"|default:"À convenir" }}{% if order.delivery_slot %} · {{ order.get_delivery_slot_display }}{% endif %}</strong></div>
+        <div><small>Destinataire</small><strong>{{ order.first_name }} {{ order.last_name }}</strong><span>{{ order.phone }} · {{ order.email }}</span></div>
+        <div><small>Adresse</small><span>{% if order.fulfillment == 'pickup' %}Retrait sur place (point communiqué à la confirmation){% else %}{{ order.address }}, {{ order.city }}{% endif %}</span></div>
+        {% if order.instructions %}<div class="order-info-grid__wide"><small>Instructions</small><span>{{ order.instructions }}</span></div>{% endif %}
+      </div>
+    </section>
+  </div>
+
+  <aside class="order-aside">
+    <section class="panel panel--tint">
+      <h2>Suite du parcours</h2>
+      <p class="order-aside__hint">{{ order.payment_hint }}</p>
+      <div class="order-actions">
+        {% if order.status == 'pending_payment' or order.status == 'payment_failed' %}
+        <form method="post" action="{% url 'commerce:payment_retry' order.ref %}">{% csrf_token %}<button type="submit" class="btn btn--terracotta btn--full">Reprendre le paiement <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></button></form>
+        <form method="post" action="{% url 'accounts:order_cancel' order.ref %}" data-confirm="Annuler cette commande et libérer les produits réservés ?">{% csrf_token %}<button type="submit" class="btn btn--outline btn--full">Annuler la commande</button></form>
+        {% endif %}
+        {% if order.can_have_invoice %}<a href="{% url 'commerce:invoice' order.ref %}" class="btn btn--dark btn--full"><svg aria-hidden="true"><use href="#i-download"></use></svg> Télécharger la facture</a>{% endif %}
+        <form method="post" action="{% url 'accounts:reorder' order.ref %}">{% csrf_token %}<button type="submit" class="btn btn--outline btn--full">Recommander ces produits <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></button></form>
+      </div>
+      <div class="order-aside__help"><svg aria-hidden="true"><use href="#i-info"></use></svg><p>Besoin d’aide ? <a href="{% url 'core:contact' %}">Écrivez-nous</a> en rappelant la référence {{ order.ref }}.</p></div>
+    </section>
+    <section class="panel order-trust">
+      <div><svg aria-hidden="true"><use href="#i-shield"></use></svg><span><strong>Paiement sécurisé</strong>Vos données restent confidentielles.</span></div>
+      <div><svg aria-hidden="true"><use href="#i-sprout"></use></svg><span><strong>Circuit court</strong>Des Niayes jusqu’à votre panier.</span></div>
+    </section>
+  </aside>
+</div>
+{% endblock %}

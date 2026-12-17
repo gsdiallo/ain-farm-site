@@ -1,0 +1,73 @@
+{% extends "core/base_staff.html" %}
+{% load fmt %}
+{% block title %}Tableau de bord — AIN Farm{% endblock %}
+{% block staff_title %}Bonjour, voici l’activité récente.{% endblock %}
+
+{% block staff_content %}
+<div class="staff-intro"><p>Données des 30 derniers jours · {{ today|date:"d F Y" }}. Les mesures de démonstration sont identifiées comme telles dans le journal d’activité.</p></div>
+{% if failed_notifications %}
+<div class="form-alert form-alert--error staff-alert"><svg aria-hidden="true"><use href="#i-alert"></use></svg><div><p><strong>{{ failed_notifications|length }} notification{{ failed_notifications|length|pluralize }} en échec.</strong> Consultez l’administration pour le détail et relancez l’envoi après correction.</p></div></div>
+{% endif %}
+
+<div class="staff-kpis">
+  <article class="staff-kpi"><span class="staff-kpi__icon"><svg aria-hidden="true"><use href="#i-users"></use></svg></span><small>Visites (30 j)</small><strong>{{ visits_30|xof_number }}</strong><span class="staff-kpi__note">Trafic mesuré côté serveur</span></article>
+  <article class="staff-kpi"><span class="staff-kpi__icon staff-kpi__icon--lime"><svg aria-hidden="true"><use href="#i-basket"></use></svg></span><small>Commandes (30 j)</small><strong>{{ orders_30 }}</strong><span class="staff-kpi__note">{{ paid_30|fcf }} encaissés</span></article>
+  <article class="staff-kpi"><span class="staff-kpi__icon staff-kpi__icon--ochre"><svg aria-hidden="true"><use href="#i-clipboard"></use></svg></span><small>Demandes de devis (30 j)</small><strong>{{ quotes_30 }}</strong><span class="staff-kpi__note">{{ new_leads }} contact{{ new_leads|pluralize }} au total</span></article>
+  <article class="staff-kpi"><span class="staff-kpi__icon staff-kpi__icon--terra"><svg aria-hidden="true"><use href="#i-sparkles"></use></svg></span><small>Intention de conversion</small><strong>{{ conversion }} %</strong><span class="staff-kpi__note">(commandes + devis) / visites</span></article>
+</div>
+
+<div class="staff-grid">
+  <section class="staff-panel staff-panel--wide">
+    <div class="staff-panel__head"><div><h2>Fréquentation</h2><p>Visites par jour sur les 14 derniers jours</p></div><span class="staff-panel__chip">14 jours</span></div>
+    <div class="staff-chart" role="img" aria-label="Graphique des visites quotidiennes des 14 derniers jours">
+      {% for d in chart %}
+      <div class="staff-chart__col" title="{{ d.day|date:'d/m' }} : {{ d.value }} visite{{ d.value|pluralize }}"><span>{{ d.value }}</span><div class="staff-chart__track"><i style="height:{{ d.height }}%"></i></div><small>{{ d.day|date:"d/m" }}</small></div>
+      {% endfor %}
+    </div>
+  </section>
+  <section class="staff-panel">
+    <div class="staff-panel__head"><div><h2>Sources de trafic</h2><p>Répartition des visites sur 30 jours</p></div></div>
+    {% if source_rows %}
+    <div class="staff-sources">
+      {% for row in source_rows %}
+      <div class="staff-source"><div><span>{{ row.source|default:"Accès direct" }}</span><strong>{{ row.share }} %</strong></div><div class="staff-source__bar"><i style="width:{{ row.share }}%"></i></div><small>{{ row.total }} visite{{ row.total|pluralize }}</small></div>
+      {% endfor %}
+    </div>
+    {% else %}<div class="staff-empty">Pas encore assez de données pour établir une répartition.</div>{% endif %}
+  </section>
+</div>
+
+<div class="staff-queues">
+  <section class="staff-panel">
+    <div class="staff-panel__head"><div><h2>À traiter</h2><p>Les points qui demandent votre attention</p></div></div>
+    <div class="staff-tasks">
+      <a href="/admin/commerce/order/?status__exact=pending_payment" target="_blank" rel="noopener"><span class="staff-task__icon staff-task__icon--ochre"><svg aria-hidden="true"><use href="#i-clock"></use></svg></span><div><strong>{{ pending_orders }} commande{{ pending_orders|pluralize }} en attente de paiement</strong><small>Vérifier les réservations et relancer si besoin.</small></div><svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+      <a href="/admin/commerce/order/?status__exact=confirmed" target="_blank" rel="noopener"><span class="staff-task__icon"><svg aria-hidden="true"><use href="#i-box"></use></svg></span><div><strong>{{ to_prepare }} commande{{ to_prepare|pluralize }} à préparer</strong><small>Commandes confirmées, en préparation ou prêtes.</small></div><svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+      <a href="/admin/commerce/quoterequest/?status__exact=new" target="_blank" rel="noopener"><span class="staff-task__icon staff-task__icon--terra"><svg aria-hidden="true"><use href="#i-clipboard"></use></svg></span><div><strong>{{ quotes_new }} nouvelle{{ quotes_new|pluralize }} demande{{ quotes_new|pluralize }} de devis</strong><small>{{ quotes_progress }} dossier{{ quotes_progress|pluralize }} en cours.</small></div><svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+      <a href="/admin/catalog/product/?is_available__exact=1" target="_blank" rel="noopener"><span class="staff-task__icon staff-task__icon--terra"><svg aria-hidden="true"><use href="#i-sprout"></use></svg></span><div><strong>{{ low_stock|length }} produit{{ low_stock|length|pluralize }} au stock bas</strong><small>{% for p in low_stock %}{{ p.name }} ({{ p.stock_quantity|floatformat:"-2" }}){% if not forloop.last %} · {% endif %}{% empty %}Aucun seuil d’alerte atteint.{% endfor %}</small></div><svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+    </div>
+  </section>
+  <section class="staff-panel">
+    <div class="staff-panel__head"><div><h2>Livraisons du jour</h2><p>{{ today|date:"l d F" }}</p></div><span class="staff-panel__chip">{{ deliveries_today|length }}</span></div>
+    {% if deliveries_today %}
+    <ul class="staff-delivery-list">{% for order in deliveries_today %}<li><span><strong>{{ order.ref }}</strong><small>{{ order.first_name }} {{ order.last_name }} · {{ order.zone.name }}</small></span><a href="/admin/commerce/order/{{ order.pk }}/change/" target="_blank" rel="noopener" class="row-action" aria-label="Ouvrir {{ order.ref }}"><svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></li>{% endfor %}</ul>
+    {% else %}<div class="staff-empty">Aucune livraison planifiée pour aujourd’hui.</div>{% endif %}
+  </section>
+</div>
+
+<div class="staff-grid staff-grid--bottom">
+  <section class="staff-panel staff-panel--wide">
+    <div class="staff-panel__head"><div><h2>Dernières commandes</h2><p>Les six plus récentes, tous statuts confondus</p></div><a href="/admin/commerce/order/" target="_blank" rel="noopener" class="text-link">Tout voir <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></div>
+    {% if latest_orders %}
+    <div class="orders-table-wrap"><table class="orders-table orders-table--staff"><thead><tr><th scope="col">Référence</th><th scope="col">Client</th><th scope="col">Statut</th><th scope="col">Total</th><th scope="col">Date</th></tr></thead><tbody>{% for order in latest_orders %}<tr><td><a class="order-ref" href="/admin/commerce/order/{{ order.pk }}/change/" target="_blank" rel="noopener">{{ order.ref }}</a></td><td>{{ order.first_name }} {{ order.last_name }}</td><td><span class="order-status order-status--{{ order.status }}">{{ order.get_status_display }}</span></td><td><strong>{{ order.total_xof|fcf }}</strong></td><td>{{ order.created_at|date:"d/m/Y" }}</td></tr>{% endfor %}</tbody></table></div>
+    {% else %}<div class="staff-empty">Aucune commande enregistrée pour le moment.</div>{% endif %}
+  </section>
+  <section class="staff-panel">
+    <div class="staff-panel__head"><div><h2>Dernières demandes pro</h2><p>À qualifier et à rappeler</p></div></div>
+    {% if latest_quotes %}
+    <ul class="staff-quote-list">{% for quote in latest_quotes %}<li><div><a href="/admin/commerce/quoterequest/{{ quote.pk }}/change/" target="_blank" rel="noopener">{{ quote.organization|default:quote.name }}</a><small>{{ quote.get_request_type_display }} · {{ quote.delivery_location }} · {{ quote.created_at|date:"d/m" }}</small></div><span class="order-status order-status--{% if quote.status == 'new' %}pending_payment{% elif quote.status == 'in_progress' %}confirmed{% else %}cancelled{% endif %}">{{ quote.get_status_display }}</span></li>{% endfor %}</ul>
+    {% else %}<div class="staff-empty">Aucune demande de devis pour le moment.</div>{% endif %}
+  </section>
+</div>
+<p class="staff-footnote"><svg aria-hidden="true"><use href="#i-info"></use></svg> Les visites sont comptées côté serveur, sans cookie publicitaire. Le taux de conversion est un indicateur d’intention, pas une garantie de vente.</p>
+{% endblock %}

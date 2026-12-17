@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}{{ page.seo_title|default:page.title }} — AIN Farm{% endblock %}
+{% block meta_description %}{{ page.seo_description|default:page.intro }}{% endblock %}
+
+{% block content %}
+<section class="page-hero page-hero--compact">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Fil d’Ariane"><a href="{% url 'core:home' %}">Accueil</a><span>/</span><span aria-current="page">{{ page.title }}</span></nav>
+    <div class="page-hero__split"><div><p class="eyebrow"><span class="eyebrow__line"></span> Informations légales</p><h1>{{ page.title }}</h1></div><div class="page-hero__aside"><p>{{ page.intro }}</p></div></div>
+  </div>
+</section>
+<section class="section section--cream section--top">
+  <div class="container legal-layout">
+    <aside class="legal-nav" aria-label="Pages légales">
+      <span>Informations légales</span>
+      <a href="{% url 'core:legal_notice' %}" class="{% if kind == 'mentions-legales' %}is-active{% endif %}">Mentions légales</a>
+      <a href="{% url 'core:privacy' %}" class="{% if kind == 'confidentialite' %}is-active{% endif %}">Confidentialité</a>
+      <a href="{% url 'core:terms' %}" class="{% if kind == 'cgv' %}is-active{% endif %}">Conditions générales de vente</a>
+      <div class="legal-nav__help"><p>Une question sur ces documents ?</p><a href="{% url 'core:contact' %}" class="text-link">Nous contacter <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></div>
+    </aside>
+    <div>
+      {% if kind == 'mentions-legales' %}
+      <dl class="legal-identity">
+        <div><dt>Société</dt><dd>{{ site.legal_company }}</dd></div>
+        <div><dt>Responsable de publication</dt><dd>{{ site.legal_director }}</dd></div>
+        <div><dt>Siège / adresse</dt><dd>{{ site.contact_address }}</dd></div>
+        <div><dt>RCCM</dt><dd>{{ site.legal_rc }}</dd></div>
+        <div><dt>NINEA</dt><dd>{{ site.legal_ninea }}</dd></div>
+        <div><dt>Capital social</dt><dd>{{ site.legal_capital }}</dd></div>
+        <div><dt>Hébergement</dt><dd>{{ site.legal_host }}</dd></div>
+        <div><dt>Contact</dt><dd>{{ site.contact_email }} · {{ site.contact_phone }}</dd></div>
+      </dl>
+      {% if demo_mode %}<div class="form-alert form-alert--info"><svg aria-hidden="true"><use href="#i-info"></use></svg><p>Certaines mentions (RCCM, NINEA, capital, hébergeur) sont des espaces à compléter avant l’ouverture commerciale. Elles ne doivent pas être publiées en l’état.</p></div>{% endif %}
+      {% endif %}
+      <div class="prose prose--legal">{{ page.body|safe }}</div>
+      <p class="legal-updated"><svg aria-hidden="true"><use href="#i-clock"></use></svg> Dernière mise à jour : {{ page.updated_at|date:"d F Y" }}</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

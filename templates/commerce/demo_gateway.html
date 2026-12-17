@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% load static fmt %}
+{% block title %}Simulateur de paiement — {{ order.ref }}{% endblock %}
+{% block meta_description %}Simulateur de paiement de démonstration AIN Farm.{% endblock %}
+{% block body_class %}gateway-body{% endblock %}
+
+{% block content %}
+<section class="gateway">
+  <div class="gateway__pattern" aria-hidden="true"></div>
+  <div class="gateway__shell">
+    <div class="gateway__brand">
+      <a href="{% url 'core:home' %}" class="brand brand--light" aria-label="AIN Farm, accueil">
+        <img src="{% static 'img/logo-ain-round.png' %}" alt="" width="52" height="52">
+        <span><strong>AIN Farm</strong><small>Les Niayes · Sénégal</small></span>
+      </a>
+      <span class="gateway__secure"><svg aria-hidden="true"><use href="#i-lock"></use></svg> Environnement de test</span>
+    </div>
+
+    <div class="gateway-card">
+      <div class="gateway-card__top">
+        <span class="gateway-card__badge">DÉMO</span>
+        <p>Simulateur de paiement</p>
+      </div>
+      <div class="gateway-card__amount">
+        <span>Montant à régler</span>
+        <strong>{{ tx.amount_xof|fcf }}</strong>
+        <small>Commande {{ order.ref }} · {{ method_display }}</small>
+      </div>
+      <div class="gateway-terminal">
+        <span>Terminal virtuel</span>
+        <span class="gateway-terminal__dots"><i></i><i></i><i></i></span>
+      </div>
+      <div class="gateway-card__notice">
+        <svg aria-hidden="true"><use href="#i-info"></use></svg>
+        <p><strong>Ceci n’est pas un vrai paiement.</strong> Aucun prestataire n’est contacté et aucun montant ne sera débité. Choisissez une issue pour observer le comportement de la boutique.</p>
+      </div>
+      <form method="post" class="gateway-actions">
+        {% csrf_token %}
+        <button type="submit" name="action" value="success" class="btn btn--lime btn--full btn--lg">Payer {{ tx.amount_xof|fcf }} <span class="gateway-actions__tag">simulation</span></button>
+        <div class="gateway-actions__row">
+          <button type="submit" name="action" value="fail" class="btn btn--ghost-light">Simuler un refus</button>
+          <button type="submit" name="action" value="cancel" class="btn btn--ghost-light">Annuler</button>
+        </div>
+      </form>
+      <p class="gateway-card__ref"><svg aria-hidden="true"><use href="#i-shield"></use></svg> Transaction de test <code>{{ tx.reference }}</code> · {{ order.email }}</p>
+    </div>
+
+    <p class="gateway__foot">AIN Farm — boutique en aperçu. Les paiements Wave, Orange Money et carte seront branchés via un prestataire agréé avant l’ouverture.</p>
+  </div>
+</section>
+{% endblock %}

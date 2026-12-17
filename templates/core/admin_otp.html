@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Double authentification — AIN Farm{% endblock %}
+{% block meta_description %}Accès sécurisé à l’espace de gestion AIN Farm.{% endblock %}
+{% block body_class %}auth-page otp-page{% endblock %}
+
+{% block content %}
+<section class="auth-shell auth-shell--otp">
+  <div class="auth-shell__container auth-shell__container--center">
+    <div class="auth-panel otp-panel" data-reveal>
+      <span class="otp-panel__icon"><svg aria-hidden="true"><use href="#i-shield"></use></svg></span>
+      <p class="eyebrow"><span class="eyebrow__line"></span> Accès protégé</p>
+      <h1>Une dernière vérification,<br><em>et c’est à vous.</em></h1>
+      <p>L’espace de gestion d’AIN Farm est protégé par une double authentification. Saisissez le code à 6 chiffres généré par votre application d’authentification.</p>
+      {% if not devices %}
+      <div class="form-alert form-alert--info" role="status"><svg aria-hidden="true"><use href="#i-info"></use></svg><div><p><strong>Aucun appareil d’authentification n’est encore associé à ce compte.</strong></p><p>Un administrateur doit exécuter <code>python manage.py setup_demo_totp --email {{ user.email }}</code> sur le serveur pour générer un secret et l’ajouter dans une application TOTP.</p></div></div>
+      {% endif %}
+      <form method="post" novalidate class="otp-form">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ next }}">
+        <label for="otp-code">Code de vérification</label>
+        <input id="otp-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,7}" maxlength="7" required placeholder="••••••" {% if devices %}autofocus{% endif %} aria-describedby="otp-help">
+        <small id="otp-help">Le code change toutes les 30 secondes. Les espaces sont ignorés.</small>
+        <button type="submit" class="btn btn--dark btn--lg btn--full">Valider et accéder au tableau de bord <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+      </form>
+      <p class="otp-back"><a href="{% url 'core:home' %}"><svg aria-hidden="true"><use href="#i-arrow-left"></use></svg> Retour au site</a></p>
+    </div>
+  </div>
+</section>
+{% endblock %}

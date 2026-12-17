@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Un imprévu — AIN Farm{% endblock %}
+{% block meta_description %}Une erreur inattendue est survenue. Merci de réessayer.{% endblock %}
+{% block body_class %}error-page{% endblock %}
+
+{% block content %}
+<section class="error-shell">
+  <div class="container error-shell__grid">
+    <div class="error-art error-art--500" aria-hidden="true">
+      <span class="error-art__code">5</span>
+      <span class="error-art__sun"><svg><use href="#i-sprout"></use></svg></span>
+      <span class="error-art__code">0</span>
+      <span class="error-art__code">0</span>
+    </div>
+    <div class="error-copy">
+      <p class="eyebrow"><span class="eyebrow__line"></span> Un instant, la terre reprend son souffle</p>
+      <h1>Quelque chose<br><em>n’a pas poussé comme prévu.</em></h1>
+      <p>Une erreur inattendue est survenue de notre côté. Vos informations de commande ne sont pas affectées ; réessayez dans quelques instants ou revenez à l’accueil.</p>
+      <div class="error-copy__actions"><a href="{% url 'core:home' %}" class="btn btn--dark">Retour à l’accueil <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a><a href="{% url 'core:contact' %}" class="btn btn--outline">Nous signaler le problème</a></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

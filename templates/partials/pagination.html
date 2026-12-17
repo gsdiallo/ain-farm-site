@@ -1,0 +1,11 @@
+{% if is_paginated or page_obj.has_other_pages %}
+<nav class="pagination" aria-label="Pagination">
+  {% if page_obj.has_previous %}
+    <a class="pagination__step" href="?{% for key, value in request.GET.items %}{% if key != 'page' %}{{ key }}={{ value|urlencode }}&{% endif %}{% endfor %}page={{ page_obj.previous_page_number }}" aria-label="Page précédente"><svg aria-hidden="true"><use href="#i-arrow-right" style="transform:rotate(180deg)"></use></svg> Précédent</a>
+  {% else %}<span class="pagination__step is-disabled"><svg aria-hidden="true"><use href="#i-arrow-right" style="transform:rotate(180deg)"></use></svg> Précédent</span>{% endif %}
+  <span class="pagination__status">Page <strong>{{ page_obj.number }}</strong> sur {{ page_obj.paginator.num_pages }}</span>
+  {% if page_obj.has_next %}
+    <a class="pagination__step" href="?{% for key, value in request.GET.items %}{% if key != 'page' %}{{ key }}={{ value|urlencode }}&{% endif %}{% endfor %}page={{ page_obj.next_page_number }}" aria-label="Page suivante">Suivant <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+  {% else %}<span class="pagination__step is-disabled">Suivant <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>{% endif %}
+</nav>
+{% endif %}

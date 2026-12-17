@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% load fmt %}
+{% block title %}Calendrier des saisons — AIN Farm{% endblock %}
+{% block meta_description %}Découvrez quels produits AIN Farm sont de saison chaque mois dans les Niayes et recevez une alerte à la prochaine récolte.{% endblock %}
+
+{% block content %}
+<section class="calendar-hero">
+  <div class="container calendar-hero__grid">
+    <div data-reveal>
+      <nav class="breadcrumbs" aria-label="Fil d’Ariane"><a href="{% url 'core:home' %}">Accueil</a><span>/</span><span aria-current="page">Calendrier des saisons</span></nav>
+      <p class="eyebrow"><span class="eyebrow__line"></span> Au rythme des Niayes</p>
+      <h1>La saison a son calendrier.<br><em>Vous avez le vôtre.</em></h1>
+      <p>Chaque produit a son meilleur moment. Parcourez les mois pour savoir ce qui se récolte, et laissez-nous vous prévenir quand votre favori revient.</p>
+    </div>
+    <div class="calendar-hero__art" aria-hidden="true" data-reveal>
+      <div class="calendar-hero__sun"></div>
+      <div class="calendar-hero__leaf calendar-hero__leaf--1"><svg><use href="#i-leaf"></use></svg></div>
+      <div class="calendar-hero__leaf calendar-hero__leaf--2"><svg><use href="#i-leaf"></use></svg></div>
+      <div class="calendar-hero__badge"><small>EN CE MOMENT</small><strong>{{ today|date:"F Y" }}</strong><span>{{ months|length }} mois à explorer</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--cream season-section" data-season-calendar>
+  <div class="container">
+    <div class="season-top">
+      <div><p class="eyebrow"><span class="eyebrow__line"></span> Calendrier des récoltes</p><h2 class="display display--sm">Choisissez <em>un mois.</em></h2></div>
+      <p>Les disponibilités dépendent de la météo et du rythme réel des récoltes. Ce calendrier est un repère, pas une garantie de stock.</p>
+    </div>
+    <div class="season-tabs" role="tablist" aria-label="Mois de l’année">
+      {% for month in months %}
+      <button type="button" role="tab" id="season-tab-{{ month.number }}" aria-controls="season-panel-{{ month.number }}" aria-selected="{% if month.current %}true{% else %}false{% endif %}" tabindex="{% if month.current %}0{% else %}-1{% endif %}" class="season-tab{% if month.current %} is-active{% endif %}" data-season-tab="{{ month.number }}"><span>{{ month.name|slice:":3" }}</span>{% if month.current %}<i></i>{% endif %}</button>
+      {% endfor %}
+    </div>
+
+    {% for month in months %}
+    <div class="season-panel{% if month.current %} is-active{% endif %}" id="season-panel-{{ month.number }}" role="tabpanel" aria-labelledby="season-tab-{{ month.number }}" data-season-panel="{{ month.number }}" {% if not month.current %}hidden{% endif %}>
+      <div class="season-panel__head"><div><span class="season-panel__num">{{ forloop.counter|stringformat:"02d" }}</span><h3>{{ month.name }}{% if month.current %} <small>· mois en cours</small>{% endif %}</h3></div><span>{{ month.products|length }} produit{{ month.products|length|pluralize }} de saison</span></div>
+      {% if month.products %}
+      <div class="season-products">
+        {% for product in month.products %}
+        <article class="season-product">
+          <a href="{{ product.get_absolute_url }}" class="season-product__visual" style="--accent:{{ product.category.accent }};"><img src="{{ product.display_image_url }}" alt="" width="280" height="200" loading="lazy"></a>
+          <div class="season-product__body"><span class="overline">{{ product.category.name }}</span><h4><a href="{{ product.get_absolute_url }}">{{ product.name }}</a></h4><p>{{ product.tagline }}</p><div class="season-product__meta"><span class="pill {% if product.status_key == 'in_stock' %}pill--fresh{% else %}pill--preorder{% endif %}">{% if product.status_key == 'in_stock' %}<span></span> Disponible{% else %}{{ product.status_label }}{% endif %}</span><strong>{{ product.price_xof|fcf }} <small>/ {{ product.unit }}</small></strong></div></div>
+        </article>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="season-empty"><span><svg aria-hidden="true"><use href="#i-sprout"></use></svg></span><div><h4>Un mois plus calme dans les paniers.</h4><p>Les récoltes de ce mois ne sont pas annoncées dans le calendrier. Inscrivez-vous à l’alerte pour être prévenu dès qu’un produit revient.</p></div><a href="#alerte" class="text-link">M’alerter <svg aria-hidden="true"><use href="#i-arrow-down"></use></svg></a></div>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="season-alert" id="alerte">
+  <div class="container">
+    <div class="season-alert__card" data-reveal>
+      <div class="season-alert__copy"><p class="eyebrow eyebrow--light"><span class="eyebrow__line"></span> Ne manquez pas la récolte</p><h2>Le retour d’un produit,<br><em>ça se prépare.</em></h2><p>Laissez votre e-mail : nous vous prévenons quand un produit revient de saison ou qu’une précommande est annoncée. Pas de bruit inutile.</p></div>
+      <div class="season-alert__form">
+        <form method="post" action="{% url 'core:harvest_alert_subscribe' %}" novalidate>
+          {% csrf_token %}
+          <input type="hidden" name="next" value="{% url 'core:calendar' %}#alerte">
+          {{ alert_form.website }}
+          <div class="season-alert__fields">
+            <div><label for="{{ alert_form.email.id_for_label }}">{{ alert_form.email.label }}</label>{{ alert_form.email }}{% for error in alert_form.email.errors %}<p class="field-error">{{ error }}</p>{% endfor %}</div>
+            <div><label for="{{ alert_form.product.id_for_label }}">{{ alert_form.product.label }}</label>{{ alert_form.product }}</div>
+            <button type="submit" class="btn btn--lime btn--lg">M’alerter <svg aria-hidden="true"><use href="#i-bell"></use></svg></button>
+          </div>
+          {% if alert_form.non_field_errors %}<p class="field-error">{{ alert_form.non_field_errors|join:" " }}</p>{% endif %}
+          <p class="season-alert__legal"><svg aria-hidden="true"><use href="#i-shield"></use></svg> Votre adresse est utilisée uniquement pour cette alerte. Vous pouvez demander sa suppression à tout moment.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

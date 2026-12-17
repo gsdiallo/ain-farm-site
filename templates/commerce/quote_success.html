@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load fmt %}
+{% block title %}Demande {{ quote.ref }} reçue — AIN Farm{% endblock %}
+
+{% block content %}
+<section class="confirmation confirmation--quote">
+  <div class="container">
+    <div class="confirmation__head" data-reveal>
+      <span class="confirmation__seal confirmation__seal--success"><svg aria-hidden="true"><use href="#i-check"></use></svg></span>
+      <p class="eyebrow"><span class="eyebrow__line"></span> Demande bien reçue</p>
+      <h1>Merci {{ quote.name|slice:":40" }},<br><em>on s’occupe de vous.</em></h1>
+      <p class="confirmation__lead">Votre demande a été enregistrée dans notre espace de suivi. Notre équipe revient vers vous sous un jour ouvré pour préciser votre besoin et construire votre proposition.</p>
+    </div>
+    <div class="quote-recap">
+      <div class="quote-recap__head">
+        <div><p class="eyebrow"><span class="eyebrow__line"></span> Récapitulatif</p><h2>Votre demande {{ quote.ref }}</h2></div>
+        <span class="status-badge status-badge--new">{{ quote.get_status_display }}</span>
+      </div>
+      <div class="quote-recap__meta">
+        <div><small>Nature de la demande</small><strong>{{ quote.get_request_type_display }}</strong></div>
+        <div><small>Profil</small><strong>{{ quote.get_buyer_type_display }}</strong></div>
+        <div><small>Structure</small><strong>{{ quote.organization|default:"Particulier" }}</strong></div>
+        <div><small>Lieu souhaité</small><strong>{{ quote.delivery_location }}</strong></div>
+        <div><small>Date souhaitée</small><strong>{{ quote.desired_date|date:"d/m/Y"|default:"À définir ensemble" }}</strong></div>
+        <div><small>Réponse souhaitée</small><strong>Sous 1 jour ouvré</strong></div>
+      </div>
+      {% if quote.items.all %}
+      <div class="quote-recap__items">
+        <h3>Produits mentionnés</h3>
+        <ul>{% for item in quote.items.all %}<li><span><strong>{{ item.product_name }}</strong>{% if item.note %}<small>{{ item.note }}</small>{% endif %}</span><span>{{ item.quantity|qty }} {{ item.unit }}</span></li>{% endfor %}</ul>
+      </div>
+      {% endif %}
+      {% if quote.message %}<div class="quote-recap__message"><h3>Votre message</h3><p>{{ quote.message|linebreaksbr }}</p></div>{% endif %}
+      <div class="quote-recap__actions">
+        <a href="{{ whatsapp_url }}" class="btn btn--dark" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-whatsapp"></use></svg> Poursuivre sur WhatsApp</a>
+        <a href="{% url 'core:home' %}" class="btn btn--outline">Retour à l’accueil</a>
+        <button type="button" class="copy-button copy-button--text" data-copy="{{ quote.ref }}"><svg aria-hidden="true"><use href="#i-copy"></use></svg> Copier la référence {{ quote.ref }}</button>
+      </div>
+    </div>
+    <p class="quote-thanks"><svg aria-hidden="true"><use href="#i-mail"></use></svg> Un accusé de réception est adressé à <strong>{{ quote.email }}</strong> lorsque l’envoi d’e-mails transactionnels est configuré. Conservez votre référence pour tout échange.</p>
+    <div class="confirmation__back"><a href="{% url 'commerce:professionals' %}" class="text-link"><svg aria-hidden="true"><use href="#i-arrow-left"></use></svg> Retour à l’offre professionnelle</a></div>
+  </div>
+</section>
+{% endblock %}

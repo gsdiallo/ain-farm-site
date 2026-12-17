@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block body_class %}account-page{% endblock %}
+
+{% block content %}
+<section class="account-shell">
+  <div class="container account-shell__grid">
+    <aside class="account-sidebar">
+      <div class="account-sidebar__user">
+        <span class="account-avatar" aria-hidden="true">{{ user.first_name|default:user.email|slice:":1"|upper }}</span>
+        <div><strong>{{ user.get_full_name|default:"Mon compte" }}</strong><small>{{ user.email }}</small></div>
+      </div>
+      <nav class="account-nav" aria-label="Espace client">
+        <a href="{% url 'accounts:dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}is-active{% endif %}"><svg aria-hidden="true"><use href="#i-basket"></use></svg> Mes commandes</a>
+        <a href="{% url 'accounts:profile' %}" class="{% if request.resolver_match.url_name == 'profile' %}is-active{% endif %}"><svg aria-hidden="true"><use href="#i-user"></use></svg> Mes informations</a>
+        <a href="{% url 'accounts:pro_account' %}" class="{% if request.resolver_match.url_name == 'pro_account' %}is-active{% endif %}"><svg aria-hidden="true"><use href="#i-briefcase"></use></svg> Compte professionnel</a>
+        <a href="{% url 'catalog:product_list' %}"><svg aria-hidden="true"><use href="#i-leaf"></use></svg> Le marché de saison</a>
+      </nav>
+      <div class="account-sidebar__help">
+        <span><svg aria-hidden="true"><use href="#i-sprout"></use></svg></span>
+        <p>Un doute sur une commande ?</p>
+        <a href="{% url 'core:contact' %}" class="text-link">Notre équipe peut vous aider <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+      </div>
+      <form method="post" action="{% url 'accounts:logout' %}" class="account-logout">
+        {% csrf_token %}
+        <button type="submit" class="text-link text-link--muted">Se déconnecter <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+      </form>
+    </aside>
+    <div class="account-main">{% block account_content %}{% endblock %}</div>
+  </div>
+</section>
+{% endblock %}

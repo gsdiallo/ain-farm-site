@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% load fmt %}
+{% block title %}Paiement de votre commande — AIN Farm{% endblock %}
+
+{% block content %}
+<section class="checkout-page">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Fil d’Ariane"><a href="{% url 'core:home' %}">Accueil</a><span>/</span><a href="{% url 'commerce:cart' %}">Panier</a><span>/</span><span aria-current="page">Commande</span></nav>
+    {% include "commerce/_checkout_steps.html" with step=step %}
+    <div class="checkout-layout">
+      <div class="checkout-panel">
+        <p class="eyebrow"><span class="eyebrow__line"></span> Étape 3 sur 3</p>
+        <h1>Dernière étape,<br><em>on s’occupe du reste.</em></h1>
+        <p class="checkout-panel__lead">Choisissez votre moyen de paiement. Vous pourrez vérifier le récapitulatif complet avant la validation définitive.</p>
+
+        {% if demo_mode %}
+        <div class="demo-notice" role="note">
+          <span class="demo-notice__icon"><svg aria-hidden="true"><use href="#i-shield"></use></svg></span>
+          <div><strong>Mode démonstration</strong><p>Aucun paiement réel ne sera débité. Le bouton suivant ouvre notre <b>simulateur de paiement</b>, où vous pourrez accepter, refuser ou annuler la transaction pour tester le parcours.</p></div>
+        </div>
+        {% endif %}
+
+        <div class="checkout-contact-recap">
+          <div><span>Livraison</span><strong>{% if delivery.fulfillment == 'pickup' %}Retrait à la ferme{% else %}{{ delivery.zone.name }}{% endif %}</strong><small>{{ delivery.delivery_date|date:"d/m/Y" }} · {{ delivery.slot_label }}</small></div>
+          <div><span>Contact</span><strong>{{ contact_name }}</strong><small>{{ contact.email }} · {{ contact.phone }}</small></div>
+          <a href="{% url 'commerce:checkout_contact' %}" class="text-link">Modifier</a>
+        </div>
+
+        <form method="post" novalidate class="checkout-form" data-loading-form>
+          {% csrf_token %}
+          {% if form.non_field_errors %}<div class="form-alert form-alert--error" role="alert">{% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}</div>{% endif %}
+          <fieldset class="form-section">
+            <legend class="form-section__title"><span>01</span> Moyen de paiement</legend>
+            <div class="payment-options">{{ form.payment_method }}</div>
+            {% for error in form.payment_method.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+            {% if form.payment_method.help_text %}<p class="field-help">{{ form.payment_method.help_text }}</p>{% endif %}
+          </fieldset>
+
+          {% if cart.is_pro %}
+          <fieldset class="form-section">
+            <legend class="form-section__title"><span>02</span> Vos habitudes d’approvisionnement</legend>
+            {% include "partials/field.html" with field=form.wants_recurring %}
+            {% include "partials/field.html" with field=form.recurrence_frequency %}
+          </fieldset>
+          {% else %}
+          <div hidden>{{ form.wants_recurring }}{{ form.recurrence_frequency }}</div>
+          {% endif %}
+
+          <fieldset class="form-section form-section--soft">
+            <legend class="form-section__title"><span>{% if cart.is_pro %}03{% else %}02{% endif %}</span> Rester informé</legend>
+            {% include "partials/field.html" with field=form.notify_whatsapp %}
+          </fieldset>
+
+          <div class="checkout-form__actions">
+            <a href="{% url 'commerce:checkout_contact' %}" class="text-link"><svg aria-hidden="true"><use href="#i-arrow-left"></use></svg> Retour aux coordonnées</a>
+            <button type="submit" class="btn btn--terracotta btn--lg">{% if demo_mode and cart.has_preorder %}Continuer vers la simulation{% else %}Continuer vers la simulation{% endif %} <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+          </div>
+          <p class="checkout-legal">En poursuivant, vous confirmez l’exactitude des informations de livraison. Les conditions générales de vente s’appliquent ; elles sont à compléter avant l’ouverture commerciale.</p>
+        </form>
+      </div>
+      {% include "commerce/_checkout_aside.html" with delivery=delivery %}
+    </div>
+  </div>
+</section>
+{% endblock %}

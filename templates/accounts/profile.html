@@ -1,0 +1,32 @@
+{% extends "accounts/base_account.html" %}
+{% block title %}Mes informations — AIN Farm{% endblock %}
+
+{% block account_content %}
+<header class="account-head account-head--compact"><div><p class="eyebrow"><span class="eyebrow__line"></span> Vos informations</p><h1>Un profil à jour,<br><em>des commandes plus simples.</em></h1><p>Ces informations nous permettent de vous joindre et de préparer vos livraisons.</p></div></header>
+<div class="account-form-layout">
+  <section class="panel account-form-card">
+    <div class="panel__head"><h2>Coordonnées du compte</h2><span><svg aria-hidden="true"><use href="#i-user"></use></svg></span></div>
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% if form.non_field_errors %}<div class="form-alert form-alert--error" role="alert">{% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}</div>{% endif %}
+      <div class="form-grid form-grid--2">
+        {% include "partials/field.html" with field=form.first_name %}
+        {% include "partials/field.html" with field=form.last_name %}
+        {% include "partials/field.html" with field=form.email %}
+        {% include "partials/field.html" with field=form.phone %}
+      </div>
+      <div class="form-grid form-grid--2">
+        {% include "partials/field.html" with field=form.address %}
+        {% include "partials/field.html" with field=form.city %}
+      </div>
+      <div class="account-form-card__foot"><button type="submit" class="btn btn--dark">Enregistrer les modifications <svg aria-hidden="true"><use href="#i-check"></use></svg></button></div>
+    </form>
+  </section>
+  <aside class="account-note">
+    <span><svg aria-hidden="true"><use href="#i-shield"></use></svg></span>
+    <h3>Vos données, rien que les vôtres.</h3>
+    <p>Nous utilisons ces informations uniquement pour gérer votre compte et vos commandes. Vous pouvez nous demander de les corriger ou de les supprimer.</p>
+    <a href="{% url 'core:privacy' %}" class="text-link">Lire la confidentialité <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+  </aside>
+</div>
+{% endblock %}

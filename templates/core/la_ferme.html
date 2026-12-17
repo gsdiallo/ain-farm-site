@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ page.seo_title|default:page.title }} — AIN Farm{% endblock %}
+{% block meta_description %}{{ page.seo_description|default:page.intro }}{% endblock %}
+
+{% block content %}
+<section class="story-hero">
+  <div class="story-hero__bg"><img src="{% static 'img/terroir-panorama.jpg' %}" alt="Maraîchage dans la zone des Niayes au Sénégal" width="1200" height="800" fetchpriority="high"></div>
+  <div class="story-hero__veil"></div>
+  <div class="container story-hero__content">
+    <nav class="breadcrumbs breadcrumbs--light" aria-label="Fil d’Ariane"><a href="{% url 'core:home' %}">Accueil</a><span>/</span><span aria-current="page">La ferme</span></nav>
+    <p class="eyebrow eyebrow--light"><span class="eyebrow__line"></span> {{ page.eyebrow }}</p>
+    <h1>{{ page.title|safe }}</h1>
+    <p>{{ page.intro }}</p>
+  </div>
+  <div class="story-hero__caption"><span>Zone des Niayes</span><span>Sénégal · Afrique de l’Ouest</span></div>
+</section>
+
+<section class="section section--cream story-intro">
+  <div class="container">
+    <div class="story-intro__grid">
+      <p class="story-intro__mark" aria-hidden="true">“</p>
+      <div><p class="eyebrow"><span class="eyebrow__line"></span> Ce qui nous met en mouvement</p><h2 class="display display--sm">Le bon goût commence<br><em>par le bon sol.</em></h2></div>
+      <div class="story-intro__copy"><p class="lead">Dans les Niayes, la terre, le vent marin et le travail des femmes et des hommes façonnent chaque récolte. AIN Farm s’inscrit dans ce terroir et veut en révéler toute la valeur.</p><p>Notre approche est simple : cultiver avec attention, respecter les saisons et rendre la qualité facile à vérifier. Derrière chaque produit que vous recevez, il y a une parcelle, une date, un lot et des personnes.</p><p>Ce site est un aperçu de notre façon de raconter ce travail : transparente, chaleureuse et utile.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--cream story-gallery-section">
+  <div class="container">
+    <div class="story-collage">
+      <figure class="story-collage__main" data-reveal><img src="{% static 'img/recolte-panier.jpg' %}" alt="Récolte de légumes et fruits frais" width="800" height="1000" loading="lazy"><figcaption><span>01</span> La récolte, au rythme de la terre</figcaption></figure>
+      <figure class="story-collage__side story-collage__side--top" data-reveal><img src="{% static 'img/marche-niayes.jpg' %}" alt="Étal de produits maraîchers sur un marché" width="800" height="560" loading="lazy"><figcaption><span>02</span> Le marché, lieu de rencontre</figcaption></figure>
+      <figure class="story-collage__side story-collage__side--bottom" data-reveal><img src="{% static 'img/hero-niayes.jpg' %}" alt="Paysage maraîcher verdoyant des Niayes" width="800" height="700" loading="lazy"><figcaption><span>03</span> Un terroir fertile, entre terre et océan</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="section section--sand story-pillars">
+  <div class="container">
+    <div class="section-head"><div><p class="eyebrow"><span class="eyebrow__line"></span> Notre approche</p><h2 class="display display--sm">Trois attentions,<br><em>à chaque récolte.</em></h2></div><p class="section-head__text">Pas de grands mots. Des gestes concrets, du champ jusqu’à la remise de votre commande.</p></div>
+    <div class="story-pillar-grid">
+      <article class="story-pillar" data-reveal><div class="story-pillar__visual story-pillar__visual--soil"><span class="story-pillar__index">01</span><svg aria-hidden="true"><use href="#i-leaf"></use></svg></div><h3>Prendre soin du sol</h3><p>Une terre vivante se prépare et se repose. Nous adaptons les pratiques à chaque parcelle et privilégions les apports organiques lorsque la situation le permet.</p></article>
+      <article class="story-pillar" data-reveal><div class="story-pillar__visual story-pillar__visual--water"><span class="story-pillar__index">02</span><svg aria-hidden="true"><use href="#i-droplet"></use></svg></div><h3>Respecter les saisons</h3><p>Chaque produit a son moment. Notre calendrier suit le rythme des récoltes, pour vous proposer des produits au meilleur de leur fraîcheur.</p></article>
+      <article class="story-pillar" data-reveal><div class="story-pillar__visual story-pillar__visual--link"><span class="story-pillar__index">03</span><svg aria-hidden="true"><use href="#i-users"></use></svg></div><h3>Rapprocher le champ de votre table</h3><p>En limitant les intermédiaires et en expliquant clairement l’origine des produits, nous donnons davantage de valeur au travail agricole.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section section--cream">
+  <div class="container">
+    <div class="story-prose-layout">
+      <aside class="story-prose-layout__aside" data-reveal><span>Notre histoire</span><span>Notre terroir</span><span>Notre vision</span></aside>
+      <div class="prose prose--story" data-reveal>{{ page.body|safe }}</div>
+    </div>
+  </div>
+</section>
+
+<section class="story-cta">
+  <div class="container story-cta__inner" data-reveal>
+    <div><p class="eyebrow eyebrow--light"><span class="eyebrow__line"></span> Goûtez à la différence</p><h2>Découvrez ce que<br><em>la saison a de bon.</em></h2></div>
+    <div class="story-cta__actions"><a href="{% url 'catalog:product_list' %}" class="btn btn--lime btn--lg">Voir le marché <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a><a href="{% url 'core:qualite' %}" class="btn btn--ghost-light btn--lg">Notre démarche qualité</a></div>
+  </div>
+</section>
+{% endblock %}

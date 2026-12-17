@@ -1,0 +1,60 @@
+{% extends "accounts/base_account.html" %}
+{% load fmt static %}
+{% block title %}Mon espace — AIN Farm{% endblock %}
+
+{% block account_content %}
+<header class="account-head">
+  <div><p class="eyebrow"><span class="eyebrow__line"></span> Votre espace client</p><h1>{% if user.first_name %}Bonjour {{ user.first_name }},{% else %}Bonjour à vous,{% endif %}<br><em>ravis de vous revoir.</em></h1></div>
+  <span class="account-head__deco" aria-hidden="true"><svg><use href="#i-sun"></use></svg></span>
+</header>
+
+<div class="account-stats">
+  <div class="account-stat"><span class="account-stat__icon"><svg aria-hidden="true"><use href="#i-basket"></use></svg></span><div><small>Commandes passées</small><strong>{{ orders_count }}</strong></div></div>
+  <div class="account-stat"><span class="account-stat__icon account-stat__icon--ochre"><svg aria-hidden="true"><use href="#i-truck"></use></svg></span><div><small>En cours de préparation</small><strong>{{ active_orders }}</strong></div></div>
+  <div class="account-stat"><span class="account-stat__icon account-stat__icon--terra"><svg aria-hidden="true"><use href="#i-card"></use></svg></span><div><small>Total réglé</small><strong>{{ total_spent|fcf }}</strong></div></div>
+</div>
+
+<section class="account-block">
+  <div class="account-block__head"><div><h2>Mes dernières commandes</h2><p>Suivez vos paniers et retrouvez vos factures.</p></div><a href="{% url 'catalog:product_list' %}" class="btn btn--outline btn--sm">Composer un panier <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></div>
+  {% if orders %}
+  <div class="orders-table-wrap">
+    <table class="orders-table">
+      <thead><tr><th scope="col">Commande</th><th scope="col">Date</th><th scope="col">Statut</th><th scope="col">Total</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+      <tbody>
+        {% for order in orders %}
+        <tr>
+          <td><a class="order-ref" href="{% url 'accounts:order_detail' order.ref %}">{{ order.ref }}</a><small>{{ order.items.all|length }} article{{ order.items.all|length|pluralize }}</small></td>
+          <td>{{ order.created_at|date:"d M Y" }}</td>
+          <td><span class="order-status order-status--{{ order.status }}">{{ order.get_status_display }}</span></td>
+          <td><strong>{{ order.total_xof|fcf }}</strong></td>
+          <td><a href="{% url 'accounts:order_detail' order.ref %}" class="row-action" aria-label="Voir la commande {{ order.ref }}"><svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="account-empty"><span><svg aria-hidden="true"><use href="#i-basket"></use></svg></span><h3>Votre panier de saison n’a pas encore d’histoire.</h3><p>Explorez le marché de saison et choisissez ce qui vous fait envie.</p><a href="{% url 'catalog:product_list' %}" class="btn btn--dark">Découvrir le marché <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></div>
+  {% endif %}
+</section>
+
+<div class="account-lower">
+  <section class="account-promo">
+    <div class="account-promo__art" aria-hidden="true"><svg><use href="#i-sprout"></use></svg></div>
+    <div><p class="eyebrow"><span class="eyebrow__line"></span> Vous cuisinez pour plusieurs ?</p><h2>Une offre pensée<br><em>pour les professionnels.</em></h2><p>Restaurants, cantines, grossistes : parlons volumes, régularité et prix adaptés.</p>
+      {% if pro %}
+        {% if pro.status == 'approved' %}<span class="order-status order-status--confirmed">Compte pro validé</span>
+        {% elif pro.status == 'pending' %}<span class="order-status order-status--pending_payment">Demande en cours d’étude</span>
+        {% else %}<span class="order-status order-status--cancelled">Demande non retenue</span>{% endif %}
+      {% endif %}
+      <a href="{% url 'accounts:pro_account' %}" class="text-link">{{ pro|yesno:"Voir mon dossier,Demander un compte pro" }} <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+    </div>
+  </section>
+  <section class="account-help">
+    <span class="account-help__icon"><svg aria-hidden="true"><use href="#i-bell"></use></svg></span>
+    <h3>Les récoltes, au bon moment.</h3>
+    <p>Consultez le calendrier pour savoir ce qui revient bientôt dans les paniers.</p>
+    <a href="{% url 'core:calendar' %}" class="text-link">Voir le calendrier <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+  </section>
+</div>
+{% endblock %}

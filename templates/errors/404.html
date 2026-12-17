@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}Page introuvable — AIN Farm{% endblock %}
+{% block meta_description %}La page que vous cherchez n’existe pas ou a été déplacée.{% endblock %}
+{% block body_class %}error-page{% endblock %}
+
+{% block content %}
+<section class="error-shell">
+  <div class="container error-shell__grid">
+    <div class="error-art" aria-hidden="true">
+      <span class="error-art__code">4</span>
+      <span class="error-art__sun"><svg><use href="#i-sun"></use></svg></span>
+      <span class="error-art__code">4</span>
+      <i class="error-art__leaf error-art__leaf--1"><svg><use href="#i-leaf"></use></svg></i>
+      <i class="error-art__leaf error-art__leaf--2"><svg><use href="#i-leaf"></use></svg></i>
+    </div>
+    <div class="error-copy">
+      <p class="eyebrow"><span class="eyebrow__line"></span> Petit détour dans les Niayes</p>
+      <h1>Cette page a pris<br><em>un autre chemin.</em></h1>
+      <p>Le lien est peut-être ancien, mal orthographié, ou la page a été déplacée. Pas d’inquiétude : le marché, la ferme et le journal sont toujours à portée de clic.</p>
+      <div class="error-copy__actions"><a href="{% url 'core:home' %}" class="btn btn--dark">Retour à l’accueil <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a><a href="{% url 'catalog:product_list' %}" class="btn btn--outline">Voir le marché de saison</a></div>
+      <form method="get" action="{% url 'catalog:product_list' %}" class="error-search" role="search"><label for="error-search">Ou cherchez un produit</label><div><input id="error-search" type="search" name="q" placeholder="Tomate, mangue, gombo…" autocomplete="off"><button type="submit" aria-label="Rechercher"><svg aria-hidden="true"><use href="#i-search"></use></svg></button></div></form>
+    </div>
+  </div>
+</section>
+{% endblock %}

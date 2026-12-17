@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Connexion — AIN Farm{% endblock %}
+{% block meta_description %}Connectez-vous à votre espace client AIN Farm pour suivre vos commandes et gérer vos informations.{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+
+{% block content %}
+<section class="auth-shell">
+  <div class="auth-shell__container">
+    <div class="auth-visual auth-visual--login" data-reveal>
+      <img src="{% static 'img/terroir-panorama.jpg' %}" alt="Paysage agricole des Niayes au coucher du soleil" width="800" height="1000">
+      <div class="auth-visual__shade"></div>
+      <div class="auth-visual__top"><span class="auth-visual__brand"><img src="{% static 'img/logo-ain-round.png' %}" alt="" width="52" height="52"> AIN FARM</span><span class="auth-visual__place">Niayes · Sénégal</span></div>
+      <div class="auth-visual__quote"><svg aria-hidden="true"><use href="#i-sparkles"></use></svg><p>« La terre ne se presse pas.<br><em>Nous non plus.</em> »</p><span>Le rythme d’AIN Farm</span></div>
+    </div>
+    <div class="auth-panel" data-reveal>
+      <a href="{% url 'core:home' %}" class="auth-back"><svg aria-hidden="true"><use href="#i-arrow-left"></use></svg> Retour à l’accueil</a>
+      <div class="auth-panel__head"><p class="eyebrow"><span class="eyebrow__line"></span> Votre espace</p><h1>Bon retour<br><em>parmi nous.</em></h1><p>Retrouvez vos commandes, vos informations et vos envies de saison.</p></div>
+      {% if form.non_field_errors %}<div class="form-alert form-alert--error" role="alert">{% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}</div>{% endif %}
+      <form method="post" novalidate class="auth-form">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ next }}">
+        {% include "partials/field.html" with field=form.username %}
+        {% include "partials/field.html" with field=form.password %}
+        <div class="auth-form__row"><button type="submit" class="btn btn--dark btn--lg btn--full">Se connecter <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></button></div>
+      </form>
+      <p class="auth-switch">Pas encore de compte ? <a href="{% url 'accounts:signup' %}{% if next %}?next={{ next|urlencode }}{% endif %}">Créer mon compte</a></p>
+      <div class="auth-demo"><svg aria-hidden="true"><use href="#i-info"></use></svg><p>Vous testez l’aperçu ? Le compte de démonstration est indiqué dans le <a href="{% url 'core:la_ferme' %}#acces-demo">guide d’accès</a>.</p></div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% load fmt %}
+{% block title %}Réception de votre commande — AIN Farm{% endblock %}
+{% block meta_description %}Choisissez la livraison ou le retrait à la ferme pour votre commande AIN Farm.{% endblock %}
+
+{% block content %}
+<section class="checkout-page">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Fil d’Ariane"><a href="{% url 'core:home' %}">Accueil</a><span>/</span><a href="{% url 'commerce:cart' %}">Panier</a><span>/</span><span aria-current="page">Commande</span></nav>
+    {% include "commerce/_checkout_steps.html" with step=step %}
+    <div class="checkout-layout">
+      <div class="checkout-panel">
+        <p class="eyebrow"><span class="eyebrow__line"></span> Étape 1 sur 3</p>
+        <h1>Comment souhaitez-vous <em>recevoir votre commande ?</em></h1>
+        <p class="checkout-panel__lead">Choisissez la livraison dans votre zone ou le retrait gratuit à la ferme, puis indiquez la date qui vous convient.</p>
+
+        <form method="post" novalidate class="checkout-form" data-checkout-form>
+          {% csrf_token %}
+          {% if form.non_field_errors %}<div class="form-alert form-alert--error" role="alert">{% for error in form.non_field_errors %}<p>{{ error }}</p>{% endfor %}</div>{% endif %}
+
+          <fieldset class="form-section">
+            <legend class="form-section__title"><span>01</span> Mode de réception</legend>
+            {% include "partials/field.html" with field=form.fulfillment %}
+          </fieldset>
+
+          <div data-fulfillment-field="delivery">
+            <fieldset class="form-section">
+              <legend class="form-section__title"><span>02</span> Votre zone de livraison</legend>
+              {% include "partials/field.html" with field=form.zone %}
+              <div class="zone-grid">
+                {% for zone in zones %}
+                <div class="zone-card">
+                  <span class="zone-card__icon"><svg aria-hidden="true"><use href="#i-truck"></use></svg></span>
+                  <div><strong>{{ zone.name }}</strong><small>{{ zone.lead_time }} · {{ zone.fee_xof|fcf }}</small>{% if zone.description %}<p>{{ zone.description }}</p>{% endif %}</div>
+                </div>
+                {% endfor %}
+              </div>
+              <p class="field-help">Frais de livraison indiqués par zone, ajoutés au récapitulatif. Les délais sont indicatifs et confirmés à la préparation.</p>
+            </fieldset>
+          </div>
+
+          <fieldset class="form-section">
+            <legend class="form-section__title"><span>03</span> Date et créneau</legend>
+            <div class="form-grid form-grid--2">
+              {% include "partials/field.html" with field=form.delivery_date %}
+              {% include "partials/field.html" with field=form.delivery_slot %}
+            </div>
+          </fieldset>
+
+          <div data-fulfillment-field="pickup" hidden>
+            <div class="form-alert form-alert--info"><svg aria-hidden="true"><use href="#i-pin"></use></svg><p><strong>Retrait gratuit à la ferme.</strong> Nous vous communiquerons le point exact et le créneau de retrait après confirmation. L’adresse affichée dans le site est une indication à confirmer dans cette démonstration.</p></div>
+          </div>
+
+          <div class="checkout-form__actions">
+            <a href="{% url 'commerce:cart' %}" class="text-link"><svg aria-hidden="true"><use href="#i-arrow-left"></use></svg> Retour au panier</a>
+            <button type="submit" class="btn btn--terracotta btn--lg">Continuer vers mes coordonnées <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+          </div>
+        </form>
+      </div>
+      {% include "commerce/_checkout_aside.html" with delivery_fee=0 due_now=cart.in_stock_total|add:cart.preorder_deposit %}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ post.title }} — AIN Farm{% endblock %}
+{% block meta_description %}{{ post.excerpt }}{% endblock %}
+
+{% block content %}
+<article class="article-page">
+  <header class="article-header">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Fil d’Ariane"><a href="{% url 'core:home' %}">Accueil</a><span>/</span><a href="{% url 'core:news_list' %}">Journal</a><span>/</span><span aria-current="page">{{ post.category }}</span></nav>
+      <div class="article-header__meta"><span class="pill pill--category">{{ post.category }}</span><time datetime="{{ post.published_at|date:'c' }}">{{ post.published_at|date:"d F Y" }}</time><span>·</span><span>{{ post.author }}</span></div>
+      <h1>{{ post.title }}</h1>
+      <p class="article-header__lead">{{ post.excerpt }}</p>
+    </div>
+  </header>
+  <div class="container">
+    <figure class="article-cover journal-visual--{{ post.cover_style }}">
+      {% if post.cover_image %}<img src="{{ post.cover_image.url }}" alt="Illustration de l’article : {{ post.title }}" width="1200" height="660" fetchpriority="high">{% else %}<img src="{% static 'img/terroir-panorama.jpg' %}" alt="Paysage maraîcher de la zone des Niayes" width="1200" height="660" fetchpriority="high">{% endif %}
+      <figcaption>Le journal de la ferme · {{ post.published_at|date:"F Y" }}</figcaption>
+    </figure>
+    <div class="article-layout">
+      <aside class="article-share"><span>Partager</span><button type="button" class="copy-button" data-copy="{{ request.build_absolute_uri }}" aria-label="Copier le lien de l’article"><svg aria-hidden="true"><use href="#i-link"></use></svg></button><a href="https://wa.me/?text={{ post.title|urlencode }}%20{{ request.build_absolute_uri|urlencode }}" target="_blank" rel="noopener" aria-label="Partager sur WhatsApp"><svg aria-hidden="true"><use href="#i-whatsapp"></use></svg></a></aside>
+      <div class="prose prose--article">{{ post.body|safe }}</div>
+    </div>
+    <div class="article-footer">
+      <a href="{% url 'core:news_list' %}" class="text-link"><svg aria-hidden="true"><use href="#i-arrow-left"></use></svg> Tous les articles</a>
+      <span>Publié le {{ post.published_at|date:"d F Y" }} par {{ post.author }}</span>
+    </div>
+  </div>
+</article>
+
+{% if related %}
+<section class="section section--sand">
+  <div class="container">
+    <div class="section-head"><div><p class="eyebrow"><span class="eyebrow__line"></span> À lire aussi</p><h2 class="display display--sm">La suite au <em>journal.</em></h2></div><a href="{% url 'core:news_list' %}" class="text-link">Voir tous les articles <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></div>
+    <div class="journal-grid journal-grid--related">
+      {% for item in related %}
+      <article class="journal-card"><a class="journal-card__visual journal-visual--{{ item.cover_style }}" href="{{ item.get_absolute_url }}" tabindex="-1" aria-hidden="true"><img src="{% static 'img/marche-niayes.jpg' %}" alt="" width="640" height="420" loading="lazy"><span class="journal-card__category">{{ item.category }}</span></a><div class="journal-card__body"><time>{{ item.published_at|date:"d F Y" }}</time><h3><a href="{{ item.get_absolute_url }}">{{ item.title }}</a></h3><p>{{ item.excerpt|truncatechars:125 }}</p><a href="{{ item.get_absolute_url }}" class="text-link text-link--arrow">Lire la suite <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a></div></article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

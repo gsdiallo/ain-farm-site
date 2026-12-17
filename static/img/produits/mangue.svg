@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" role="img" aria-label="Illustration mangue"><defs>
+<radialGradient id="mg" cx="33%" cy="25%" r="88%"><stop stop-color="#FFCC64"/><stop offset=".34" stop-color="#F6A340"/><stop offset=".66" stop-color="#E56B42"/><stop offset="1" stop-color="#B63834"/></radialGradient>
+<linearGradient id="mg2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFDB78"/><stop offset=".48" stop-color="#F5AA45"/><stop offset="1" stop-color="#E36A3F"/></linearGradient>
+<linearGradient id="cube" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFE17F"/><stop offset="1" stop-color="#F39936"/></linearGradient>
+<radialGradient id="sh" cx="50%" cy="50%" r="50%"><stop stop-color="#2B1A12" stop-opacity=".28"/><stop offset="1" stop-color="#2B1A12" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="260" cy="435" rx="207" ry="35" fill="url(#sh)"/>
+<!-- feuilles -->
+<path d="M340 146 C369 91 429 69 476 82 C460 124 415 158 352 160Z" fill="#5F7840"/>
+<path d="M350 152 C391 118 432 98 463 87" fill="none" stroke="#D1DBA3" stroke-width="3" opacity=".65"/>
+<path d="M334 151 C320 108 328 65 360 38 C386 73 386 118 357 158Z" fill="#72884A"/>
+<path d="M343 151 C344 110 349 76 359 48" fill="none" stroke="#D1DBA3" stroke-width="2.7" opacity=".55"/>
+<!-- mangue entière -->
+<g transform="rotate(-15 246 287)">
+<path d="M238 137 C297 126 351 172 368 238 C386 307 357 375 295 398 C232 421 165 390 143 329 C123 273 143 203 184 164 C200 148 217 141 238 137Z" fill="url(#mg)"/>
+<path d="M203 173 C167 212 151 271 164 322 C171 351 187 372 212 383" fill="none" stroke="#FFE3A1" stroke-width="11" stroke-linecap="round" opacity=".30"/>
+<path d="M280 158 C311 192 330 242 327 293" fill="none" stroke="#B8332F" stroke-width="4" opacity=".18"/>
+<path d="M230 139 C235 119 250 104 269 95" fill="none" stroke="#53663A" stroke-width="12" stroke-linecap="round"/>
+<g fill="#FFE6AB" opacity=".55"><circle cx="300" cy="327" r="2.3"/><circle cx="180" cy="295" r="1.8"/><circle cx="246" cy="230" r="1.7"/></g>
+</g>
+<!-- mangue découpée en hérisson -->
+<g transform="rotate(19 352 324)">
+<path d="M302 235 C323 196 381 191 416 221 C451 252 455 313 429 357 C404 399 353 421 312 403 C279 388 277 344 284 302 C288 278 293 255 302 235Z" fill="#6E8944"/>
+<path d="M311 241 C330 211 375 211 403 238 C432 266 435 316 412 351 C391 385 350 401 319 388 C293 376 288 343 294 306 C298 283 302 260 311 241Z" fill="url(#mg2)"/>
+<!-- cubes surélevés -->
+<g stroke="#B6602D" stroke-width="5" stroke-linejoin="round">
+<rect x="310" y="246" width="46" height="43" rx="7" fill="url(#cube)" transform="rotate(-11 333 267)"/>
+<rect x="359" y="245" width="46" height="43" rx="7" fill="url(#cube)" transform="rotate(8 382 267)"/>
+<rect x="298" y="297" width="48" height="44" rx="7" fill="url(#cube)" transform="rotate(-3 322 319)"/>
+<rect x="354" y="298" width="48" height="44" rx="7" fill="url(#cube)" transform="rotate(11 378 320)"/>
+<rect x="310" y="349" width="48" height="43" rx="7" fill="url(#cube)" transform="rotate(-2 334 371)"/>
+<rect x="365" y="351" width="46" height="42" rx="7" fill="url(#cube)" transform="rotate(14 388 372)"/>
+</g>
+<g fill="#FFE99D" opacity=".65"><path d="M318 253 L347 248" stroke="#FFE99D" stroke-width="4" stroke-linecap="round"/><path d="M307 304 L334 301" stroke="#FFE99D" stroke-width="4" stroke-linecap="round"/><path d="M364 254 L390 259" stroke="#FFE99D" stroke-width="4" stroke-linecap="round"/><path d="M375 359 L395 365" stroke="#FFE99D" stroke-width="4" stroke-linecap="round"/></g>
+</g>
+<!-- mouchetures -->
+<g fill="#FFF4D3" opacity=".36"><circle cx="151" cy="327" r="2"/><circle cx="169" cy="264" r="1.5"/><circle cx="234" cy="383" r="1.7"/></g>
+</svg>

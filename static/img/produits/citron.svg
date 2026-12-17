@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" role="img" aria-label="Illustration citron"><defs>
+<radialGradient id="li" cx="34%" cy="27%" r="88%"><stop stop-color="#DDE28D"/><stop offset=".42" stop-color="#9DB34E"/><stop offset=".78" stop-color="#628036"/><stop offset="1" stop-color="#3D5929"/></radialGradient>
+<radialGradient id="cutrind" cx="38%" cy="35%" r="75%"><stop stop-color="#BCD16C"/><stop offset="1" stop-color="#5B7A32"/></radialGradient>
+<radialGradient id="pulp" cx="42%" cy="35%" r="68%"><stop stop-color="#F0E99A"/><stop offset=".52" stop-color="#D8D563"/><stop offset="1" stop-color="#AABA45"/></radialGradient>
+<radialGradient id="sh" cx="50%" cy="50%" r="50%"><stop stop-color="#2B1A12" stop-opacity=".26"/><stop offset="1" stop-color="#2B1A12" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="260" cy="431" rx="208" ry="35" fill="url(#sh)"/>
+<!-- feuilles -->
+<path d="M322 155 C356 98 423 76 482 93 C455 137 404 166 338 167Z" fill="#5F7A3D"/>
+<path d="M332 160 C377 131 421 111 465 97" fill="none" stroke="#D4DEA5" stroke-width="3" opacity=".65"/>
+<path d="M320 154 C302 106 312 61 344 34 C374 72 377 119 346 163Z" fill="#7D9350"/>
+<path d="M335 157 C332 115 334 81 344 46" fill="none" stroke="#D4DEA5" stroke-width="2.8" opacity=".55"/>
+<!-- citron entier -->
+<g transform="rotate(-17 230 269)">
+<path d="M228 134 C281 126 343 156 369 218 C396 283 380 357 324 392 C277 420 207 404 168 357 C131 312 127 244 162 190 C179 162 201 141 228 134Z" fill="url(#li)"/>
+<path d="M222 141 C207 129 187 127 174 140 C181 154 195 163 211 161Z" fill="#7A9241"/>
+<path d="M199 171 C164 215 154 279 174 326 C190 364 218 386 254 394" fill="none" stroke="#E2EAAC" stroke-width="9" stroke-linecap="round" opacity=".32"/>
+<g fill="#F8F5C7" opacity=".32"><circle cx="272" cy="208" r="2"/><circle cx="308" cy="270" r="1.8"/><circle cx="228" cy="308" r="1.6"/><circle cx="298" cy="349" r="2.2"/><circle cx="249" cy="184" r="1.4"/><circle cx="335" cy="222" r="1.5"/><circle cx="184" cy="250" r="1.7"/></g>
+</g>
+<!-- citron coupé -->
+<g transform="rotate(14 355 366)">
+<circle cx="355" cy="366" r="94" fill="#365325"/>
+<circle cx="355" cy="366" r="86" fill="url(#cutrind)"/>
+<circle cx="355" cy="366" r="76" fill="#F3F0C5"/>
+<circle cx="355" cy="366" r="70" fill="url(#pulp)"/>
+<!-- quartiers -->
+<g stroke="#F3F0C5" stroke-width="8" stroke-linecap="round">
+<path d="M355 296 L355 436"/><path d="M285 366 L425 366"/><path d="M305 316 L405 416"/><path d="M405 316 L305 416"/>
+</g>
+<g fill="#FFF7C9" opacity=".3">
+<path d="M362 310 C379 316 393 329 399 345 C382 342 367 333 359 321Z"/><path d="M403 365 C401 384 390 399 374 407 C377 388 385 374 398 363Z"/><path d="M357 422 C339 419 322 407 315 390 C333 392 349 403 357 414Z"/><path d="M308 369 C307 351 320 331 336 324 C334 344 325 361 312 371Z"/>
+</g>
+<circle cx="355" cy="366" r="9" fill="#F3F0C5"/>
+<path d="M307 334 C325 311 350 299 377 301" fill="none" stroke="#FFFCDF" stroke-width="4" stroke-linecap="round" opacity=".42"/>
+</g>
+<g fill="#C3D184" opacity=".42"><circle cx="141" cy="337" r="2.5"/><circle cx="272" cy="421" r="9"/><circle cx="295" cy="405" r="3.2"/></g>
+</svg>

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 520" role="img" aria-label="Illustration piment"><defs>
+<linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#98AD5E"/><stop offset=".45" stop-color="#667D3B"/><stop offset="1" stop-color="#354C28"/></linearGradient>
+<linearGradient id="pr" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#F07C59"/><stop offset=".45" stop-color="#D63E2E"/><stop offset="1" stop-color="#8C211A"/></linearGradient>
+<linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7C9149"/><stop offset="1" stop-color="#3A502D"/></linearGradient>
+<radialGradient id="sh" cx="50%" cy="50%" r="50%"><stop stop-color="#2B1A12" stop-opacity=".25"/><stop offset="1" stop-color="#2B1A12" stop-opacity="0"/></radialGradient>
+</defs>
+<ellipse cx="260" cy="426" rx="205" ry="36" fill="url(#sh)"/>
+<!-- feuillage -->
+<g fill="url(#leaf)">
+<path d="M253 142 C232 91 184 69 132 79 C159 122 199 149 251 152Z"/>
+<path d="M262 141 C296 87 354 76 410 102 C379 142 331 158 260 151Z"/>
+<path d="M253 149 C211 145 166 174 141 226 C194 223 238 198 261 158Z"/>
+</g>
+<g fill="none" stroke="#C5D195" stroke-width="2.5" opacity=".55"><path d="M241 147 C207 122 170 99 137 82"/><path d="M275 143 C315 112 354 100 401 103"/><path d="M248 160 C213 177 178 200 148 222"/></g>
+<!-- tige centrale -->
+<path d="M258 103 C252 173 254 236 263 305" fill="none" stroke="#445934" stroke-width="11" stroke-linecap="round"/>
+<path d="M257 108 C252 170 254 236 263 302" fill="none" stroke="#99AC69" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+<!-- piment vert courbé gauche -->
+<g>
+<path d="M250 201 C208 213 160 251 146 297 C131 346 146 389 190 421 C193 386 214 361 240 336 C277 300 299 257 288 213 C282 197 267 196 250 201Z" fill="url(#pg)"/>
+<path d="M258 211 C230 236 192 270 174 315 C164 342 164 367 174 390" fill="none" stroke="#B9CA7B" stroke-width="8" stroke-linecap="round" opacity=".42"/>
+<path d="M266 207 C266 227 263 244 254 264" fill="none" stroke="#2F4728" stroke-width="4" opacity=".35"/>
+<path d="M251 199 C249 183 256 168 267 158 C276 179 278 191 277 204 C267 206 259 204 251 199Z" fill="#405932"/>
+</g>
+<!-- piment vert à droite -->
+<g>
+<path d="M265 200 C318 197 366 221 389 263 C416 312 415 358 396 409 C357 377 336 346 320 306 C300 258 272 230 265 200Z" fill="url(#pg)"/>
+<path d="M279 209 C317 225 354 256 370 295 C384 331 388 356 393 382" fill="none" stroke="#B9CA7B" stroke-width="7" stroke-linecap="round" opacity=".38"/>
+<path d="M267 199 C268 184 273 170 281 158 C293 175 298 189 297 202 C287 206 275 204 267 199Z" fill="#405932"/>
+</g>
+<!-- piment rouge central -->
+<g>
+<path d="M257 180 C235 224 226 273 231 323 C235 369 252 412 277 447 C268 402 291 369 313 334 C343 288 345 238 316 198 C299 180 274 177 257 180Z" fill="url(#pr)"/>
+<path d="M268 192 C260 237 255 283 256 323 C256 357 262 382 271 407" fill="none" stroke="#FFB08B" stroke-width="10" stroke-linecap="round" opacity=".38"/>
+<path d="M262 191 C266 207 271 217 279 228" fill="none" stroke="#751A15" stroke-width="4" opacity=".35"/>
+<path d="M252 183 C253 166 258 152 269 141 C279 160 280 177 279 190 C270 194 260 191 252 183Z" fill="#445D33"/>
+</g>
+<!-- petits accents -->
+<g fill="#FFF7E9" opacity=".55"><circle cx="167" cy="334" r="3"/><circle cx="345" cy="290" r="2.5"/><circle cx="317" cy="347" r="2"/></g>
+</svg>

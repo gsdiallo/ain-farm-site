@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% load fmt %}
+{% block title %}Commande {{ order.ref }} — AIN Farm{% endblock %}
+{% block meta_description %}Suivi de votre commande AIN Farm.{% endblock %}
+
+{% block content %}
+<section class="confirmation">
+  <div class="container">
+    <div class="confirmation__head" data-reveal>
+      {% if order.is_confirmed %}
+      <span class="confirmation__seal confirmation__seal--success"><svg aria-hidden="true"><use href="#i-check"></use></svg></span>
+      <p class="eyebrow"><span class="eyebrow__line"></span> Commande confirmée</p>
+      <h1>Merci {{ order.first_name }},<br><em>c’est noté et bien réservé.</em></h1>
+      <p class="confirmation__lead">{% if order.payment_method == 'cod' %}Votre commande est enregistrée. Le règlement se fera à la remise des produits.{% else %}Votre commande est confirmée et le stock est réservé. Un récapitulatif vous est adressé par e-mail.{% endif %}</p>
+      {% elif order.status == 'payment_failed' or order.status == 'pending_payment' %}
+      <span class="confirmation__seal confirmation__seal--wait"><svg aria-hidden="true"><use href="#i-clock"></use></svg></span>
+      <p class="eyebrow"><span class="eyebrow__line"></span> Paiement non finalisé</p>
+      <h1>Presque au bout,<br><em>il reste une étape.</em></h1>
+      <p class="confirmation__lead">{% if order.status == 'payment_failed' %}Le paiement n’a pas abouti. Aucun montant réel n’a été débité en mode démonstration. Votre panier de commande est conservé : vous pouvez reprendre le règlement.{% else %}Votre commande est enregistrée mais attend la confirmation du paiement. Vous pouvez reprendre l’étape de règlement ci-dessous.{% endif %}</p>
+      {% else %}
+      <span class="confirmation__seal confirmation__seal--muted"><svg aria-hidden="true"><use href="#i-info"></use></svg></span>
+      <p class="eyebrow"><span class="eyebrow__line"></span> Suivi de commande</p>
+      <h1>Votre commande<br><em>{{ order.ref }}.</em></h1>
+      <p class="confirmation__lead">Retrouvez ci-dessous les informations et le statut de votre commande.</p>
+      {% endif %}
+    </div>
+
+    {% if gateway_url %}
+    <div class="resume-box" role="region" aria-label="Reprendre le paiement">
+      <div><span class="resume-box__icon"><svg aria-hidden="true"><use href="#i-lock"></use></svg></span><div><strong>Un paiement de {{ order.amount_due_now_xof|fcf }} vous attend</strong><p>Montant à régler aujourd’hui{% if order.has_preorder %} (acompte et produits en stock){% endif %} pour confirmer la commande.</p></div></div>
+      <a href="{{ gateway_url }}" class="btn btn--terracotta">Reprendre le paiement <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+    </div>
+    {% endif %}
+
+    <div class="confirmation-grid">
+      <div class="confirmation-main">
+        <section class="confirm-card">
+          <div class="confirm-card__head"><h2>Votre commande</h2><span class="status-badge status-badge--{{ order.status }}">{{ order.get_status_display }}</span></div>
+          <ul class="confirm-items">
+            {% for item in order.items.all %}
+            <li>
+              <span class="confirm-items__thumb" style="--accent:{{ item.product.category.accent|default:'#D9783F' }};"><img src="{{ item.product.display_image_url }}" alt="" width="72" height="72" loading="lazy"></span>
+              <div><strong>{{ item.name }}</strong><small>{{ item.quantity_display }} {{ item.unit }} × {{ item.unit_price_xof|fcf }} / {{ item.unit }}{% if item.is_preorder %} · précommande{% endif %}</small>{% if item.is_preorder %}<small>Récolte prévue : {{ item.expected_harvest_date|date:"d/m/Y"|default:"à confirmer" }} · acompte {{ item.deposit_percent }} %</small>{% endif %}</div>
+              <span>{{ item.line_total_xof|fcf }}</span>
+            </li>
+            {% endfor %}
+          </ul>
+          <dl class="confirm-totals">
+            <div><dt>Sous-total</dt><dd>{{ order.subtotal_xof|fcf }}</dd></div>
+            <div><dt>Livraison</dt><dd>{% if order.delivery_fee_xof %}{{ order.delivery_fee_xof|fcf }}{% else %}Offerte{% endif %}</dd></div>
+            <div class="confirm-totals__total"><dt>Total commande</dt><dd>{{ order.total_xof|fcf }}</dd></div>
+            {% if order.has_preorder %}<div><dt>Solde dû à la réception</dt><dd>{{ order.balance_due_xof|fcf }}</dd></div>{% endif %}
+            {% if order.amount_paid_xof %}<div class="confirm-totals__paid"><dt>Déjà réglé</dt><dd>−{{ order.amount_paid_xof|fcf }}</dd></div>{% endif %}
+          </dl>
+          {% if order.is_confirmed and order.payment_status == 'deposit_paid' %}
+          <p class="summary-note"><svg aria-hidden="true"><use href="#i-calendar"></use></svg> Acompte de {{ order.amount_paid_xof|fcf }} réglé. Le solde de {{ order.amount_outstanding_xof|fcf }} sera à régler à la réception de votre précommande.</p>
+          {% elif order.is_confirmed and order.payment_method == 'cod' %}
+          <p class="summary-note"><svg aria-hidden="true"><use href="#i-info"></use></svg> {{ order.amount_outstanding_xof|fcf }} à régler à la remise de votre commande.</p>
+          {% endif %}
+        </section>
+
+        <section class="confirm-card">
+          <h2>Réception &amp; contact</h2>
+          <div class="confirm-info-grid">
+            <div><span class="confirm-info__icon"><svg aria-hidden="true"><use href="#i-{% if order.fulfillment == 'pickup' %}pin{% else %}truck{% endif %}"></use></svg></span><div><small>Mode de réception</small><strong>{{ order.get_fulfillment_display }}</strong><p>{% if order.zone %}{{ order.zone.name }} · {{ order.zone.lead_time }}{% else %}Retrait sur rendez-vous confirmé{% endif %}</p></div></div>
+            <div><span class="confirm-info__icon"><svg aria-hidden="true"><use href="#i-calendar"></use></svg></span><div><small>Date et créneau</small><strong>{{ order.delivery_date|date:"l d F Y" }}</strong><p>{{ order.get_delivery_slot_display }}</p></div></div>
+            <div><span class="confirm-info__icon"><svg aria-hidden="true"><use href="#i-user"></use></svg></span><div><small>Contact</small><strong>{{ order.first_name }} {{ order.last_name }}</strong><p>{{ order.email }}<br>{{ order.phone }}</p></div></div>
+            <div><span class="confirm-info__icon"><svg aria-hidden="true"><use href="#i-card"></use></svg></span><div><small>Paiement</small><strong>{{ order.get_payment_method_display }}</strong><p>{{ order.get_payment_status_display }} · {{ order.payment_hint }}</p></div></div>
+          </div>
+          {% if order.fulfillment == 'delivery' and order.address %}
+          <p class="confirm-address"><svg aria-hidden="true"><use href="#i-pin"></use></svg> <span><strong>Adresse de livraison</strong>{{ order.address }}, {{ order.city }}{% if order.instructions %}<br><em>Instructions : {{ order.instructions }}</em>{% endif %}</span></p>
+          {% endif %}
+        </section>
+      </div>
+
+      <aside class="confirm-side">
+        <div class="confirm-next">
+          <p class="eyebrow"><span class="eyebrow__line"></span> Et maintenant ?</p>
+          <h2>On vous accompagne.</h2>
+          <ol class="next-steps">
+            <li><span>01</span><div><strong>Nous préparons</strong><p>Notre équipe vérifie la commande et vous contacte si un point est à confirmer.</p></div></li>
+            <li><span>02</span><div><strong>Réception</strong><p>{% if order.fulfillment == 'pickup' %}Vous récupérez votre commande à la ferme sur le créneau convenu.{% else %}Votre commande est livrée dans la zone choisie, au créneau indiqué.{% endif %}</p></div></li>
+            <li><span>03</span><div><strong>On reste joignables</strong><p>Une question ? Écrivez-nous en mentionnant votre référence.</p></div></li>
+          </ol>
+          <div class="confirm-actions">
+            {% if order.can_have_invoice %}<a href="{% url 'commerce:invoice' order.ref %}{% if token %}?token={{ token }}{% endif %}" class="btn btn--dark btn--full"><svg aria-hidden="true"><use href="#i-download"></use></svg> Télécharger la facture</a>{% endif %}
+            <a href="{{ whatsapp_url }}" class="btn btn--outline btn--full" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-whatsapp"></use></svg> Nous écrire sur WhatsApp</a>
+          </div>
+          <div class="confirm-ref"><small>Votre référence</small><strong>{{ order.ref }}</strong><button type="button" class="copy-button" data-copy="{{ order.ref }}" aria-label="Copier la référence"><svg aria-hidden="true"><use href="#i-copy"></use></svg></button></div>
+        </div>
+        <div class="confirm-help">
+          <p><svg aria-hidden="true"><use href="#i-info"></use></svg> {% if demo_mode %}Cette commande appartient à un aperçu de démonstration : ne vous rendez pas à la ferme et n’effectuez aucun paiement réel.{% else %}Conservez votre référence pour tout échange avec notre équipe.{% endif %}</p>
+        </div>
+        <a href="{% url 'catalog:product_list' %}" class="text-link"><svg aria-hidden="true"><use href="#i-arrow-left"></use></svg> Retour au marché</a>
+      </aside>
+    </div>
+  </div>
+</section>
+{% endblock %}

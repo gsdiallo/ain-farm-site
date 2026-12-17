@@ -1,0 +1,19 @@
+<form method="post" action="{% url 'core:harvest_alert_subscribe' %}" class="alert-form" data-loading-form>
+  {% csrf_token %}
+  <input type="hidden" name="next" value="{{ request.get_full_path }}">
+  <div class="alert-form__fields">
+    <div class="alert-form__field">
+      <label for="alert-email">Votre e-mail</label>
+      <input id="alert-email" name="email" type="email" autocomplete="email" placeholder="vous@exemple.com" required>
+    </div>
+    <div class="alert-form__field">
+      <label for="alert-product">Le produit qui vous intéresse</label>
+      <select id="alert-product" name="product">
+        <option value="">Toutes les prochaines récoltes</option>
+        {% for product in alert_products|default:featured_products %}<option value="{{ product.pk }}">{{ product.name }}</option>{% endfor %}
+      </select>
+    </div>
+    <button type="submit" class="btn btn--dark">M’alerter <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+  </div>
+  <p class="alert-form__privacy"><svg aria-hidden="true"><use href="#i-lock"></use></svg> Un e-mail uniquement pour les récoltes qui vous intéressent. Désinscription possible à tout moment.</p>
+</form>

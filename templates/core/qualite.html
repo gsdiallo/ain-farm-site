@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% load static fmt %}
+{% block title %}{{ page.seo_title|default:page.title }} — AIN Farm{% endblock %}
+{% block meta_description %}{{ page.seo_description|default:page.intro }}{% endblock %}
+
+{% block content %}
+<section class="quality-hero">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Fil d’Ariane"><a href="{% url 'core:home' %}">Accueil</a><span>/</span><span aria-current="page">Qualité &amp; traçabilité</span></nav>
+    <div class="quality-hero__grid">
+      <div data-reveal>
+        <p class="eyebrow"><span class="eyebrow__line"></span> {{ page.eyebrow }}</p>
+        <h1>La qualité se prouve.<br><em>Elle ne se promet pas.</em></h1>
+        <p>{{ page.intro }}</p>
+        <div class="quality-hero__actions"><a href="{% url 'core:traceability_home' %}" class="btn btn--dark btn--lg">Scanner un passeport de récolte <svg aria-hidden="true"><use href="#i-qr"></use></svg></a><a href="#demarche" class="text-link">Comprendre notre démarche <svg aria-hidden="true"><use href="#i-arrow-down"></use></svg></a></div>
+      </div>
+      <div class="quality-hero__card" data-reveal>
+        <div class="quality-seal"><svg aria-hidden="true"><use href="#i-shield"></use></svg><span>Transparence<br><strong>par le lot</strong></span></div>
+        {% if demo_lot %}
+        <div class="passport-preview">
+          <div class="passport-preview__top"><span>PASSEPORT DE RÉCOLTE</span><span class="passport-preview__chip">Démo</span></div>
+          <div class="passport-preview__body">
+            <div><small>Produit</small><strong>{{ demo_lot.product.name }}</strong></div>
+            <div><small>Code du lot</small><code>{{ demo_lot.code }}</code></div>
+            <div><small>Parcelle</small><span>{{ demo_lot.parcel_name }}</span></div>
+            <div><small>Récolté le</small><span>{{ demo_lot.harvest_date|date:"d/m/Y" }}</span></div>
+          </div>
+          <a href="{{ demo_lot.get_absolute_url }}" class="passport-preview__link">Ouvrir le passeport <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+        </div>
+        {% else %}
+        <div class="passport-preview"><div class="passport-preview__top"><span>PASSEPORT DE RÉCOLTE</span></div><div class="passport-preview__body"><p>Aucun lot publié pour le moment. Les passeports apparaîtront ici dès leur publication.</p></div></div>
+        {% endif %}
+        <div class="quality-hero__caption"><svg aria-hidden="true"><use href="#i-info"></use></svg> Données de démonstration clairement identifiées, à remplacer par vos registres réels.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="quality-band" aria-label="Les principes de notre passeport de récolte">
+  <div class="container quality-band__inner">
+    <div><span>01</span><strong>Origine</strong><small>Parcelle &amp; produit</small></div>
+    <div><span>02</span><strong>Dates</strong><small>Récolte &amp; conditionnement</small></div>
+    <div><span>03</span><strong>Suivi</strong><small>Irrigation &amp; soins consignés</small></div>
+    <div><span>04</span><strong>Contrôles</strong><small>Qualité &amp; responsable</small></div>
+  </div>
+</section>
+
+<section class="section section--cream" id="demarche">
+  <div class="container">
+    <div class="section-head"><div><p class="eyebrow"><span class="eyebrow__line"></span> Du champ à votre table</p><h2 class="display display--sm">Chaque lot a une histoire.<br><em>La voici, en clair.</em></h2></div><p class="section-head__text">Le passeport de récolte est notre outil de transparence : un QR code présent sur l’emballage ou le bon de livraison ouvre la fiche du lot correspondant.</p></div>
+    <div class="quality-steps">
+      <article data-reveal><span class="quality-steps__num">01</span><div class="quality-steps__icon"><svg aria-hidden="true"><use href="#i-sprout"></use></svg></div><h3>Le lot est identifié</h3><p>Une référence unique est attribuée à la récolte d’un produit sur une parcelle donnée, à une date donnée.</p><span class="quality-steps__example">ex. AF-DEMO-TOM-01</span></article>
+      <article data-reveal><span class="quality-steps__num">02</span><div class="quality-steps__icon"><svg aria-hidden="true"><use href="#i-clipboard"></use></svg></div><h3>Les faits sont consignés</h3><p>Irrigation, soins enregistrés, contrôles qualité : nous n’écrivons que ce qui a été observé et documenté.</p><span class="quality-steps__example">Des informations factuelles, rien d’inventé</span></article>
+      <article data-reveal><span class="quality-steps__num">03</span><div class="quality-steps__icon"><svg aria-hidden="true"><use href="#i-qr"></use></svg></div><h3>Vous vérifiez en un scan</h3><p>Le QR code ouvre la fiche publique du lot. Vous savez ce que vous achetez et pouvez nous poser vos questions.</p><span class="quality-steps__example">Un accès direct depuis votre téléphone</span></article>
+    </div>
+  </div>
+</section>
+
+<section class="quality-manifesto">
+  <div class="container quality-manifesto__inner">
+    <div class="quality-manifesto__left" data-reveal><p class="eyebrow eyebrow--light"><span class="eyebrow__line"></span> Ce que nous ne faisons pas</p><h2>Pas de promesse<br><em>sans preuve.</em></h2></div>
+    <div class="quality-manifesto__right" data-reveal>
+      <ul class="no-list">
+        <li><span><svg aria-hidden="true"><use href="#i-close"></use></svg></span><p>Pas de label ou de certification affiché sans document valable.</p></li>
+        <li><span><svg aria-hidden="true"><use href="#i-close"></use></svg></span><p>Pas de traitement décrit s’il n’a pas été consigné dans le registre du lot.</p></li>
+        <li><span><svg aria-hidden="true"><use href="#i-close"></use></svg></span><p>Pas de données de démonstration présentées comme des informations réelles de la ferme.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section section--cream">
+  <div class="container">
+    <div class="story-prose-layout">
+      <aside class="story-prose-layout__aside" data-reveal><span>Notre démarche</span><span>Le passeport de récolte</span><span>Nos engagements</span></aside>
+      <div class="prose prose--story" data-reveal>{{ page.body|safe }}</div>
+    </div>
+    <div class="quality-cta" data-reveal>
+      {% if demo_lot %}
+      <div class="quality-cta__qr"><img src="{% url 'core:traceability_qr' demo_lot.code %}" alt="QR code de démonstration vers le lot {{ demo_lot.code }}" width="150" height="150" loading="lazy"></div>
+      <div><p class="eyebrow"><span class="eyebrow__line"></span> Essayez le parcours</p><h3>Scannez ou saisissez un code de lot</h3><p>Ce QR code de démonstration ouvre le passeport de {{ demo_lot.product.name }}. D’autres lots sont disponibles pour tester la recherche.</p></div>
+      {% else %}
+      <div><p class="eyebrow"><span class="eyebrow__line"></span> Le passeport de récolte</p><h3>De la parcelle jusqu’à chez vous.</h3><p>Chaque lot publié pourra être consulté à partir de son code, avec son origine et sa date de récolte.</p></div>
+      {% endif %}
+      <a href="{% url 'core:traceability_home' %}" class="btn btn--dark">Ouvrir la traçabilité <svg aria-hidden="true"><use href="#i-arrow-right"></use></svg></a>
+    </div>
+  </div>
+</section>
+{% endblock %}
