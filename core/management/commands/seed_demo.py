@@ -594,7 +594,11 @@ class Command(BaseCommand):
                 },
             )
 
+        from guide.knowledge import seed_entries
+
+        guide_created = seed_entries()
         self.stdout.write(self.style.SUCCESS(
-            "Démonstration prête : %s catégories, %s produits, %s lots, %s zones, %s pages, %s actualités."
-            % (len(cats), len(products), len(lot_specs), len(zones), len(pages), len(NEWS))
+            "Démonstration prête : %s catégories, %s produits, %s lots, %s zones, %s pages, %s actualités, "
+            "%s connaissance(s) de guide ajoutée(s)."
+            % (len(cats), len(products), len(lot_specs), len(zones), len(pages), len(NEWS), guide_created)
         ))

@@ -63,6 +63,44 @@
   </div>
 </div>
 
+{% if site.guide_enabled %}
+<section class="guide-intro" aria-labelledby="guide-intro-title">
+  <div class="guide-intro__pattern" aria-hidden="true"></div>
+  <div class="container guide-intro__grid">
+    <div class="guide-intro__copy" data-reveal>
+      <p class="eyebrow"><span class="eyebrow__line"></span> Nouveau · Le guide AIN Farm</p>
+      <h2 id="guide-intro-title">Une question ?<br><em>Awaïdi vous répond.</em></h2>
+      <p class="guide-intro__lead">Du choix d’un produit à la livraison, en passant par la traçabilité d’un lot, votre guide numérique vous répond à toute heure — à partir des seules informations de la ferme.</p>
+      <div class="guide-intro__actions">
+        <button class="btn btn--sun btn--lg" type="button" data-guide-open data-guide-prompt="Qu’est-ce qui est de saison en ce moment ?">Poser une question <svg aria-hidden="true"><use href="#i-chat"></use></svg></button>
+        <span class="guide-intro__note"><svg aria-hidden="true"><use href="#i-shield"></use></svg> Des réponses issues de la ferme, jamais inventées</span>
+      </div>
+      <div class="guide-intro__chips" aria-label="Exemples de questions à poser">
+        <button class="guide-intro__chip" type="button" data-guide-open data-guide-prompt="Où livrez-vous et à quel prix ?">Où livrez-vous ?</button>
+        <button class="guide-intro__chip" type="button" data-guide-open data-guide-prompt="Comment fonctionne la traçabilité ?">Comment suivre un lot ?</button>
+        <button class="guide-intro__chip" type="button" data-guide-open data-guide-prompt="Faut-il créer un compte pour commander ?">Faut-il un compte ?</button>
+        <button class="guide-intro__chip" type="button" data-guide-open data-guide-prompt="Vos produits sont-ils bio ?">Vos produits sont-ils bio ?</button>
+      </div>
+    </div>
+    <div class="guide-intro__visual" data-reveal>
+      <span class="guide-intro__ring" aria-hidden="true"></span>
+      <figure class="guide-intro__figure">
+        <img src="{% static 'img/guide/guide-presenting.webp' %}" width="323" height="720" loading="lazy" alt="Awaïdi, le guide numérique d’AIN Farm, vous présente ses réponses sur sa tablette">
+      </figure>
+      <div class="guide-intro__bubble guide-intro__bubble--question">
+        <span>Votre question</span>
+        <strong>Qu’est-ce qui est de saison&nbsp;?</strong>
+      </div>
+      <div class="guide-intro__bubble guide-intro__bubble--answer">
+        <span>Awaïdi</span>
+        <p>Je consulte le calendrier de la ferme et le catalogue pour vous répondre.</p>
+      </div>
+      <span class="guide-intro__live">Disponible 24 h / 24</span>
+    </div>
+  </div>
+</section>
+{% endif %}
+
 <section class="section section--cream" aria-labelledby="selection-title">
   <div class="container">
     <header class="section-head" data-reveal>

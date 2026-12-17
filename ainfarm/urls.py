@@ -30,6 +30,7 @@ urlpatterns = [
     *erp_urlpatterns,
     path("produits/", include("catalog.urls")),
     path("api/", include("api.urls")),
+    path("", include("guide.urls")),
     path("sitemap.xml", sitemap, {"sitemaps": sitemaps}, name="sitemap"),
     path("", include("commerce.urls")),
     path("", include("core.urls")),

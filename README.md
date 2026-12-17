@@ -2,7 +2,7 @@
 
 ![Aperçu de l’accueil AIN Farm](docs/apercus/accueil-desktop.png)
 
-Site web **francophone, responsive et accessible** pour AIN Farm (Atlas Ibrahimia Noria), ferme familiale dans la zone des Niayes au Sénégal. Le prototype réunit une vitrine de marque, une boutique avec réservation de stock, un espace client, un espace de gestion, des passeports de récolte QR et un flux de stocks pour l’ERP.
+Site web **francophone, responsive et accessible** pour AIN Farm (Atlas Ibrahima Noria), ferme familiale dans la zone des Niayes au Sénégal. Le prototype réunit une vitrine de marque, une boutique avec réservation de stock, un espace client, un espace de gestion, des passeports de récolte QR, un guide conversationnel local et un flux de stocks pour l’ERP.
 
 > **État : prototype de démonstration prêt à être testé.** Les prix, stocks, lots, actualités, zones et coordonnées sont fictifs ou à confirmer. Les paiements sont simulés. Les mentions légales et les crédits photo sont à compléter avant toute mise en ligne commerciale.
 
@@ -13,6 +13,7 @@ Site web **francophone, responsive et accessible** pour AIN Farm (Atlas Ibrahimi
 - **Positionnement** : « Cultivé dans les Niayes, élevé pour vous. » Une identité éditoriale chaleureuse et sobre, inspirée du logo existant : ivoire, vert profond, terre cuite et ocre, typographies Fraunces et Manrope auto-hébergées.
 - **Maraîchage et basse-cour** : légumes, fruits et racines de saison côtoient les œufs fermiers, le poulet fermier entier et la pintade fermière. La page d’accueil raconte les deux univers, et le catalogue, le calendrier, les passeports de lot et les actualités reflètent cette double activité.
 - **Signature digitale** : le **passeport de récolte** donne à chaque lot une fiche lisible et un QR code imprimable ; la page d’accueil montre un exemple réel du parcours.
+- **Guide Awaïdi** : une mascotte attachée à l’univers de la ferme répond en français, 24 h / 24, aux questions sur les produits, les prix, les saisons, la livraison, la commande, la traçabilité et la ferme. Le moteur est **local et administrable** : aucune IA externe, aucune donnée envoyée à un tiers, et une réponse de repli honnête vers l’équipe quand l’information n’est pas connue.
 - **Parcours d’achat** : catalogue filtrable, panier persistant, livraison par zone ou retrait, quantités par pas, précommandes avec acompte, paiement de démonstration, confirmation, facture PDF.
 - **Professionnels** : page dédiée, tarifs pro, demande de devis multi-produits, espace professionnel et compte validé.
 - **Engagement** : la ferme, la qualité, le calendrier des récoltes avec alertes e-mail, le journal, le contact et des pages légales.
@@ -40,6 +41,7 @@ py -3.12 -m venv .venv
 
 .\.venv\Scripts\python.exe manage.py migrate
 .\.venv\Scripts\python.exe manage.py seed_demo
+.\.venv\Scripts\python.exe manage.py seed_guide   # facultatif : déjà appelé par seed_demo, idempotent
 .\.venv\Scripts\python.exe manage.py setup_demo
 .\.venv\Scripts\python.exe manage.py runserver 127.0.0.1:8000
 ```
@@ -65,15 +67,15 @@ Pour la 2FA, ajouter le secret affiché par `setup_demo` dans une application TO
 .\.venv\Scripts\python.exe manage.py setup_demo
 ```
 
-`seed_demo` est idempotent : 5 catégories, 12 produits, 8 lots, 3 zones, 6 pages éditoriales dont les pages légales, 4 actualités. Les stocks, prix, dates de récolte et informations de basse-cour sont des données de démonstration à valider par la ferme.
+`seed_demo` est idempotent : 5 catégories, 12 produits, 8 lots, 3 zones, 6 pages éditoriales dont les pages légales, 4 actualités et 18 connaissances de départ pour le guide Awaïdi. Les stocks, prix, dates de récolte et informations de basse-cour sont des données de démonstration à valider par la ferme.
 
 ## 3. Vérification et qualité
 
 ```powershell
 $env:PYTHONIOENCODING='utf-8'
 
-# 41 tests : panier, prix, stock, paiements simulés, devis, comptes, contenus, SEO, API
-.\.venv\Scripts\python.exe manage.py test accounts catalog commerce core api --verbosity 1
+# 58 tests : panier, prix, stock, paiements simulés, devis, comptes, contenus, SEO, API, guide
+.\.venv\Scripts\python.exe manage.py test accounts catalog commerce core api guide --verbosity 1
 
 # Contrôle navigateur (serveur lancé requis)
 New-Item -ItemType Directory -Force -Path .tmp | Out-Null
@@ -81,19 +83,23 @@ $env:TEMP=(Resolve-Path '.tmp').Path; $env:TMP=$env:TEMP
 # Renseigner le « Secret TOTP (hex) » affiché par setup_demo
 $env:DEMO_TOTP_HEX='coller-le-secret-hexadecimal-ici'
 .\.venv\Scripts\python.exe tools\qa_screenshots.py http://127.0.0.1:8000
+.\.venv\Scripts\python.exe tools\qa_guide.py http://127.0.0.1:8000
 ```
 
 Le script de QA (`tools/qa_screenshots.py`) vérifie les 19 pages publiques en desktop et mobile, audite les débordements horizontaux, images cassées et erreurs console/réseau, puis contrôle l’espace cliente et le tableau de bord de gestion. Les captures sont dans `media/qa/final/`. Le script attend Chrome à l’emplacement Windows par défaut ; définir `CHROME_PATH` si nécessaire. Le secret TOTP nécessaire au contrôle de gestion est fourni par `setup_demo` et transmis uniquement par la variable d’environnement `DEMO_TOTP_HEX`.
+
+Le script `tools/qa_guide.py` ouvre le guide sur ordinateur et sur mobile, déclenche une réponse en direct, vérifie le vote utile, pose une question sensible sur le bio, contrôle la pose de la mascotte, la fermeture par Échap, la réouverture et l’absence de débordement horizontal. Ses captures sont dans `media/qa/guide/`.
 
 Les tests du module ERP sont volontairement exclus de la commande : l’ERP possède son propre chantier et ses propres tests. Le site fonctionne avec `ENABLE_ERP=False`.
 
 ### Ce qui a été contrôlé
 
-- **41 tests automatisés au vert** sur `accounts`, `catalog`, `commerce`, `core` et `api`.
+- **58 tests automatisés au vert** sur `accounts`, `catalog`, `commerce`, `core`, `api` et `guide` (dont 17 dédiés au guide).
 - **19 pages publiques** répondent en HTTP 200 en desktop et en mobile ; aucun débordement horizontal, aucune image cassée, aucune erreur console ou requête en échec pendant le parcours QA.
 - **Parcours d’achat complet** testé dans Chrome : ajout panier → livraison → coordonnées → paiement simulé accepté → confirmation → facture PDF → espace client.
 - **Espace de gestion** : connexion administrateur, vérification TOTP et tableau de bord.
 - **Mobile** : captures détaillées de l’accueil, du catalogue, d’une fiche produit, du calendrier et du contact ; corrections des filtres, du menu, des grilles et du pied de page.
+- **Guide Awaïdi** : 31 questions testées sur les données du catalogue, interface desktop/mobile sans erreur console, deux réponses successives, vote, fermeture/réouverture, 17 tests automatisés (moteur, API, confidentialité, limitation de débit).
 
 ## 4. Architecture
 
@@ -104,8 +110,9 @@ Les tests du module ERP sont volontairement exclus de la commande : l’ERP poss
 | `catalog/` | Catégories, produits, stocks, saisonnalité, illustrations |
 | `accounts/` | Compte client, profil, demande d’ouverture professionnelle |
 | `commerce/` | Panier, commandes, paiements de démonstration, factures PDF, devis professionnels |
+| `guide/` | Guide conversationnel Awaïdi : connaissances administrables, moteur local, journal agrégé, API |
 | `api/` | Flux stocks en lecture seule pour l’ERP |
-| `templates/` | Gabarits Django (45 fichiers) |
+| `templates/` | Gabarits Django, dont le widget et la vitrine du guide |
 | `static/` | CSS, JavaScript, polices, illustrations, photos |
 | `erp/` | Module ERP séparé, chargé uniquement si `ENABLE_ERP=True` |
 | `tools/` | Préparation d’assets, illustrations SVG, QA navigateur |
@@ -117,6 +124,7 @@ Les tests du module ERP sont volontairement exclus de la commande : l’ERP poss
 - `PaymentTransaction` / `StockMovement` : journal des paiements de démonstration et mouvements de stock.
 - `QuoteRequest` / `QuoteItem` : devis professionnel structuré.
 - `Lot`, `HarvestAlert`, `ContactMessage`, `NewsPost`, `Page`, `Notification`, `SiteConfig`.
+- `GuideEntry` : connaissances du guide (question, formulations, réponse, mode, bouton d’action, pose) ; `GuideQuestion` : compteur anonyme des questions ; `GuideVote` : avis utile / à améliorer.
 
 ### URL utiles
 
@@ -137,6 +145,7 @@ Les tests du module ERP sont volontairement exclus de la commande : l’ERP poss
 | `/admin/` | Administration Django |
 | `/sante/` | Vérification de santé |
 | `/api/stock/` | Disponibilités pour l’ERP, jeton requis |
+| `/api/guide/ask/`, `/api/guide/vote/` | API JSON du guide (POST, CSRF, même origine) |
 | `/sitemap.xml`, `/robots.txt`, `/plan-du-site/` | SEO et navigation |
 | `/mentions-legales/`, `/conditions-generales-de-vente/`, `/politique-de-confidentialite/` | Informations légales |
 
@@ -150,6 +159,18 @@ Authorization: Bearer <ERP_API_TOKEN>
 ```
 
 La variable `ERP_API_TOKEN` doit être définie et non vide ; sinon l’endpoint répond `503`. Sans jeton valide, il répond `401`. La réponse contient l’horodatage, la devise `XOF`, les produits disponibles et leurs attributs utiles (unité, stock, précommande, saison) — aucune donnée cliente. Le secret n’est jamais exposé au navigateur.
+
+### Guide conversationnel Awaïdi
+
+Le guide est visible dans la barre de navigation sous forme de bulle « Demandez à Awaïdi » et dans une section dédiée de l’accueil. Il fonctionne avec le stockage local Django et les données réelles du site, sans clé ni service d’IA externe.
+
+- **Administration** : `/admin/guide/guideentry/` permet de créer, modifier, désactiver ou réordonner les connaissances. Une fiche comprend une question type, des formulations séparées par des virgules, une réponse, un mode, un bouton d’action et une pose de la mascotte.
+- **Modes de réponse** : rédaction éditoriale, catalogue en direct, produits de saison en direct, zones et frais de livraison en direct, coordonnées de contact en direct. Les réponses en direct reflètent automatiquement les prix, stocks, saisons et zones à jour.
+- **Sujets sensibles** : la fiche « bio » indique clairement qu’aucune certification n’est revendiquée et renvoie vers l’équipe ; les questions inconnues affichent un message de prudence et le lien de contact plutôt qu’une invention.
+- **Journal et vie privée** : les questions sont agrégées sans identifiant de visiteur (nombre de demandes, dernière date, fiche utilisée, réponse obtenue ou non). Les votes sont mémorisés une fois par session ; aucune adresse IP n’est enregistrée par le guide. Les questions et votes sont visibles dans `/admin/guide/`.
+- **Garde-fous** : question limitée à 500 caractères, corps JSON limité à 8 Ko, 60 questions et 30 votes par heure et par adresse (cache local), CSRF sur `POST`, échappement côté client, liens d’action contrôlés.
+- **Activation** : `SiteConfig.guide_enabled` (coché par défaut). Décocher retire la vitrine et le widget du site. Les textes d’accueil et de repli sont personnalisables dans l’administration.
+- **Ajout de connaissances** : les commandes `seed_demo` et `seed_guide` ne créent que les fiches manquantes et ne remplacent jamais une fiche éditée par l’équipe. Après une modification, vérifier la question dans le guide puis lancer les tests.
 
 ## 5. Paiements et notifications
 
@@ -171,6 +192,7 @@ Les e-mails (confirmation, alertes, contact, devis) passent par le backend Djang
 - [ ] Compléter les **mentions légales et CGV/CGU** : société, responsable de publication, RCCM, NINEA, capital, hébergeur, médiation, rétractation. Les valeurs actuelles sont des espaces à renseigner.
 - [ ] Remplacer les visuels de démonstration par les **photos réelles de la ferme** et conserver les crédits Wikimedia pour les éventuels visuels maintenus (voir `/pages/credits-photos/`).
 - [ ] Relire les allégations éditoriales (origine, pratiques, saisonnalité) et les faire valider par l’exploitation. Les indications de saison sont des repères, pas une garantie de récolte.
+- [ ] Relire les fiches du guide Awaïdi avec l’équipe, valider le message de repli et les réponses sur les sujets sensibles ; vérifier le guide sur mobile après chaque changement de catalogue, de zones ou de coordonnées.
 - [ ] Passer `DJANGO_DEBUG=False`, générer un **secret Django robuste**, configurer `DJANGO_ALLOWED_HOSTS`, `CSRF_TRUSTED_ORIGINS`, `SITE_URL` en HTTPS et servir derrière un reverse proxy TLS.
 - [ ] Utiliser **PostgreSQL** (`POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`, `POSTGRES_HOST`, `POSTGRES_PORT`) et sauvegarder la base ainsi que les médias.
 - [ ] Configurer le **SMTP transactionnel**, tester les deliverability et la journalisation des échecs.
@@ -207,12 +229,14 @@ Le fichier `.env.example` documente les variables. Les plus importantes :
 - Cookies `HttpOnly`, `X-Frame-Options: DENY`, `nosniff`, politique de référent, HSTS/redirection HTTPS en mode production.
 - Factures PDF marquées « DOCUMENT DE DÉMONSTRATION — NON VALABLE FISCALEMENT ».
 - Aucune clé de paiement réelle n’est présente dans le dépôt.
+- Guide : pas d’appel réseau externe ni de modèle distant ; validation stricte des entrées JSON, limitation de débit, échappement du texte affiché, journal agrégé sans IP et votes limités à une fois par session.
 
 ## 8. Crédits et ressources
 
 - **Logo** : fourni par AIN Farm ; décliné en médaillon détouré pour le site.
 - **Photographies** : paysage « Pikine, Technopôle 02 » et scènes de marché issues de Wikimedia Commons, CC BY-SA 4.0 (voir la page Crédits photos du site). Elles illustrent le contexte des Niayes et ne représentent pas des parcelles d’AIN Farm.
 - **Illustrations produits** : créations vectorielles originales du prototype (`static/img/produits/*.svg`).
+- **Mascotte Awaïdi** : visuels fournis par AIN Farm, déclinés en WebP optimisés pour le guide (`static/img/guide/`).
 - **Typographies** : Fraunces (Undercase Type) et Manrope (Mikhail Sharanda), SIL Open Font License 1.1, auto-hébergées.
 - **Vue d’ensemble des captures** : `docs/apercus/`.
 

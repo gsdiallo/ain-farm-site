@@ -35,6 +35,19 @@ class SiteConfig(models.Model):
     legal_capital = models.CharField("Capital social", max_length=100, default="À renseigner")
     legal_director = models.CharField("Responsable de publication", max_length=120, default="La direction d’AIN Farm")
     legal_host = models.CharField("Hébergeur", max_length=180, default="À renseigner avant mise en ligne")
+    guide_enabled = models.BooleanField("Afficher le guide AIN Farm", default=True)
+    guide_welcome = models.TextField(
+        "Message d’accueil du guide",
+        default=(
+            "Bonjour, moi c’est Awaïdi, votre guide chez AIN Farm. Posez-moi votre question : "
+            "je vous réponds à partir des informations de la ferme."
+        ),
+    )
+    guide_fallback = models.TextField(
+        "Réponse du guide lorsqu’il ne sait pas",
+        blank=True,
+        help_text="Laisser vide pour utiliser le message de prudence par défaut. Le guide ne doit jamais inventer une réponse.",
+    )
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:

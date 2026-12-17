@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     "catalog.apps.CatalogConfig",
     "accounts.apps.AccountsConfig",
     "commerce.apps.CommerceConfig",
+    "guide.apps.GuideConfig",
 ]
 
 # L'ERP agricole est développé dans le même dépôt mais reste un module séparé.

@@ -17,6 +17,7 @@
   <link rel="preload" href="{% static 'fonts/fraunces-normal-latin.woff2' %}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{% static 'css/site.css' %}">
   <link rel="stylesheet" href="{% static 'css/pages.css' %}">
+  <link rel="stylesheet" href="{% static 'css/guide.css' %}">
   <script>document.documentElement.className = 'js';</script>
   {% block extra_head %}{% endblock %}
 </head>
@@ -91,6 +92,7 @@
   </main>
 
   {% include "partials/footer.html" %}
+  {% include "partials/guide_widget.html" %}
 
   {% if messages %}
   <div class="toasts" aria-live="polite" aria-atomic="false">
@@ -105,6 +107,7 @@
   {% endif %}
 
   <script src="{% static 'js/site.js' %}" defer></script>
+  <script src="{% static 'js/guide.js' %}" defer></script>
   {% block extra_js %}{% endblock %}
 </body>
 </html>

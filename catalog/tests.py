@@ -96,7 +96,7 @@ class PoultryCatalogTests(TestCase):
         detail = self.client.get(product.get_absolute_url())
         self.assertEqual(detail.status_code, 200)
         self.assertContains(detail, "passeport de traçabilité")
-        self.assertNotContains(detail, "De saison")
+        self.assertNotContains(detail, "pill--season")
 
         lot = product.lots.get(code="AF-DEMO-OEU-01")
         passport = self.client.get(lot.get_absolute_url())

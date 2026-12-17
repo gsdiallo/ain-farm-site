@@ -1,0 +1,78 @@
+{% load static %}
+{% if site.guide_enabled %}
+<div class="guide-dock"
+     data-guide
+     data-guide-ask-url="{% url 'guide:ask' %}"
+     data-guide-vote-url="{% url 'guide:vote' %}"
+     data-guide-welcome="{{ site.guide_welcome }}"
+     data-guide-fallback="{{ site.guide_fallback|default:'' }}"
+     data-pose-welcome="{% static 'img/guide/guide-welcome.webp' %}"
+     data-pose-standard="{% static 'img/guide/guide-standard.webp' %}"
+     data-pose-thinking="{% static 'img/guide/guide-thinking.webp' %}"
+     data-pose-pointing="{% static 'img/guide/guide-pointing.webp' %}"
+     data-pose-presenting="{% static 'img/guide/guide-presenting.webp' %}"
+     data-pose-confirm="{% static 'img/guide/guide-confirm.webp' %}">
+  <section class="guide-panel" id="guide-panel" role="dialog" aria-modal="false" aria-labelledby="guide-title" hidden>
+    <header class="guide-panel__head">
+      <div class="guide-panel__identity">
+        <img src="{% static 'img/guide/guide-avatar.webp' %}" width="46" height="46" alt="" class="guide-panel__avatar">
+        <div>
+          <p class="guide-panel__eyebrow">Guide AIN Farm</p>
+          <h2 class="guide-panel__title" id="guide-title">Awaïdi, votre guide.</h2>
+        </div>
+      </div>
+      <button class="guide-icon-btn" type="button" data-guide-close aria-label="Fermer le guide">
+        <svg aria-hidden="true"><use href="#i-close"></use></svg>
+      </button>
+    </header>
+
+    <div class="guide-panel__stage" aria-hidden="true">
+      <span class="guide-panel__halo"></span>
+      <span class="guide-panel__badge"><svg><use href="#i-leaf"></use></svg> Réponses de la ferme</span>
+      <img class="guide-panel__pose" data-guide-pose src="{% static 'img/guide/guide-welcome.webp' %}" alt="" width="338" height="720">
+      <span class="guide-panel__note">Disponible 24 h / 24</span>
+    </div>
+
+    <div class="guide-panel__chat" data-guide-chat role="log" aria-live="polite" aria-label="Conversation avec Awaïdi">
+      <div class="guide-message guide-message--bot" data-guide-message>{{ site.guide_welcome }}</div>
+    </div>
+
+    <div class="guide-suggestions" data-guide-suggestions aria-label="Questions à poser au guide">
+      {% for entry in guide_suggestions %}
+      <button type="button" class="guide-suggestion" data-guide-suggest="{{ entry.question }}">{{ entry.label }}</button>
+      {% endfor %}
+    </div>
+
+    <form class="guide-form" data-guide-form novalidate>
+      {% csrf_token %}
+      <label class="sr-only" for="guide-question">Votre question à Awaïdi</label>
+      <div class="guide-form__field">
+        <textarea id="guide-question" name="question" rows="1" maxlength="500" placeholder="Posez votre question…" autocomplete="off" data-guide-input></textarea>
+        <button class="guide-form__send" type="submit" aria-label="Envoyer la question" data-guide-submit>
+          <svg aria-hidden="true"><use href="#i-send"></use></svg>
+        </button>
+      </div>
+      <p class="guide-form__meta">
+        <svg aria-hidden="true"><use href="#i-shield"></use></svg>
+        Réponses issues des infos de la ferme. <a href="{% url 'core:privacy' %}">Confidentialité</a>
+      </p>
+      <p class="guide-form__error" data-guide-error role="alert" hidden></p>
+    </form>
+  </section>
+
+  <button class="guide-launcher" type="button" data-guide-launcher aria-controls="guide-panel" aria-expanded="false">
+    <span class="guide-launcher__avatar">
+      <img src="{% static 'img/guide/guide-avatar.webp' %}" width="60" height="60" alt="">
+      <span class="guide-launcher__dot" aria-hidden="true"></span>
+    </span>
+    <span class="guide-launcher__copy">
+      <span class="guide-launcher__kicker">Une question ?</span>
+      <span class="guide-launcher__title">Demandez à Awaïdi</span>
+    </span>
+    <span class="guide-launcher__toggle">
+      <svg class="guide-launcher__open" aria-hidden="true"><use href="#i-chat"></use></svg>
+      <svg class="guide-launcher__close" aria-hidden="true"><use href="#i-close"></use></svg>
+    </span>
+  </button>
+</div>
+{% endif %}
